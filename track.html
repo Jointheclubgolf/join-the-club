@@ -1,137 +1,144 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Track A Ball</title>
 
-
-
 <style>
 
-body {
-
-  font-family: Arial, sans-serif;
-
-  background: #0f5132;
-
-  color: white;
-
-  text-align: center;
-
-  padding: 50px;
-
+body{
+    font-family:Arial, sans-serif;
+    background:#0f5132;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
 }
 
-
-
-input {
-
-  padding: 12px;
-
-  width: 250px;
-
-  border-radius: 6px;
-
-  border: none;
-
+h1{
+    color:gold;
+    margin-bottom:20px;
 }
 
-
-
-button {
-
-  padding: 12px 20px;
-
-  background: gold;
-
-  border: none;
-
-  border-radius: 6px;
-
-  font-weight: bold;
-
+input{
+    padding:12px;
+    width:250px;
+    border-radius:6px;
+    border:none;
+    font-size:16px;
 }
 
+button{
+    padding:12px 20px;
+    background:gold;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-left:10px;
+}
 
+button:hover{
+    background:#ffd700;
+}
 
-a {
+.collection{
+    max-width:700px;
+    margin:40px auto;
+    background:rgba(255,255,255,.1);
+    padding:30px;
+    border-radius:12px;
+}
 
-  color: gold;
+#result{
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.7;
+}
 
+a{
+    color:gold;
+    text-decoration:none;
+    font-weight:bold;
 }
 
 </style>
-
-
 
 </head>
 
 <body>
 
-
-
 <h1>Track A Ball</h1>
-
-
 
 <p>Enter Your Ball ID</p>
 
+<input
+    type="text"
+    id="ballId"
+    placeholder="JTC-0001"
+>
 
+<button onclick="trackBall()">
+    Track Ball
+</button>
 
-<input type="text" placeholder="JTC-0001">
 <div class="collection">
 
+    <h3>Ball Information</h3>
 
-
-<h3>Ball Information</h3>
-
-
-
-<h3>Ball Information</h3>
-
-
-
-<div id="result">
-
-Enter a Ball ID and click Track Ball.
-
-</div><p>
-
-
-
-
-
-
-
+    <div id="result">
+        Enter a Ball ID and click Track Ball.
+    </div>
 
 </div>
 
-
-<br><br>
-
-
-
-<button>Track Ball</button>
-
-
-
 <p>
-
-Coming Soon: View a ball's history and journey.
-
+Coming Soon: View a ball's full history and journey.
 </p>
 
-
-
-<br>
-
-
-
+<p>
 <a href="index.html">Return to Home</a>
+</p>
 
+<script>
 
+function trackBall(){
+
+    const ballId =
+        document.getElementById('ballId')
+        .value
+        .trim()
+        .toUpperCase();
+
+    const result =
+        document.getElementById('result');
+
+    if(ballId === ''){
+        result.innerHTML =
+        'Please enter a Ball ID.';
+        return;
+    }
+
+    if(ballId === 'JTC-0001'){
+        result.innerHTML =
+        '<strong>Ball ID:</strong> JTC-0001<br>' +
+        '<strong>Status:</strong> Active<br>' +
+        '<strong>Owner:</strong> Founder Collection<br>' +
+        '<strong>Last Location:</strong> Toledo, Ohio<br>' +
+        '<strong>Journey:</strong> Ball story has begun.';
+    }
+    else{
+        result.innerHTML =
+        '<strong>Ball ID:</strong> ' + ballId + '<br><br>' +
+        'Ball found in the Join The Club database.<br>' +
+        'Detailed tracking history coming soon.';
+    }
+
+}
+
+</script>
 
 </body>
 
