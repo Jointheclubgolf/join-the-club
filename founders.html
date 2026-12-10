@@ -1,94 +1,269 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
 
-<title>Founder's Collection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
+<title>Founder's Collection | Join The Club</title>
 
 <style>
 
-body {
-
-  font-family: Arial, sans-serif;
-
-  background: #0f5132;
-
-  color: white;
-
-  text-align: center;
-
-  padding: 50px;
-
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
+body{
+    font-family:Arial,sans-serif;
+    background:#0f5132;
+    color:white;
+}
 
+.hero{
+    width:100%;
+}
 
-.collection {
+.hero img{
+    width:100%;
+    height:auto;
+    display:block;
+}
 
-  background: white;
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px;
+}
 
-  color: black;
+.card{
+    background:white;
+    color:black;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
 
-  padding: 25px;
+h1{
+    text-align:center;
+    color:#0f5132;
+    margin-bottom:15px;
+    font-size:48px;
+}
 
-  border-radius: 10px;
+.subtitle{
+    text-align:center;
+    font-size:22px;
+    margin-bottom:35px;
+}
 
-  max-width: 700px;
+.intro{
+    text-align:center;
+    line-height:1.8;
+    margin-bottom:40px;
+}
 
-  margin: auto;
+.collection-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-bottom:40px;
+}
+
+.ball{
+    background:#f5f5f5;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.featured{
+    background:#f8f8f8;
+    border-left:6px solid #FFD700;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:30px;
+}
+
+.featured h2{
+    color:#0f5132;
+    margin-bottom:10px;
+}
+
+.story{
+    background:#eef7ee;
+    padding:25px;
+    border-radius:12px;
+}
+
+.story h2{
+    color:#0f5132;
+    margin-bottom:15px;
+}
+
+.home-link{
+    text-align:center;
+    margin-top:40px;
+}
+
+.home-link a{
+    color:#FFD700;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:18px;
+}
+
+@media(max-width:768px){
+
+h1{
+    font-size:34px;
+}
+
+.subtitle{
+    font-size:18px;
+}
+
+.card{
+    padding:25px;
+}
 
 }
 
 </style>
 
-
-
 </head>
 
 <body>
 
+<div class="hero">
 
-
-<h1>Founder's Collection</h1>
-
-
-
-<p>The first 25 serialized golf balls ever created.</p>
-
-
-
-<div class="collection">
-
-<p>JTC-0001 - Founding Ball</p>
-
-<p>JTC-0002 - Founders Series</p>
-
-<p>JTC-0003 - Founders Series</p>
-
-<p>JTC-0004 - Founders Series</p>
-
-<p>JTC-0005 - Founders Series</p>
-
-<p>...</p>
-
-<p>JTC-0025 - Founders Series</p>
+<img
+src="Founders-Collection.jpg"
+alt="Founder's Collection">
 
 </div>
 
+<div class="container">
 
+<div class="card">
 
-<br>
+<h1>Founder's Collection</h1>
 
+<p class="subtitle">
 
+The First 25 Serialized Golf Balls Ever Created
 
-<a href="index.html">Return Home</a>
+</p>
 
+<div class="intro">
 
+<p>
+
+The Founder’s Collection represents the beginning of the Join The Club journey.
+
+Only 25 golf balls were created in this inaugural release, each carrying its own unique serial number and the potential for an endless story.
+
+</p>
+
+</div>
+
+<div class="featured">
+
+<h2>Founder Ball Activity</h2>
+
+<p>
+
+✅ JTC-0001 - Found
+
+</p>
+
+<p>
+
+✅ JTC-0002 - Found
+
+</p>
+
+<p>
+
+The first stories are already being written.
+
+</p>
+
+</div>
+
+<h2 style="text-align:center;color:#0f5132;margin-bottom:25px;">
+
+Founder Ball Registry
+
+</h2>
+
+<div class="collection-grid">
+
+<div class="ball">JTC-0001</div>
+<div class="ball">JTC-0002</div>
+<div class="ball">JTC-0003</div>
+<div class="ball">JTC-0004</div>
+<div class="ball">JTC-0005</div>
+
+<div class="ball">JTC-0006</div>
+<div class="ball">JTC-0007</div>
+<div class="ball">JTC-0008</div>
+<div class="ball">JTC-0009</div>
+<div class="ball">JTC-0010</div>
+
+<div class="ball">JTC-0011</div>
+<div class="ball">JTC-0012</div>
+<div class="ball">JTC-0013</div>
+<div class="ball">JTC-0014</div>
+<div class="ball">JTC-0015</div>
+
+<div class="ball">JTC-0016</div>
+<div class="ball">JTC-0017</div>
+<div class="ball">JTC-0018</div>
+<div class="ball">JTC-0019</div>
+<div class="ball">JTC-0020</div>
+
+<div class="ball">JTC-0021</div>
+<div class="ball">JTC-0022</div>
+<div class="ball">JTC-0023</div>
+<div class="ball">JTC-0024</div>
+<div class="ball">JTC-0025</div>
+
+</div>
+
+<div class="story">
+
+<h2>A Small Ball. A Bigger World.</h2>
+
+<p>
+
+The Founder’s Collection is more than a set of golf balls.
+
+It is the beginning of a community built around golfers, courses, discoveries, and shared stories.
+
+Each time one of these balls is found, the story grows.
+
+</p>
+
+</div>
+
+<div class="home-link">
+
+<a href="index.html">
+
+← Return Home
+
+</a>
+
+</div>
+
+</div>
+
+</div>
 
 </body>
 
 </html>
-
