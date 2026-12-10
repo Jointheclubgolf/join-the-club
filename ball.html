@@ -20,21 +20,21 @@ body{
     font-family:Arial,sans-serif;
     background:#0f5b2e;
     color:white;
-    padding:20px;
 }
 
 .container{
-    max-width:1000px;
+    max-width:1100px;
     margin:auto;
+    padding:30px 20px;
 }
 
 .hero{
     background:white;
     color:black;
+    padding:35px;
     border-radius:20px;
-    padding:30px;
-    margin-bottom:25px;
     text-align:center;
+    margin-bottom:25px;
 }
 
 .hero h1{
@@ -42,54 +42,55 @@ body{
     margin-bottom:10px;
 }
 
-.hero .trophy{
-    font-size:28px;
-    color:#FFD700;
+.trophy{
+    font-size:32px;
+    margin-bottom:15px;
 }
 
 .stats{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
     gap:15px;
-    margin-top:20px;
+    margin-top:25px;
 }
 
 .stat{
     background:#f5f5f5;
     color:black;
-    padding:15px;
+    padding:18px;
     border-radius:12px;
 }
 
 .timeline{
     background:white;
     color:black;
+    padding:35px;
     border-radius:20px;
-    padding:30px;
+    margin-bottom:25px;
 }
 
 .timeline h2{
     color:#0f5b2e;
-    margin-bottom:20px;
+    margin-bottom:25px;
 }
 
 .entry{
     border-left:4px solid #FFD700;
-    padding-left:15px;
+    padding-left:18px;
     margin-bottom:25px;
 }
 
-.entry h3{
+.entry h4{
     color:#0f5b2e;
-    margin-bottom:5px;
+    margin-bottom:8px;
 }
 
 .trophies{
     background:white;
     color:black;
+    padding:35px;
     border-radius:20px;
-    padding:30px;
-    margin-top:25px;
+    margin-bottom:25px;
 }
 
 .badge{
@@ -97,32 +98,48 @@ body{
     background:#FFD700;
     color:black;
     padding:10px 15px;
-    border-radius:25px;
+    border-radius:20px;
     margin:5px;
     font-weight:bold;
+}
+
+.buttons{
+    text-align:center;
 }
 
 .button{
     display:inline-block;
     background:#FFD700;
     color:black;
+    text-decoration:none;
     padding:15px 25px;
     border-radius:10px;
-    text-decoration:none;
     font-weight:bold;
-    margin-top:25px;
+    margin:10px;
+}
+
+.button:hover{
+    background:#ffea00;
 }
 
 @media(max-width:768px){
 
-.stats{
-    grid-template-columns:1fr;
+.container{
+    padding:15px;
 }
 
 .hero,
 .timeline,
 .trophies{
     padding:20px;
+}
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+.button{
+    display:block;
 }
 
 }
@@ -144,14 +161,14 @@ body{
 <h1>JTC-0001</h1>
 
 <p>
-The very first Founder Collection golf ball.
+One of the original Founder Collection golf balls.
 </p>
 
 <div class="stats">
 
 <div class="stat">
-<strong>Golfers</strong><br>
-6
+<strong>Stories</strong><br>
+12
 </div>
 
 <div class="stat">
@@ -160,8 +177,8 @@ The very first Founder Collection golf ball.
 </div>
 
 <div class="stat">
-<strong>Stories</strong><br>
-12
+<strong>Golfers</strong><br>
+6
 </div>
 
 <div class="stat">
@@ -178,38 +195,63 @@ Active
 <h2>Ball Timeline</h2>
 
 <div class="entry">
-<h3>December 2026</h3>
+
+<h4>🏆 Founder Collection Release</h4>
+
 <p>
-Purchased by founding member.
+JTC-0001 was released as one of the original Founder Collection golf balls.
 </p>
+
 </div>
 
 <div class="entry">
-<h3>Aiken Golf Club</h3>
+
+<h4>⛳ Played At Inverness Club</h4>
+
 <p>
-First round played.
+Added to play by a member at Inverness Club in Toledo, Ohio.
 </p>
+
 </div>
 
 <div class="entry">
-<h3>Lost On Hole 14</h3>
+
+<h4>🔍 Found At Inverness Club</h4>
+
 <p>
-The ball disappeared into the rough.
+Another golfer discovered JTC-0001 near Hole 14 and continued the journey.
 </p>
+
 </div>
 
 <div class="entry">
-<h3>Found By Another Golfer</h3>
+
+<h4>⛳ Played At Pinehurst Resort</h4>
+
 <p>
-Returned to play and continued the story.
+JTC-0001 was brought to Pinehurst and returned to play.
 </p>
+
 </div>
 
 <div class="entry">
-<h3>New Course</h3>
+
+<h4>🔍 Found At Pinehurst</h4>
+
 <p>
-Traveled to another course and added a new chapter.
+A golfer located the ball near Hole 6 and continued its story.
 </p>
+
+</div>
+
+<div class="entry">
+
+<h4>⛳ Played At Augusta National</h4>
+
+<p>
+The ball returned to play during a new round and continued its travels.
+</p>
+
 </div>
 
 </div>
@@ -226,12 +268,22 @@ Traveled to another course and added a new chapter.
 
 <span class="badge">⛳ Community Favorite</span>
 
+<span class="badge">🔍 Multiple Finds</span>
+
 </div>
 
-<div style="text-align:center;">
+<div class="buttons">
 
 <a href="track.html" class="button">
 Track Another Ball
+</a>
+
+<a href="members.html" class="button">
+Join The Club
+</a>
+
+<a href="index.html" class="button">
+Return Home
 </a>
 
 </div>
