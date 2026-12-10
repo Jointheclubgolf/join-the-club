@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JTC-0001 | Join The Club</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#0f5b2e;
+    color:white;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.hero{
+    background:white;
+    color:black;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.hero h1{
+    color:#0f5b2e;
+    margin-bottom:10px;
+}
+
+.hero .trophy{
+    font-size:28px;
+    color:#FFD700;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.stat{
+    background:#f5f5f5;
+    color:black;
+    padding:15px;
+    border-radius:12px;
+}
+
+.timeline{
+    background:white;
+    color:black;
+    border-radius:20px;
+    padding:30px;
+}
+
+.timeline h2{
+    color:#0f5b2e;
+    margin-bottom:20px;
+}
+
+.entry{
+    border-left:4px solid #FFD700;
+    padding-left:15px;
+    margin-bottom:25px;
+}
+
+.entry h3{
+    color:#0f5b2e;
+    margin-bottom:5px;
+}
+
+.trophies{
+    background:white;
+    color:black;
+    border-radius:20px;
+    padding:30px;
+    margin-top:25px;
+}
+
+.badge{
+    display:inline-block;
+    background:#FFD700;
+    color:black;
+    padding:10px 15px;
+    border-radius:25px;
+    margin:5px;
+    font-weight:bold;
+}
+
+.button{
+    display:inline-block;
+    background:#FFD700;
+    color:black;
+    padding:15px 25px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:25px;
+}
+
+@media(max-width:768px){
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+.hero,
+.timeline,
+.trophies{
+    padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+
+<div class="trophy">
+🏆 Founder Ball
+</div>
+
+<h1>JTC-0001</h1>
+
+<p>
+The very first Founder Collection golf ball.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<strong>Golfers</strong><br>
+6
+</div>
+
+<div class="stat">
+<strong>Courses</strong><br>
+4
+</div>
+
+<div class="stat">
+<strong>Stories</strong><br>
+12
+</div>
+
+<div class="stat">
+<strong>Status</strong><br>
+Active
+</div>
+
+</div>
+
+</div>
+
+<div class="timeline">
+
+<h2>Ball Timeline</h2>
+
+<div class="entry">
+<h3>December 2026</h3>
+<p>
+Purchased by founding member.
+</p>
+</div>
+
+<div class="entry">
+<h3>Aiken Golf Club</h3>
+<p>
+First round played.
+</p>
+</div>
+
+<div class="entry">
+<h3>Lost On Hole 14</h3>
+<p>
+The ball disappeared into the rough.
+</p>
+</div>
+
+<div class="entry">
+<h3>Found By Another Golfer</h3>
+<p>
+Returned to play and continued the story.
+</p>
+</div>
+
+<div class="entry">
+<h3>New Course</h3>
+<p>
+Traveled to another course and added a new chapter.
+</p>
+</div>
+
+</div>
+
+<div class="trophies">
+
+<h2>Trophies & Achievements</h2>
+
+<span class="badge">🏆 Founder Ball</span>
+
+<span class="badge">🌎 Traveler</span>
+
+<span class="badge">📖 Storyteller</span>
+
+<span class="badge">⛳ Community Favorite</span>
+
+</div>
+
+<div style="text-align:center;">
+
+<a href="track.html" class="button">
+Track Another Ball
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
