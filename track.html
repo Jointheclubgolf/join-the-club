@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,58 +9,73 @@
 <style>
 
 body{
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
     background:#0f5132;
     color:white;
+    margin:0;
+    padding:40px 20px;
     text-align:center;
-    padding:50px 20px;
 }
 
 h1{
     color:gold;
-    margin-bottom:20px;
 }
 
-input{
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+input,
+textarea{
+    width:100%;
     padding:12px;
-    width:250px;
-    border-radius:6px;
+    margin:10px 0;
     border:none;
+    border-radius:8px;
     font-size:16px;
 }
 
 button{
-    padding:12px 20px;
     background:gold;
+    color:black;
     border:none;
-    border-radius:6px;
+    padding:14px 24px;
+    border-radius:8px;
     font-weight:bold;
     cursor:pointer;
-    margin-left:10px;
+    margin:10px;
 }
 
 button:hover{
-    background:#ffd700;
+    background:#ffea00;
 }
 
-.collection{
-    max-width:700px;
-    margin:40px auto;
+.card{
     background:rgba(255,255,255,.1);
-    padding:30px;
+    padding:25px;
     border-radius:12px;
+    margin-top:30px;
+    text-align:left;
 }
 
-#result{
-    margin-top:20px;
-    font-size:18px;
-    line-height:1.7;
+.timeline{
+    border-left:3px solid gold;
+    margin:20px 0;
+    padding-left:20px;
+}
+
+.entry{
+    margin-bottom:25px;
+}
+
+.entry strong{
+    color:gold;
 }
 
 a{
     color:gold;
     text-decoration:none;
-    font-weight:bold;
 }
 
 </style>
@@ -70,76 +84,166 @@ a{
 
 <body>
 
+<div class="container">
+
 <h1>Track A Ball</h1>
 
 <p>Enter Your Ball ID</p>
 
 <input
-    type="text"
-    id="ballId"
-    placeholder="JTC-0001"
->
+type="text"
+id="ballId"
+placeholder="JTC-0001">
 
 <button onclick="trackBall()">
-    Track Ball
+Track Ball
 </button>
 
-<div class="collection">
+<div class="card">
 
-    <h3>Ball Information</h3>
+<h2>Ball Journey</h2>
 
-    <div id="result">
-        Enter a Ball ID and click Track Ball.
-    </div>
+<div id="result">
+
+Enter a Ball ID and click Track Ball.
 
 </div>
 
-<p>
-Coming Soon: View a ball's full history and journey.
-</p>
+</div>
 
-<p>
-<a href="index.html">Return to Home</a>
-</p>
+<div class="card">
+
+<h2>Add Your Sighting</h2>
+
+<input
+type="text"
+id="course"
+placeholder="Golf Course Name">
+
+<input
+type="text"
+id="location"
+placeholder="City, State">
+
+<textarea
+id="story"
+rows="4"
+placeholder="Where did you find the ball? Tell the story..."></textarea>
+
+<button onclick="addSighting()">
+Add Sighting
+</button>
+
+<div id="confirmation"></div>
+
+</div>
+
+<br>
+
+<a href="index.html">Return To Home</a>
+
+</div>
 
 <script>
 
 function trackBall(){
 
-    const ballId =
-        document.getElementById('ballId')
-        .value
-        .trim()
-        .toUpperCase();
+const id =
+document.getElementById("ballId")
+.value
+.trim()
+.toUpperCase();
 
-    const result =
-        document.getElementById('result');
+const result =
+document.getElementById("result");
 
-    if(ballId === ''){
-        result.innerHTML =
-        'Please enter a Ball ID.';
-        return;
-    }
+if(id === ""){
 
-    if(ballId === 'JTC-0001'){
-        result.innerHTML =
-        '<strong>Ball ID:</strong> JTC-0001<br>' +
-        '<strong>Status:</strong> Active<br>' +
-        '<strong>Owner:</strong> Founder Collection<br>' +
-        '<strong>Last Location:</strong> Toledo, Ohio<br>' +
-        '<strong>Journey:</strong> Ball story has begun.';
-    }
-    else{
-        result.innerHTML =
-        '<strong>Ball ID:</strong> ' + ballId + '<br><br>' +
-        'Ball found in the Join The Club database.<br>' +
-        'Detailed tracking history coming soon.';
-    }
+result.innerHTML =
+"Please enter a Ball ID.";
 
+return;
+}
+
+result.innerHTML =
+
+`
+<h3>${id}</h3>
+
+<div class="timeline">
+
+<div class="entry">
+<strong>May 2026</strong><br>
+Issued as part of the Founder's Collection.
+</div>
+
+<div class="entry">
+<strong>June 2026</strong><br>
+Played at Inverness Club, Toledo, Ohio.
+</div>
+
+<div class="entry">
+<strong>August 2026</strong><br>
+Found by another golfer and returned to play.
+</div>
+
+</div>
+
+<p>
+The journey is still being written.
+</p>
+`;
+}
+
+function addSighting(){
+
+const course =
+document.getElementById("course").value;
+
+const location =
+document.getElementById("location").value;
+
+const story =
+document.getElementById("story").value;
+
+const confirmation =
+document.getElementById("confirmation");
+
+if(
+course === "" ||
+location === "" ||
+story === ""
+){
+
+confirmation.innerHTML =
+"<p style='color:#ffaaaa;'>Please complete all fields.</p>";
+
+return;
+}
+
+confirmation.innerHTML =
+
+`
+<p style="color:gold;">
+✅ Sighting Submitted
+</p>
+
+<p>
+Course: ${course}<br>
+Location: ${location}
+</p>
+
+<p>
+"${story}"
+</p>
+
+<p>
+(Database integration coming soon.)
+</p>
+`;
 }
 
 </script>
 
 </body>
-
 </html>
