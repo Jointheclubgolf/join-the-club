@@ -1,249 +1,352 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Track A Ball</title>
+<title>Track A Ball | Join The Club</title>
 
 <style>
 
+*{
+margin:0;
+padding:0;
+box-sizing:*order-box;
+}
+
 body{
-    font-family:Arial,sans-serif;
-    background:#0f5132;
-    color:white;
-    margin:0;
-    padding:40px 20px;
-    text-align:center;
+font-family:Ar*al,sans-serif;
+background:#0f5132;*color:white;
+padding:40px 20px;
+}
+*.container{
+max-width:1000px;
+marg*n:auto;
 }
 
 h1{
-    color:gold;
-}
+text-align:center;
+*olor:#FFD700;
+margin-bottom:10px;
+*
 
-.container{
-    max-width:900px;
-    margin:auto;
+.subtitle{
+text-align:center;
+ma*gin-bottom:40px;
+font-size:18px;
+}*
+.search-box{
+background:rgba(255,*55,255,.1);
+padding:25px;
+border-r*dius:15px;
+margin-bottom:30px;
+tex*-align:center;
 }
 
 input,
-textarea{
-    width:100%;
-    padding:12px;
-    margin:10px 0;
-    border:none;
-    border-radius:8px;
-    font-size:16px;
+textarea{*width:100%;
+padding:14px;
+margin-t*p:10px;
+margin-bottom:20px;
+border*none;
+border-radius:8px;
+font-size*16px;
 }
 
 button{
-    background:gold;
-    color:black;
-    border:none;
-    padding:14px 24px;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-    margin:10px;
+background:#FFD70*;
+color:black;
+border:none;
+paddin*:14px 24px;
+font-weight:bold;
+bord*r-radius:8px;
+cursor:pointer;
+font*size:16px;
 }
 
 button:hover{
-    background:#ffea00;
+backgr*und:#ffea00;
 }
 
 .card{
-    background:rgba(255,255,255,.1);
-    padding:25px;
-    border-radius:12px;
-    margin-top:30px;
-    text-align:left;
+background:*gba(255,255,255,.1);
+padding:25px;*border-radius:15px;
+margin-bottom:*0px;
 }
 
 .timeline{
-    border-left:3px solid gold;
-    margin:20px 0;
-    padding-left:20px;
+border-left:3px*solid #FFD700;
+padding-left:20px;
+*argin-top:20px;
 }
 
 .entry{
-    margin-bottom:25px;
+margin-*ottom:25px;
 }
 
-.entry strong{
-    color:gold;
+.entry h4{
+color:#F*D700;
+margin-bottom:5px;
+}
+
+label{*display:block;
+margin-bottom:5px;
+*ont-weight:bold;
+}
+
+#confirmation{*margin-top:20px;
+color:#FFD700;
+fo*t-weight:bold;
 }
 
 a{
-    color:gold;
-    text-decoration:none;
+color:#FFD700*
+text-decoration:none;
+font-weight*bold;
+}
+
+.home-link{
+text-align:ce*ter;
+margin-top:40px;
 }
 
 </style>
-
-</head>
+*</head>
 
 <body>
 
-<div class="container">
+<div class="conta*ner">
 
 <h1>Track A Ball</h1>
 
-<p>Enter Your Ball ID</p>
+<p c*ass="subtitle">
+Every Golf Ball Ha* A Story
+</p>
 
-<input
-type="text"
+<div class="search-*ox">
+
+<h2>Find A Ball</h2>
+
+<input*type="text"
 id="ballId"
-placeholder="JTC-0001">
+placeholde*="Enter Ball ID (JTC-0001)">
 
-<button onclick="trackBall()">
-Track Ball
+<but*on onclick="trackBall()">
+Track Ba*l
 </button>
 
-<div class="card">
+</div>
+
+<div class="c*rd">
 
 <h2>Ball Journey</h2>
 
-<div id="result">
+<div *d="journey">
 
-Enter a Ball ID and click Track Ball.
-
-</div>
+Enter a Ball ID to v*ew its history.
 
 </div>
 
-<div class="card">
+</div>
 
-<h2>Add Your Sighting</h2>
+<*iv class="card">
 
+<h2>Add A New Si*hting</h2>
+
+<label>Course Name</la*el>
 <input
 type="text"
 id="course"
-placeholder="Golf Course Name">
+placeholder="Augusta National">
 
+<label>Hole Number</label>
+<input
+type="number"
+id="hole"
+placeholder="12">
+
+<label>City</label>
 <input
 type="text"
-id="location"
-placeholder="City, State">
+id="city"
+placeholder="Augusta">
 
+<label>State</label>
+<input
+type="text"
+id="state"
+placeholder="Georgia">
+
+<label>Your Story</label>
 <textarea
 id="story"
-rows="4"
-placeholder="Where did you find the ball? Tell the story..."></textarea>
+rows="5"
+placeholder="Tell us where you found the ball, how you found it, and where it is going next..."></textarea>
 
-<button onclick="addSighting()">
-Add Sighting
-</button>
+<label>Upload Photo</label>
+<input
+type="file"
+id="photo"
+accept="image/*">
 
-<div id="confirmation"></div>
+<label>Upload Video</label>
+<input
+type="file"
+id="video"
+accept="video/*">
 
+<button onclick="submi*Sighting()">
+Submit Sighting
+</but*on>
+
+<div id="confirmation"></div>*
 </div>
 
-<br>
+<div class="home-link">
 
-<a href="index.html">Return To Home</a>
+*a href="index.html">
+← Return To H*me
+</a>
+
+</div>
 
 </div>
 
 <script>
+*function trackBall(){
 
-function trackBall(){
-
-const id =
-document.getElementById("ballId")
+const ballI* =
+document.getElementById('ballId*)
 .value
 .trim()
 .toUpperCase();
 
-const result =
-document.getElementById("result");
+*onst journey =
+document.getElement*yId('journey');
 
-if(id === ""){
+if(ballId === '')*
 
-result.innerHTML =
-"Please enter a Ball ID.";
+journey.innerHTML =
+'Please ente* a Ball ID.';
 
 return;
 }
 
-result.innerHTML =
+journey.*nnerHTML =
 
 `
-<h3>${id}</h3>
+<h3>${ballId}</h3>
 
-<div class="timeline">
+*div class="timeline">
 
-<div class="entry">
-<strong>May 2026</strong><br>
-Issued as part of the Founder's Collection.
+<div class=*entry">
+<h4>Founder Collection Rel*ase</h4>
+<p>
+Issued as part of the*Join The Club Founder's Collection*
+</p>
 </div>
 
 <div class="entry">
-<strong>June 2026</strong><br>
-Played at Inverness Club, Toledo, Ohio.
+*h4>Inverness Club</h4>
+<p>
+Toledo,*Ohio<br>
+Hole 4<br>
+Played by orig*nal owner.
+</p>
 </div>
 
-<div class="entry">
-<strong>August 2026</strong><br>
-Found by another golfer and returned to play.
+<div class*"entry">
+<h4>First Rediscovery</h4*
+<p>
+Found by another golfer and r*turned to play.
+</p>
 </div>
 
-</div>
+</div*
 
 <p>
-The journey is still being written.
+The story continues...
 </p>
-`;
+*;
 }
 
-function addSighting(){
+function submitSighting(){
 
-const course =
-document.getElementById("course").value;
+c*nst course =
+document.getElementBy*d('course').value;
 
-const location =
-document.getElementById("location").value;
+const hole =
+d*cument.getElementById('hole').valu*;
+
+const city =
+document.getElemen*ById('city').value;
+
+const state =*document.getElementById('state').v*lue;
 
 const story =
-document.getElementById("story").value;
+document.getElementById('story').value;
 
-const confirmation =
-document.getElementById("confirmation");
+const photo =
+document.getElementById('photo').files.length;
+
+const video =
+document.getElementById('video').files.length;
 
 if(
-course === "" ||
-location === "" ||
-story === ""
+course === '' ||
+hole === '' ||
+city === '' ||
+state === '' ||
+story === ''
 ){
-
-confirmation.innerHTML =
-"<p style='color:#ffaaaa;'>Please complete all fields.</p>";
-
+document.getElementById('confirmation').innerHTML =
+'Please complete all fields.';
 return;
 }
 
-confirmation.innerHTML =
+document.getElementById('confirmation').innerHTML =
 
 `
-<p style="color:gold;">
 ✅ Sighting Submitted
-</p>
 
-<p>
-Course: ${course}<br>
-Location: ${location}
-</p>
+<br><br>
 
-<p>
+Course:
+${course}
+
+<br>
+
+Hole:
+${hole}
+
+<br>
+
+Location:
+${city}, ${state}
+
+<br><br>
+
+Photo Uploaded:
+${photo ? 'Yes' : 'No'}
+
+<br>
+
+Video Uploaded:
+${video ? 'Yes' : 'No'}
+
+<br><br>
+
 "${story}"
-</p>
 
-<p>
-(Database integration coming soon.)
-</p>
+<br><br>
+
+Database integration coming soon.
 `;
 }
 
 </script>
 
 </body>
+
 </html>
