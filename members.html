@@ -31,7 +31,7 @@ body{
     box-shadow:0 10px 30px rgba(0,0,0,.25);
 }
 
-h1{
+h1,h2{
     color:#0f5b2e;
     text-align:center;
     margin-bottom:20px;
@@ -47,7 +47,7 @@ h1{
     background:#f5f5f5;
     padding:25px;
     border-radius:12px;
-    margin-bottom:30px;
+    margin-bottom:35px;
 }
 
 .benefits p{
@@ -57,8 +57,8 @@ h1{
 label{
     display:block;
     font-weight:bold;
-    margin-bottom:8px;
     margin-top:15px;
+    margin-bottom:8px;
 }
 
 input{
@@ -76,8 +76,8 @@ button{
     background:#FFD700;
     border:none;
     border-radius:10px;
-    font-weight:bold;
     font-size:18px;
+    font-weight:bold;
     cursor:pointer;
 }
 
@@ -85,9 +85,14 @@ button:hover{
     background:#ffea00;
 }
 
+.divider{
+    margin:40px 0;
+    border-top:2px solid #ddd;
+}
+
 .home-link{
-    text-align:center;
     margin-top:30px;
+    text-align:center;
 }
 
 .home-link a{
@@ -126,30 +131,26 @@ h1{
 
 Create your Join The Club account and start building your golf story.
 
-Track your registered golf balls, follow their journeys, upload stories,
-and receive email alerts whenever one of your balls is found or updated.
+Track your registered golf balls, follow their journeys,
+upload stories, and receive email alerts whenever one of your balls
+is found or updated.
 
 </p>
 
 <div class="benefits">
 
 <p>✅ Track Your Registered Balls</p>
-
 <p>✅ Follow Ball Stories Across Courses</p>
-
 <p>✅ Upload Photos And Videos</p>
-
 <p>✅ Share New Discoveries</p>
-
 <p>✅ Receive Email Alerts When Your Ball Is Found</p>
-
 <p>✅ Receive Notifications When New Story Updates Are Added</p>
-
 <p>✅ Build Your Personal Golf Story Timeline</p>
-
 <p>✅ Connect With Other Golfers</p>
 
 </div>
+
+<h2>Create Account</h2>
 
 <label>Name</label>
 <input type="text" placeholder="Enter your name">
@@ -164,9 +165,21 @@ and receive email alerts whenever one of your balls is found or updated.
 <input type="password" placeholder="Create a password">
 
 <button onclick="window.location.href='dashboard.html'">
-
 Create Account
+</button>
 
+<div class="divider"></div>
+
+<h2>Already A Member?</h2>
+
+<label>Email</label>
+<input type="email" placeholder="Enter your email">
+
+<label>Password</label>
+<input type="password" placeholder="Enter your password">
+
+<button onclick="window.location.href='dashboard.html'">
+Login
 </button>
 
 <div class="home-link">
