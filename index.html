@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Join The Club Golf</title>
 
 <style>
@@ -15,58 +16,53 @@
 }
 
 body{
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
     background:#0f5b2e;
     color:#222;
 }
 
-/* HERO SECTION */
+/* HERO IMAGE */
 
-.hero{
-    height:110vh;
-    background-image:url('Hero-v2.jpg');
-    background-size:cover;
-    background-position:center top;
-    background-repeat:no-repeat;
-    position:relative;
+.hero img{
+    width:100%;
+    height:auto;
+    display:block;
 }
 
+/* BUTTONS */
+
 .hero-buttons{
-    position:absolute;
-    bottom:250px;
-    left:50%;
-    transform:translateX(-50%);
+    background:#0f5b2e;
+    padding:30px 20px;
+
     display:flex;
     justify-content:center;
     gap:15px;
-    flex-wrap:nowrap;
-    z-index:9999;
+    flex-wrap:wrap;
 }
 
 .button{
     display:inline-block;
-    min-width:180px;
-    padding:14px 24px;
+    min-width:220px;
+    padding:18px 28px;
+
     background:#FFD700;
     color:#000;
+
     text-decoration:none;
     text-align:center;
+
     font-weight:bold;
-    font-size:16px;
-    border-radius:10px;
+    font-size:18px;
+
+    border-radius:12px;
     border:2px solid #000;
+
     box-shadow:0 4px 12px rgba(0,0,0,.35);
-    transition:all .3s ease;
 }
 
 .button:hover{
     background:#fff066;
-    transform:translateY(-3px);
-}
-
-.button:hover{
-    background:#fff066;
-    transform:translateY(-3px);
 }
 
 /* CONTENT */
@@ -81,6 +77,7 @@ body{
     background:white;
     border-radius:20px;
     padding:50px;
+
     box-shadow:0 15px 40px rgba(0,0,0,.25);
 }
 
@@ -95,7 +92,7 @@ body{
     font-size:18px;
 }
 
-/* HOW IT WORKS */
+/* STEPS */
 
 .steps{
     display:flex;
@@ -118,6 +115,20 @@ body{
     margin-bottom:10px;
 }
 
+/* STORIES */
+
+.stories{
+    margin-bottom:40px;
+    padding:30px;
+    background:#eef7ee;
+    border-radius:12px;
+    text-align:center;
+}
+
+.stories h2{
+    color:#0f5b2e;
+}
+
 /* FOUNDERS */
 
 .founders{
@@ -132,19 +143,14 @@ body{
 
 @media(max-width:768px){
 
-.hero{
-    height:75vh;
-}
-
 .hero-buttons{
-    bottom:20px;
     flex-direction:column;
     align-items:center;
 }
 
 .button{
     width:90%;
-    max-width:320px;
+    max-width:350px;
 }
 
 .step{
@@ -153,6 +159,10 @@ body{
 
 .card{
     padding:25px;
+}
+
+.card p{
+    font-size:16px;
 }
 
 }
@@ -164,83 +174,97 @@ body{
 <body>
 
 <section class="hero">
-
-    <div class="hero-buttons">
-
-        <a href="start.html" class="button">
-            Start My Ball Story
-        </a>
-
-        <a href="track.html" class="button">
-            Track A Ball
-        </a>
-
-        <a href="founders.html" class="button">
-            Founder's Collection
-        </a>
-
-    </div>
-
+    <img src="Hero-v2.jpg" alt="Join The Club Golf">
 </section>
+
+<div class="hero-buttons">
+
+    <a href="start.html" class="button">
+        Start My Ball Story
+    </a>
+
+    <a href="track.html" class="button">
+        Track A Ball
+    </a>
+
+    <a href="founders.html" class="button">
+        Founder's Collection
+    </a>
+
+</div>
 
 <section class="content">
 
-    <div class="card">
+<div class="card">
 
-        <h2>How It Works</h2>
+<div class="stories">
 
-        <div class="steps">
+<h2>Featured Ball Stories</h2>
 
-            <div class="step">
-                <h3>PLAY</h3>
-                <p>Play your serialized golf ball.</p>
-            </div>
+<p><strong>JTC-0001</strong> • FOUND ✅</p>
 
-            <div class="step">
-                <h3>LOSE</h3>
-                <p>Every great golf story starts with a lost ball.</p>
-            </div>
+<p><strong>JTC-0002</strong> • FOUND ✅</p>
 
-            <div class="step">
-                <h3>FIND</h3>
-                <p>Another golfer finds the ball and continues the journey.</p>
-            </div>
+<p>
+The first two Founder Collection balls have already been found and are creating real stories.
+</p>
 
-            <div class="step">
-                <h3>REPEAT</h3>
-                <p>The story continues as more golfers join the adventure.</p>
-            </div>
+</div>
 
-        </div>
+<h2>How It Works</h2>
 
-        <h2>Why Join The Club?</h2>
+<div class="steps">
 
-        <p>
-            Millions of golf balls disappear every year.
-            Most are forgotten forever.
-            Join The Club gives every golf ball a unique identity,
-            trackable history, and a story that can continue across
-            players, courses, and generations.
-        </p>
+<div class="step">
+<h3>PLAY</h3>
+<p>Play your serialized golf ball.</p>
+</div>
 
-        <div class="founders">
+<div class="step">
+<h3>LOSE</h3>
+<p>Every great golf story starts with a lost ball.</p>
+</div>
 
-            <h2>Founder's Collection</h2>
+<div class="step">
+<h3>FIND</h3>
+<p>Another golfer finds the ball and continues the journey.</p>
+</div>
 
-            <p>
-                <strong>JTC-0001 through JTC-0025</strong>
-            </p>
+<div class="step">
+<h3>REPEAT</h3>
+<p>The story continues as more golfers join the adventure.</p>
+</div>
 
-            <br>
+</div>
 
-            <p>
-                The first serialized golf balls ever created within the
-                Join The Club tracking system.
-            </p>
+<h2>Why Join The Club?</h2>
 
-        </div>
+<p>
+Millions of golf balls disappear every year.
+Most are forgotten forever.
+Join The Club gives every golf ball a unique identity,
+trackable history, and a story that can continue across
+players, courses, and generations.
+</p>
 
-    </div>
+<div class="founders">
+
+<h2>Founder's Collection</h2>
+
+<p>
+<strong>JTC-0001 through JTC-0025</strong>
+</p>
+
+<br>
+
+<p>
+The first serialized golf balls ever created within
+the Join The Club tracking system.
+</p>
+
+</div>
+
+</div>
 
 </section>
 
