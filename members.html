@@ -166,7 +166,7 @@ is found or updated.
 <label>Password</label>
 <input type="password" id="signup_password" placeholder="Create a password">
 
-<button onclick="window.location.href='dashboard.html'">
+<button id="signupBtn">
 Create Account
 </button>
 
@@ -197,6 +197,95 @@ Login
 
 </div>
 
-</body>
+<script>
 
-</html>
+const SUPABASE_URL =
+'https://xdzwilovrapjftnzldfl.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
+
+const supabase =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+document
+.getElementById('signupBtn')
+.addEventListener('click', async () => {
+
+const email =
+document
+.getElementById('signup_email')
+.value;
+
+const password =
+document
+.getElementById('signup_password')
+.value;
+
+const full_name =
+document
+.getElementById('full_name')
+.value;
+
+const username =
+document
+.getElementById('username')
+.value;
+
+const { error } =
+await supabase.auth.signUp({
+email,
+password,
+options:{
+data:{
+full_name,
+username
+}
+}
+});
+
+if(error){
+alert(error.message);
+return;
+}
+
+alert(
+'Account created. Check your email for confirmation.'
+);
+
+});
+
+document
+.getElementById('loginBtn')
+.addEventListener('click', async () => {
+
+const email =
+document
+.getElementById('login_email')
+.value;
+
+const password =
+document
+.getElementById('login_password')
+.value;
+
+const { error } =
+await supabase.auth.signInWithPassword({
+email,
+password
+});
+
+if(error){
+alert(error.message);
+return;
+}
+
+window.location.href =
+'dashboard.html';
+
+});
+
+</script>
