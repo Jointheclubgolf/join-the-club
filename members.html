@@ -104,7 +104,13 @@ email: email,
 password: password
 });
 
-alert(JSON.stringify(result));
+console.log(result);
+
+if(result.error){
+    alert("ERROR: " + result.error.message);
+} else {
+    alert("SIGNUP COMPLETED");
+}
 
 };
 
