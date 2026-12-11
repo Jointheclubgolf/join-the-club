@@ -76,12 +76,36 @@ Login
 
 <script>
 
-alert("SCRIPT STARTED");
+const SUPABASE_URL =
+'https://xdzwilovrapjftnzldfl.supabase.co';
 
-alert(typeof window.supabase);
+const SUPABASE_KEY =
+'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
 
-document.getElementById('signupBtn').onclick = function () {
-    alert("BUTTON CLICKED");
+const supabase =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+document.getElementById('signupBtn').onclick = async function () {
+
+const email =
+document.getElementById('signup_email').value;
+
+const password =
+document.getElementById('signup_password').value;
+
+alert("TRYING SIGNUP");
+
+const result =
+await supabase.auth.signUp({
+email: email,
+password: password
+});
+
+alert(JSON.stringify(result));
+
 };
 
 </script>
