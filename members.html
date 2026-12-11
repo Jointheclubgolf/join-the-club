@@ -82,41 +82,85 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
 
-const supabase =
-window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
 );
 
-alert("SCRIPT LOADED");
+console.log("Supabase initialized");
 
-document.getElementById('signupBtn').onclick = async function () {
+document.getElementById('signupBtn').addEventListener('click', async () => {
 
-const email =
-document.getElementById('signup_email').value;
+    const email =
+        document.getElementById('signup_email').value.trim();
 
-const password =
-document.getElementById('signup_password').value;
+    const password =
+        document.getElementById('signup_password').value;
 
-alert("TRYING SIGNUP");
+    if (!email || !password) {
+        alert("Enter email and password");
+        return;
+    }
 
-const result =
-await supabase.auth.signUp({
-email: email,
-password: password
+    try {
+
+        const { data, error } =
+            await supabase.auth.signUp({
+                email: email,
+                password: password
+            });
+
+        if (error) {
+            alert("Signup Error: " + error.message);
+            console.error(error);
+            return;
+        }
+
+        alert("Account Created - Check Your Email");
+
+        console.log(data);
+
+    } catch (err) {
+
+        alert("Error: " + err.message);
+        console.error(err);
+
+    }
+
 });
 
-console.log(result);
+document.getElementById('loginBtn').addEventListener('click', async () => {
 
-if(result.error){
-    alert("ERROR: " + result.error.message);
-} else {
-    alert("SIGNUP COMPLETED");
-}
+    const email =
+        document.getElementById('login_email').value.trim();
 
-};
+    const password =
+        document.getElementById('login_password').value;
+
+    try {
+
+        const { data, error } =
+            await supabase.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if (error) {
+            alert("Login Error: " + error.message);
+            return;
+        }
+
+        alert("Login Successful");
+
+        window.location.href = "dashboard.html";
+
+    } catch (err) {
+
+        alert("Error: " + err.message);
+        console.error(err);
+
+    }
+
+});
 
 </script>
-</body>
-</html>
