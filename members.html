@@ -96,38 +96,7 @@ alert("CREATE BUTTON CLICKED");
 
 });
 
-const email =
-document.getElementById('signup_email').value;
 
-const password =
-document.getElementById('signup_password').value;
-
-const full_name =
-document.getElementById('full_name').value;
-
-const username =
-document.getElementById('username').value;
-
-const { error } =
-await supabase.auth.signUp({
-email,
-password,
-options:{
-data:{
-full_name,
-username
-}
-}
-});
-
-if(error){
-alert(error.message);
-return;
-}
-
-alert('Account Created');
-
-});
 
 document
 .getElementById('loginBtn')
@@ -155,11 +124,6 @@ return;
 }
 
 alert('Login Successful');
-
-window.location.href =
-'dashboard.html';
-
-});
 
 </script>
 
