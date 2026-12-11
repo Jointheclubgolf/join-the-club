@@ -82,9 +82,10 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
 
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+const clubSupabase =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
 console.log("Supabase initialized");
@@ -105,7 +106,8 @@ document.getElementById('signupBtn').addEventListener('click', async () => {
     try {
 
         const { data, error } =
-            await supabase.auth.signUp({
+await clubSupabase.auth.signUp({
+
                 email: email,
                 password: password
             });
