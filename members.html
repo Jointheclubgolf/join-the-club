@@ -76,21 +76,16 @@ Login
 
 <script>
 
+alert("SCRIPT STARTED");
 
-document
-.getElementById('signupBtn')
-.addEventListener('click', async () => {
+alert(typeof window.supabase);
 
-alert("BUTTON CLICKED");
+document.getElementById('signupBtn').onclick = function () {
+    alert("BUTTON CLICKED");
+};
 
-});
-
-document
-.getElementById('loginBtn')
-.addEventListener('click', () => {
-
-alert("LOGIN BUTTON CLICKED");
-
-});
+document.getElementById('loginBtn').onclick = function () {
+    alert("LOGIN BUTTON CLICKED");
+};
 
 </script>
