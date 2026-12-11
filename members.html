@@ -1,124 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Become A Member | Join The Club</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
 body{
     font-family:Arial,sans-serif;
     background:#0f5b2e;
-    padding:40px 20px;
+    padding:40px;
 }
 
 .container{
-    max-width:800px;
+    max-width:700px;
     margin:auto;
     background:white;
     padding:40px;
     border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.25);
-}
-
-h1,h2{
-    color:#0f5b2e;
-    text-align:center;
-    margin-bottom:20px;
-}
-
-.intro{
-    text-align:center;
-    line-height:1.8;
-    margin-bottom:25px;
-}
-
-.benefits{
-    background:#f5f5f5;
-    padding:25px;
-    border-radius:12px;
-    margin-bottom:35px;
-}
-
-.benefits p{
-    margin-bottom:10px;
-}
-
-label{
-    display:block;
-    font-weight:bold;
-    margin-top:15px;
-    margin-bottom:8px;
 }
 
 input{
     width:100%;
-    padding:15px;
-    border:1px solid #ccc;
-    border-radius:8px;
+    padding:12px;
     margin-bottom:15px;
-    font-size:16px;
 }
 
 button{
     width:100%;
-    padding:18px;
+    padding:14px;
     background:#FFD700;
     border:none;
-    border-radius:10px;
-    font-size:18px;
-    font-weight:bold;
+    border-radius:8px;
     cursor:pointer;
 }
-
-button:hover{
-    background:#ffea00;
-}
-
-.divider{
-    margin:40px 0;
-    border-top:2px solid #ddd;
-}
-
-.home-link{
-    margin-top:30px;
-    text-align:center;
-}
-
-.home-link a{
-    text-decoration:none;
-    color:#0f5b2e;
-    font-weight:bold;
-}
-
-@media(max-width:768px){
-
-body{
-    padding:15px;
-}
-
-.container{
-    padding:25px;
-}
-
-h1{
-    font-size:30px;
-}
-
-}
-
 </style>
-
 </head>
 
 <body>
@@ -127,81 +46,35 @@ h1{
 
 <h1>Become A Member</h1>
 
-<p class="intro">
+<h3>Create Account</h3>
 
-Create your Join The Club account and start building your golf story.
+<input type="text" id="full_name" placeholder="Full Name">
 
-Track your registered golf balls, follow their journeys,
-upload stories, and receive email alerts whenever one of your balls
-is found or updated.
+<input type="email" id="signup_email" placeholder="Email">
 
-</p>
+<input type="text" id="username" placeholder="Username">
 
-<div class="benefits">
-
-<p>✅ Track Your Registered Balls</p>
-<p>✅ Follow Ball Stories Across Courses</p>
-<p>✅ Upload Photos And Videos</p>
-<p>✅ Share New Discoveries</p>
-<p>✅ Receive Email Alerts When Your Ball Is Found</p>
-<p>✅ Receive Notifications When New Story Updates Are Added</p>
-<p>✅ Build Your Personal Golf Story Timeline</p>
-<p>✅ Connect With Other Golfers</p>
-
-</div>
-
-<h2>Create Account</h2>
-
-<label>Name</label>
-<input type="text" id="full_name" placeholder="Enter your name">
-
-
-<label>Email</label>
-<input type="email" id="signup_email" placeholder="Enter your email">
-
-
-<label>Username</label>
-<input type="text" id="username" placeholder="Choose a username">
-
-<label>Password</label>
-<input type="password" id="signup_password" placeholder="Create a password">
+<input type="password" id="signup_password" placeholder="Password">
 
 <button id="signupBtn">
 Create Account
 </button>
 
-<div class="divider"></div>
+<hr>
 
-<h2>Already A Member?</h2>
+<h3>Login</h3>
 
-<label>Email</label>
-<input type="email" id="login_email" placeholder="Enter your email">
+<input type="email" id="login_email" placeholder="Email">
 
-
-<label>Password</label>
-<input type="password" id="login_password" placeholder="Enter your password">
+<input type="password" id="login_password" placeholder="Password">
 
 <button id="loginBtn">
 Login
 </button>
 
-<div class="home-link">
-
-<a href="index.html">
-
-← Return Home
-
-</a>
-
 </div>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-alert("SCRIPT RUNNING");
-alert("SUPABASE LOADED");
 
 const SUPABASE_URL =
 'https://xdzwilovrapjftnzldfl.supabase.co';
@@ -214,8 +87,6 @@ window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
-
-alert("Supabase client created");
 
 document
 .getElementById('signupBtn')
@@ -250,9 +121,7 @@ alert(error.message);
 return;
 }
 
-alert(
-'Account created. Check your email for confirmation.'
-);
+alert('Account Created');
 
 });
 
@@ -277,96 +146,7 @@ alert(error.message);
 return;
 }
 
-window.location.href = 'dashboard.html';
-
-});
-
-</script>
-
-
-
-const SUPABASE_KEY =
-'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
-
-const supabase =
-window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-alert("Supabase client created");
-
-document
-.getElementById('signupBtn')
-.addEventListener('click', async () => {
-
-const email =
-document
-.getElementById('signup_email')
-.value;
-
-const password =
-document
-.getElementById('signup_password')
-.value;
-
-const full_name =
-document
-.getElementById('full_name')
-.value;
-
-const username =
-document
-.getElementById('username')
-.value;
-
-const { error } =
-await supabase.auth.signUp({
-email,
-password,
-options:{
-data:{
-full_name,
-username
-}
-}
-});
-
-if(error){
-alert(error.message);
-return;
-}
-
-alert(
-'Account created. Check your email for confirmation.'
-);
-
-});
-
-document
-.getElementById('loginBtn')
-.addEventListener('click', async () => {
-
-const email =
-document
-.getElementById('login_email')
-.value;
-
-const password =
-document
-.getElementById('login_password')
-.value;
-
-const { error } =
-await supabase.auth.signInWithPassword({
-email,
-password
-});
-
-if(error){
-alert(error.message);
-return;
-}
+alert('Login Successful');
 
 window.location.href =
 'dashboard.html';
@@ -376,5 +156,4 @@ window.location.href =
 </script>
 
 </body>
-
 </html>
