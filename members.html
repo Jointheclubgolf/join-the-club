@@ -76,13 +76,23 @@ Login
 
 <script>
 
-alert("SCRIPT IS RUNNING");
+const SUPABASE_URL =
+'https://xdzwilovrapjftnzldfl.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
+
+const supabase =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
 document
 .getElementById('signupBtn')
-.addEventListener('click', () => {
+.addEventListener('click', async () => {
 
-alert("CREATE BUTTON CLICKED");
+alert("BUTTON CLICKED");
 
 });
 
