@@ -24,6 +24,7 @@ body{
 /* HERO IMAGE */
 
 .hero{
+    max-height:750px;
     overflow:hidden;
 }
 
@@ -32,6 +33,7 @@ body{
     height:auto;
     display:block;
 }
+
 
 /* BUTTONS */
 
@@ -147,6 +149,10 @@ body{
 
 @media(max-width:768px){
 
+.hero{
+    max-height:none;
+}
+
 .hero-buttons{
     flex-direction:column;
     align-items:center;
@@ -188,11 +194,12 @@ body{
     </a>
 
     <a href="track.html" class="button">
-        Track A Ball
-  
-    <a href="founders.html" class="button">
-        Founder's Collection
-    </a>
+    Track A Ball
+</a>
+
+<a href="founders.html" class="button">
+    Founder's Collection
+</a>
 
     <a href="members.html" class="button">
 Create Free Account
