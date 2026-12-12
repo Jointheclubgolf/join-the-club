@@ -182,13 +182,17 @@ console.log("ERROR =", error);
 
 if(error){
 
+console.log("ERROR =", error);
+
 document.getElementById(
 'timelineContainer'
-).innerHTML = error.message;
+).innerHTML =
+JSON.stringify(error);
 
 return;
 
 }
+console.log("DATA =", data);
 
 document.getElementById('storyCount').innerText =
 data.length;
