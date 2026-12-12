@@ -37,6 +37,10 @@ button{
     border-radius:8px;
     cursor:pointer;
 }
+
+h1,h3{
+    margin-bottom:15px;
+}
 </style>
 </head>
 
@@ -76,19 +80,14 @@ Login
 
 <script>
 
-const SUPABASE_URL =
-'https://xdzwilovrapjftnzldfl.supabase.co';
+const SUPABASE_URL = 'https://xdzwilovrapjftnzldfl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
 
-const SUPABASE_KEY =
-'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
-
-const clubSupabase =
+const supabaseClient =
 window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+    SUPABASE_URL,
+    SUPABASE_KEY
 );
-
-console.log("Supabase initialized");
 
 document.getElementById('signupBtn').addEventListener('click', async () => {
 
@@ -99,33 +98,28 @@ document.getElementById('signupBtn').addEventListener('click', async () => {
         document.getElementById('signup_password').value;
 
     if (!email || !password) {
-        alert("Enter email and password");
+        alert('Please enter email and password');
         return;
     }
 
     try {
 
-        const { data, error } =
-await clubSupabase.auth.signUp({
-
-                email: email,
-                password: password
+        const { error } =
+            await supabaseClient.auth.signUp({
+                email,
+                password
             });
 
         if (error) {
-            alert("Signup Error: " + error.message);
-            console.error(error);
+            alert(error.message);
             return;
         }
 
-        alert("Account Created - Check Your Email");
-
-        console.log(data);
+        alert('Account created. Check your email for confirmation.');
 
     } catch (err) {
 
-        alert("Error: " + err.message);
-        console.error(err);
+        alert(err.message);
 
     }
 
@@ -141,28 +135,30 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
 
     try {
 
-        const { data, error } =
-            await supabase.auth.signInWithPassword({
-                email: email,
-                password: password
+        const { error } =
+            await supabaseClient.auth.signInWithPassword({
+                email,
+                password
             });
 
         if (error) {
-            alert("Login Error: " + error.message);
+            alert(error.message);
             return;
         }
 
-        alert("Login Successful");
+        alert('Login successful');
 
-        window.location.href = "dashboard.html";
+        window.location.href = 'dashboard.html';
 
     } catch (err) {
 
-        alert("Error: " + err.message);
-        console.error(err);
+        alert(err.message);
 
     }
 
 });
 
 </script>
+
+</body>
+</html>
