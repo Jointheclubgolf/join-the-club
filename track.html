@@ -379,9 +379,14 @@ await supabaseClient
 });
 
 if(error){
-    document.getElementById('confirmation').innerHTML =
-    error.message;
-    return;
+
+console.log(error);
+
+document.getElementById('confirmation').innerHTML =
+JSON.stringify(error);
+
+return;
+
 }
 
 document.getElementById('confirmation').innerHTML =
