@@ -328,7 +328,13 @@ ${html}
 }
 
 
-function submitSighting(){
+async function submitSighting(){
+
+const ballId =
+document.getElementById('sightingBallId')
+.value
+.trim()
+.toUpperCase();
 
 const course =
 document.getElementById('course').value;
@@ -345,13 +351,8 @@ document.getElementById('state').value;
 const story =
 document.getElementById('story').value;
 
-const photo =
-document.getElementById('photo').files.length;
-
-const video =
-document.getElementById('video').files.length;
-
 if(
+ballId === '' ||
 course === '' ||
 hole === '' ||
 city === '' ||
@@ -363,39 +364,26 @@ document.getElementById('confirmation').innerHTML =
 return;
 }
 
-document.getElementById('confirmation').innerHTML = `
+const { error } =
+await supabaseClient
+.from('sightings')
+.insert({
+    ball_id: ballId,
+    course: course,
+    hole: hole,
+    city: city,
+    state: state,
+    story: story
+});
 
-✅ Sighting Submitted
+if(error){
+    document.getElementById('confirmation').innerHTML =
+    error.message;
+    return;
+}
 
-<br><br>
-
-Course: ${course}
-
-<br>
-
-Hole: ${hole}
-
-<br>
-
-Location: ${city}, ${state}
-
-<br><br>
-
-Photo Uploaded: ${photo ? 'Yes' : 'No'}
-
-<br>
-
-Video Uploaded: ${video ? 'Yes' : 'No'}
-
-<br><br>
-
-"${story}"
-
-<br><br>
-
-Database integration coming soon.
-
-`;
+document.getElementById('confirmation').innerHTML =
+'✅ Sighting Saved To Database';
 
 }
 
