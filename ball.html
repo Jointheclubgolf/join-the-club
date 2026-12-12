@@ -175,7 +175,6 @@ const { data, error } =
 await supabaseClient
 .from('sightings')
 .select('*')
-.eq('ball_id', ballId)
 .order('created_at',{ascending:true});
 console.log("DATA =", data);
 console.log("ERROR =", error);
