@@ -165,6 +165,8 @@ params.get('id') || 'JTC-0001';
 document.getElementById('ballTitle').innerText =
 ballId;
 
+console.log("BALL ID =", ballId);
+
 loadBall();
 
 async function loadBall(){
@@ -175,6 +177,8 @@ await supabaseClient
 .select('*')
 .eq('ball_id', ballId)
 .order('created_at',{ascending:true});
+console.log("DATA =", data);
+console.log("ERROR =", error);
 
 if(error){
 
