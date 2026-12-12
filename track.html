@@ -140,6 +140,8 @@ button:hover{
 
 </style>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
 
 <body>
@@ -186,6 +188,16 @@ Enter a Ball ID to view its history.
 <div class="card">
 
 <h2>Add A New Sighting</h2>
+<h2>Add A New Sighting</h2>
+
+<label>Ball ID</label>
+
+<input
+type="text"
+id="sightingBallId"
+placeholder="JTC-0001">
+
+<label>Course Name</label>
 
 <label>Course Name</label>
 <input type="text" id="course" placeholder="Augusta National">
@@ -231,7 +243,19 @@ Submit Sighting
 
 <script>
 
-function trackBall(){
+const SUPABASE_URL =
+'https://xdzwilovrapjftnzldfl.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
+
+const supabaseClient =
+window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function trackBall(){
 
 const ballId =
 document.getElementById('ballId')
@@ -243,69 +267,66 @@ const journey =
 document.getElementById('journey');
 
 if(ballId === ''){
-
-journey.innerHTML =
-'Please enter a Ball ID.';
-
-return;
-
+    journey.innerHTML =
+    'Please enter a Ball ID.';
+    return;
 }
+
+const { data, error } =
+await supabaseClient
+.from('sightings')
+.select('*')
+.eq('ball_id', ballId)
+.order('created_at', { ascending:true });
+
+if(error){
+    journey.innerHTML = error.message;
+    return;
+}
+
+if(!data || data.length === 0){
+    journey.innerHTML =
+    'No sightings found for this ball.';
+    return;
+}
+
+let html = '';
+
+data.forEach(item => {
+
+html += `
+
+<div class="entry">
+
+<h4>${item.course}</h4>
+
+<p>
+${item.city}, ${item.state}<br>
+Hole ${item.hole}<br><br>
+
+${item.story}
+</p>
+
+</div>
+
+`;
+
+});
 
 journey.innerHTML = `
 
 <h3>🏆 ${ballId}</h3>
 
-<p><strong>Status:</strong> Active</p>
-
-<p><strong>Stories:</strong> 12</p>
-
-<p><strong>Courses Visited:</strong> 4</p>
-
-<p><strong>Golfers:</strong> 6</p>
-
 <div class="timeline">
 
-<div class="entry">
-<h4>Founder Collection Release</h4>
-<p>Issued as part of the Join The Club Founder's Collection.</p>
-</div>
-
-<div class="entry">
-<h4>Inverness Club</h4>
-<p>
-Toledo, Ohio<br>
-Hole 4<br>
-Played by original owner.
-</p>
-</div>
-
-<div class="entry">
-<h4>Lost On Hole 14</h4>
-<p>
-The ball disappeared into the rough and began a new chapter.
-</p>
-</div>
-
-<div class="entry">
-<h4>First Rediscovery</h4>
-<p>
-Found by another golfer and returned to play.
-</p>
-</div>
+${html}
 
 </div>
-
-<p>
-The story continues...
-</p>
-
-<a href="ball.html" class="full-story-btn">
-🏆 View Full Story
-</a>
 
 `;
 
 }
+
 
 function submitSighting(){
 
