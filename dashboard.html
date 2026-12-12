@@ -279,17 +279,62 @@ View My Profile
 
 </div>
 
-</body>
-
-</html>
-
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-/* stats code goes here */
+const SUPABASE_URL =
+'https://xdzwilovrapjftnzldfl.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
+
+const supabaseClient =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+loadStats();
+
+async function loadStats(){
+
+const { data, error } =
+await supabaseClient
+.from('sightings')
+.select('*');
+
+if(error){
+console.log(error);
+return;
+}
+
+document.getElementById('storiesCount').innerText =
+data.length;
+
+const uniqueBalls =
+new Set(data.map(x => x.ball_id));
+
+document.getElementById('ballsCount').innerText =
+uniqueBalls.size;
+
+const uniqueCourses =
+new Set(data.map(x => x.course));
+
+document.getElementById('coursesCount').innerText =
+uniqueCourses.size;
+
+if(data.length > 0){
+
+const latest =
+data[data.length - 1];
+
+document.getElementById('latestBall').innerText =
+latest.ball_id;
+
+}
+
+}
 
 </script>
 
