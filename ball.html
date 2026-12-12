@@ -1,147 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>JTC-0001 | Join The Club</title>
+<title>Join The Club Ball Tracker</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
 body{
-    font-family:Arial,sans-serif;
-    background:#0f5b2e;
-    color:white;
+font-family:Arial,sans-serif;
+background:#0f5b2e;
+color:white;
+margin:0;
+padding:0;
 }
 
 .container{
-    max-width:1100px;
-    margin:auto;
-    padding:30px 20px;
+max-width:1100px;
+margin:auto;
+padding:30px;
 }
 
 .hero{
-    background:white;
-    color:black;
-    padding:35px;
-    border-radius:20px;
-    text-align:center;
-    margin-bottom:25px;
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+text-align:center;
+margin-bottom:25px;
 }
 
 .hero h1{
-    color:#0f5b2e;
-    margin-bottom:10px;
-}
-
-.trophy{
-    font-size:32px;
-    margin-bottom:15px;
+color:#0f5b2e;
 }
 
 .stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:15px;
-    margin-top:25px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin-top:25px;
 }
 
 .stat{
-    background:#f5f5f5;
-    color:black;
-    padding:18px;
-    border-radius:12px;
+background:#f5f5f5;
+padding:15px;
+border-radius:12px;
+color:black;
 }
 
 .timeline{
-    background:white;
-    color:black;
-    padding:35px;
-    border-radius:20px;
-    margin-bottom:25px;
-}
-
-.timeline h2{
-    color:#0f5b2e;
-    margin-bottom:25px;
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
 }
 
 .entry{
-    border-left:4px solid #FFD700;
-    padding-left:18px;
-    margin-bottom:25px;
+border-left:4px solid #FFD700;
+padding-left:15px;
+margin-bottom:20px;
 }
 
 .entry h4{
-    color:#0f5b2e;
-    margin-bottom:8px;
-}
-
-.trophies{
-    background:white;
-    color:black;
-    padding:35px;
-    border-radius:20px;
-    margin-bottom:25px;
-}
-
-.badge{
-    display:inline-block;
-    background:#FFD700;
-    color:black;
-    padding:10px 15px;
-    border-radius:20px;
-    margin:5px;
-    font-weight:bold;
-}
-
-.buttons{
-    text-align:center;
+color:#0f5b2e;
+margin-bottom:10px;
 }
 
 .button{
-    display:inline-block;
-    background:#FFD700;
-    color:black;
-    text-decoration:none;
-    padding:15px 25px;
-    border-radius:10px;
-    font-weight:bold;
-    margin:10px;
-}
-
-.button:hover{
-    background:#ffea00;
-}
-
-@media(max-width:768px){
-
-.container{
-    padding:15px;
-}
-
-.hero,
-.timeline,
-.trophies{
-    padding:20px;
-}
-
-.stats{
-    grid-template-columns:1fr;
-}
-
-.button{
-    display:block;
-}
-
+display:inline-block;
+background:#FFD700;
+color:black;
+padding:15px 25px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+margin-top:20px;
 }
 
 </style>
@@ -154,20 +90,16 @@ body{
 
 <div class="hero">
 
-<div class="trophy">
-🏆 Founder Ball
-</div>
+<h1 id="ballTitle">Loading...</h1>
 
-<h1>JTC-0001</h1>
-
-<p>
-One of the original Founder Collection golf balls.
+<p id="ballSubtitle">
+Every Golf Ball Has A Story
 </p>
 
 <div class="stats">
 
 <div class="stat">
-
+<strong>Stories</strong><br>
 <span id="storyCount">0</span>
 </div>
 
@@ -188,266 +120,126 @@ Active
 
 </div>
 
+</div>
+
 <div class="timeline">
 
 <h2>Ball Timeline</h2>
 
 <div id="timelineContainer">
-Loading timeline...
-</div>
 
-<p>
-JTC-0001 was released as one of the original Founder Collection golf balls.
-</p>
-
-</div>
-
-<div class="entry">
-
-<h4>⛳ Played At Inverness Club</h4>
-
-<p>
-Added to play by a member at Inverness Club in Toledo, Ohio.
-</p>
-
-</div>
-
-<div class="entry">
-
-<h4>🔍 Found At Inverness Club</h4>
-
-<p>
-Another golfer discovered JTC-0001 near Hole 14 and continued the journey.
-</p>
-
-<img
-src="Designer (37).png"
-alt="JTC-0001 Found At Inverness Club"
-style="
-width:100%;
-max-width:900px;
-border-radius:15px;
-margin-top:15px;
-box-shadow:0 8px 20px rgba(0,0,0,.2);
-">
-
-<p style="
-margin-top:12px;
-font-style:italic;
-color:#555;
-">
-First documented discovery of JTC-0001. The finder decided to continue the story and return the ball to play.
-</p>
-
-<div style="
-margin-top:15px;
-background:#f5f5f5;
-padding:15px;
-border-radius:12px;
-text-align:center;
-">
-
-<button onclick="voteFind(this)">
-⛳ Great Find
-</button>
-
-<span class="findVotes">0</span>
-
-<br><br>
-
-<button onclick="voteLegend(this)">
-🏆 Legendary Find
-</button>
-
-<span class="legendVotes">0</span>
+Loading Ball Story...
 
 </div>
 
 </div>
 
-<div class="entry">
-
-<h4>⛳ Played At Pinehurst Resort</h4>
-
-<p>
-JTC-0001 was brought to Pinehurst and returned to play.
-</p>
-
-</div>
-
-<div class="entry">
-
-<h4>🔍 Found At Pinehurst</h4>
-
-<p>
-A golfer located the ball near Hole 6 and continued its story.
-</p>
-
-<img
-src="Pinehurst image.png"
-alt="JTC-0001 Found At Pinehurst"
-style="
-width:100%;
-max-width:900px;
-border-radius:15px;
-margin-top:15px;
-box-shadow:0 8px 20px rgba(0,0,0,.25);
-">
-
-<p style="
-margin-top:12px;
-font-style:italic;
-color:#555;
-">
-JTC-0001 was discovered near Hole 6 and returned to play, continuing its journey through the Join The Club community.
-</p>
-
-<div style="
-margin-top:15px;
-background:#f5f5f5;
-padding:15px;
-border-radius:12px;
-text-align:center;
-">
-
-<button onclick="voteFind(this)">
-⛳ Great Find
-</button>
-
-<span class="findVotes">0</span>
-
-<br><br>
-
-<button onclick="voteLegend(this)">
-🏆 Legendary Find
-</button>
-
-<span class="legendVotes">0</span>
-
-</div>
-
-</div>
-
-<div class="entry">
-
-<h4>⛳ Played At Augusta National</h4>
-
-<p>
-The ball returned to play during a new round and continued its travels.
-</p>
-
-</div>
-
-<div class="entry">
-
-<h4>🔍 Found At Augusta National</h4>
-
-<p>
-A golfer discovered JTC-0001 beside the pine straw near the edge of the fairway and chose to continue its journey.
-</p>
-
-<img
-src="Brandon.png"
-alt="JTC-0001 Found At Augusta National"
-style="
-width:100%;
-max-width:900px;
-border-radius:15px;
-margin-top:15px;
-box-shadow:0 8px 20px rgba(0,0,0,.25);
-">
-
-<p style="
-margin-top:12px;
-font-style:italic;
-color:#555;
-">
-Found beside the pine straw at Augusta National. Rather than leaving the ball behind, the golfer returned JTC-0001 to play and added another chapter to its story.
-</p>
-<div style="
-margin-top:15px;
-background:#f5f5f5;
-padding:15px;
-border-radius:12px;
-text-align:center;
-">
- 
-<button onclick="voteFind(this)">
-⛳ Great Find
-</button>
- 
-<span class="findVotes">0</span>
- 
-<br><br>
- 
-<button onclick="voteLegend(this)">
-🏆 Legendary Find
-</button>
- 
-<span class="legendVotes">0</span>
- 
-</div>
-
-</div>
-
-</div>
-
-<div class="trophies">
-
-<h2>Trophies & Achievements</h2>
-
-<span class="badge">🏆 Founder Ball</span>
-
-<span class="badge">🌎 Traveler</span>
-
-<span class="badge">📖 Storyteller</span>
-
-<span class="badge">⛳ Community Favorite</span>
-
-<span class="badge">🔍 Multiple Finds</span>
-
-</div>
-
-<div class="buttons">
+<br>
 
 <a href="track.html" class="button">
 Track Another Ball
 </a>
 
-<a href="members.html" class="button">
-Join The Club
-</a>
-
-<a href="index.html" class="button">
-Return Home
-</a>
-
 </div>
 
-</div>
 <script>
 
-function voteFind(button){
-  const votes =
-  button.parentElement.querySelector('.findVotes');
+const SUPABASE_URL =
+'https://xdzwilovrapjftnzldfl.supabase.co';
 
-  votes.innerText =
-  parseInt(votes.innerText) + 1;
+const SUPABASE_KEY =
+'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
 
-  button.disabled = true;
+const supabaseClient =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const params =
+new URLSearchParams(window.location.search);
+
+const ballId =
+params.get('id') || 'JTC-0001';
+
+document.getElementById('ballTitle').innerText =
+ballId;
+
+loadBall();
+
+async function loadBall(){
+
+const { data, error } =
+await supabaseClient
+.from('sightings')
+.select('*')
+.eq('ball_id', ballId)
+.order('created_at',{ascending:true});
+
+if(error){
+
+document.getElementById(
+'timelineContainer'
+).innerHTML = error.message;
+
+return;
+
 }
 
-function voteLegend(button){
-  const votes =
-  button.parentElement.querySelector('.legendVotes');
+document.getElementById('storyCount').innerText =
+data.length;
 
-  votes.innerText =
-  parseInt(votes.innerText) + 1;
+const uniqueCourses =
+new Set(data.map(x => x.course));
 
-  button.disabled = true;
+document.getElementById('courseCount').innerText =
+uniqueCourses.size;
+
+document.getElementById('golferCount').innerText =
+data.length;
+
+let html = '';
+
+if(data.length === 0){
+
+html =
+'<p>No stories have been submitted for this ball yet.</p>';
+
+}
+
+data.forEach(item => {
+
+html += `
+<div class="entry">
+
+<h4>${item.course}</h4>
+
+<p>
+
+${item.city}, ${item.state}
+
+<br>
+
+Hole ${item.hole}
+
+<br><br>
+
+${item.story}
+
+</p>
+
+</div>
+`;
+
+});
+
+document.getElementById(
+'timelineContainer'
+).innerHTML = html;
+
 }
 
 </script>
-</body>
 
+</body>
 </html>
