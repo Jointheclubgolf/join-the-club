@@ -305,6 +305,19 @@ ${item.city}, ${item.state}<br>
 Hole ${item.hole}<br><br>
 
 ${item.story}
+
+${item.photo_url ?
+`<br><br>
+<img
+src="${item.photo_url}"
+style="
+width:100%;
+max-width:600px;
+border-radius:12px;
+margin-top:15px;
+">`
+: ''}
+
 </p>
 
 </div>
