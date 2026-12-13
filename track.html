@@ -377,10 +377,13 @@ if(photoFile){
 const photoName =
 Date.now() + '-' + photoFile.name;
 
-const { error: photoError } =
+const { data: photoData, error: photoError } =
 await supabaseClient.storage
 .from('sightings')
 .upload(photoName, photoFile);
+
+console.log("PHOTO DATA", photoData);
+console.log("PHOTO ERROR", photoError);
 
 if(photoError){
 
