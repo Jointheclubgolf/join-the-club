@@ -351,6 +351,12 @@ document.getElementById('state').value;
 const story =
 document.getElementById('story').value;
 
+const photoFile =
+document.getElementById('photo').files[0];
+
+const videoFile =
+document.getElementById('video').files[0];
+
 if(
 ballId === '' ||
 course === '' ||
@@ -363,6 +369,29 @@ document.getElementById('confirmation').innerHTML =
 'Please complete all fields.';
 return;
 }
+let photoUrl = '';
+let videoUrl = '';
+
+if(photoFile){
+
+const photoName =
+Date.now() + '-' + photoFile.name;
+
+const { error: photoError } =
+await supabaseClient.storage
+.from('sightings')
+.upload(photoName, photoFile);
+
+if(!photoError){
+
+photoUrl =
+SUPABASE_URL +
+'/storage/v1/object/public/sightings/' +
+photoName;
+
+}
+
+}
 
 const { error } =
 await supabaseClient
@@ -373,7 +402,9 @@ await supabaseClient
     hole: hole,
     city: city,
     state: state,
-    story: story
+    story: story,
+    photo_url: photoUrl,
+    video_url: videoUrl
 });
 
 if(error){
