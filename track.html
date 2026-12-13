@@ -382,12 +382,18 @@ await supabaseClient.storage
 .from('sightings')
 .upload(photoName, photoFile);
 
-if(!photoError){
+if(photoError){
+
+console.log('PHOTO ERROR', photoError);
+
+}else{
 
 photoUrl =
 SUPABASE_URL +
 '/storage/v1/object/public/sightings/' +
 photoName;
+
+console.log('PHOTO URL', photoUrl);
 
 }
 
