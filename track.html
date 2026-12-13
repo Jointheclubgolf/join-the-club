@@ -307,15 +307,21 @@ Hole ${item.hole}<br><br>
 ${item.story}
 
 ${item.photo_url ?
-`<br><br>
+`
+<br><br>
+
 <img
 src="${item.photo_url}"
 style="
 width:100%;
-max-width:600px;
+max-width:450px;
 border-radius:12px;
 margin-top:15px;
-">`
+display:block;
+"
+>
+
+`
 : ''}
 
 </p>
@@ -395,9 +401,6 @@ await supabaseClient.storage
 .from('sightings')
 .upload(photoName, photoFile);
 
-console.log("PHOTO DATA", photoData);
-console.log("PHOTO ERROR", photoError);
-console.log("ROLE TEST");
 
 if(photoError){
 
@@ -443,6 +446,11 @@ return;
 
 document.getElementById('confirmation').innerHTML =
 '✅ Sighting Saved To Database';
+
+setTimeout(() => {
+window.location.href =
+'ball.html?id=' + ballId;
+}, 1500);
 
 }
 
