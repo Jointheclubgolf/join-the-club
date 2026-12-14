@@ -216,6 +216,9 @@ text-align:left;
 ">
 
 Enter one, two, or all three ball numbers from your sleeve.
+
+</p>
+
 <p style="
 font-size:14px;
 color:#0f5b2e;
@@ -228,22 +231,24 @@ Only one ball is required to begin your journey.
 
 </p>
 
-
-</p>
-
 <label>Member Name</label>
+
 <input
 type="text"
+id="memberName"
 placeholder="Enter your name">
 
 <label>Course</label>
+
 <input
 type="text"
+id="course"
 placeholder="Where are you playing?">
 
 <label>Comment</label>
 
 <textarea
+id="story"
 placeholder="Tell us about your sleeve, where you're playing, and how your journey begins..."></textarea>
 
 <button type="submit">
@@ -274,7 +279,7 @@ const SUPABASE_URL =
 'https://xdzwilovrapjftnzldfl.supabase.co';
 
 const SUPABASE_KEY =
-'PUT_YOUR_sb_publishable_KEY_HERE';
+'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
 
 const supabaseClient =
 window.supabase.createClient(
@@ -328,6 +333,8 @@ return;
 }
 
 alert('✅ Registration Saved');
+
+document.querySelector('form').reset();
 
 });
 
