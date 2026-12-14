@@ -266,6 +266,73 @@ Your story will be saved and added to the ball's journey.
 
 </section>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+'https://xdzwilovrapjftnzldfl.supabase.co';
+
+const SUPABASE_KEY =
+'PUT_YOUR_sb_publishable_KEY_HERE';
+
+const supabaseClient =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+document.querySelector('form')
+.addEventListener('submit', async function(e){
+
+e.preventDefault();
+
+const ball1 =
+'JTC-' +
+document.getElementById('ball1').value.trim();
+
+const ball2 =
+document.getElementById('ball2').value.trim()
+? 'JTC-' + document.getElementById('ball2').value.trim()
+: '';
+
+const ball3 =
+document.getElementById('ball3').value.trim()
+? 'JTC-' + document.getElementById('ball3').value.trim()
+: '';
+
+const memberName =
+document.querySelectorAll('input')[3].value;
+
+const course =
+document.querySelectorAll('input')[4].value;
+
+const story =
+document.querySelector('textarea').value;
+
+const { error } =
+await supabaseClient
+.from('sleeve_registrations')
+.insert({
+member_name: memberName,
+course: course,
+ball_1: ball1,
+ball_2: ball2,
+ball_3: ball3,
+story: story
+});
+
+if(error){
+alert(error.message);
+return;
+}
+
+alert('✅ Registration Saved');
+
+});
+
+</script>
+
 </body>
 
 </html>
