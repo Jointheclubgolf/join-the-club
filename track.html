@@ -162,10 +162,33 @@ Every Golf Ball Has A Story
 
 <h2>Find A Ball</h2>
 
+<div style="
+display:flex;
+align-items:center;
+max-width:350px;
+margin:auto;
+">
+
+<span style="
+background:#eee;
+color:black;
+padding:14px;
+border-radius:8px 0 0 8px;
+font-weight:bold;
+">
+JTC-
+</span>
+
 <input
 type="text"
 id="ballId"
-placeholder="Enter Ball ID (JTC-0001)">
+placeholder="0001"
+style="
+border-radius:0 8px 8px 0;
+margin-bottom:0;
+">
+
+</div>
 
 <button onclick="trackBall()">
 Track Ball
@@ -256,10 +279,10 @@ window.supabase.createClient(
 async function trackBall(){
 
 const ballId =
+'JTC-' +
 document.getElementById('ballId')
 .value
-.trim()
-.toUpperCase();
+.trim();
 
 const journey =
 document.getElementById('journey');
@@ -349,10 +372,11 @@ ${html}
 async function submitSighting(){
 
 const ballId =
+'JTC-' +
 document.getElementById('sightingBallId')
 .value
-.trim()
-.toUpperCase();
+.trim();
+
 
 const course =
 document.getElementById('course').value;
