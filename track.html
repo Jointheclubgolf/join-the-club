@@ -252,8 +252,6 @@ window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
-console.log('Supabase Connected');
-console.log(supabaseClient);
 
 async function trackBall(){
 
@@ -314,10 +312,11 @@ ${item.photo_url ?
 src="${item.photo_url}"
 style="
 width:100%;
-max-width:450px;
+max-width:500px;
 border-radius:12px;
 margin-top:15px;
 display:block;
+box-shadow:0 4px 12px rgba(0,0,0,.2);
 "
 >
 
@@ -399,7 +398,9 @@ Date.now() + '-' + photoFile.name;
 const { data: photoData, error: photoError } =
 await supabaseClient.storage
 .from('sightings')
-.upload(photoName, photoFile);
+.upload(photoName, photoFile, {
+upsert:false
+});
 
 
 if(photoError){
@@ -413,7 +414,6 @@ SUPABASE_URL +
 '/storage/v1/object/public/sightings/' +
 photoName;
 
-console.log('PHOTO URL', photoUrl);
 
 }
 
