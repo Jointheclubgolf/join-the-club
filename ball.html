@@ -198,6 +198,8 @@ return;
 
 }
 console.log("DATA =", data);
+console.log("FIRST RECORD =", data[0]);
+console.log("PHOTO URL =", data[0]?.photo_url);
 
 document.getElementById('storyCount').innerText =
 data.length;
