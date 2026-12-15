@@ -505,6 +505,37 @@ await supabaseClient
     photo_url: photoUrl,
     video_url: videoUrl
 });
+const { data: owner } =
+await supabaseClient
+.from('sleeve_registrations')
+.select('member_name,email')
+.or(
+`ball_1.eq.${ballId},
+ball_2.eq.${ballId},
+ball_3.eq.${ballId}`
+)
+.limit(1);
+
+if(owner && owner.length > 0){
+
+await supabaseClient
+.from('email_notifications')
+.insert({
+
+ball_id: ballId,
+
+recipient_email:
+owner[0].email,
+
+subject:
+'🏌️ Your Ball Was Found!',
+
+body:
+`${ballId} has a new sighting at ${course}.`
+
+});
+
+}
 
 if(error){
 
