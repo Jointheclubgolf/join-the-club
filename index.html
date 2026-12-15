@@ -150,66 +150,69 @@ body{
 
 /* MOBILE */
 
-@media(max-width:768px){
+@media (max-width:768px){
 
-.hero{
-    overflow-x:auto;
-}
+    .hero{
+        width:100%;
+    }
 
-.hero img{
-    width:900px;
-    max-width:none;
-    height:auto;
-    display:block;
-}
+    .hero img{
+        width:100%;
+        height:auto;
+        display:block;
+    }
 
-}
+    .hero-buttons{
+        position:static;
+        transform:none;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:12px;
+        padding:20px 15px;
+    }
 
-.hero{
-    max-height:none;
-}
+    .button{
+        width:100%;
+        max-width:380px;
+        min-width:0;
+        font-size:16px;
+        padding:16px;
+    }
 
-@media(max-width:768px){
+    .content{
+        padding:20px 12px;
+    }
 
-.hero{
-    position:relative;
-}
+    .card{
+        padding:20px;
+    }
 
-.hero-buttons{
-    position:absolute;
-    bottom:10px;
-    left:50%;
-    transform:translateX(-50%);
-    width:90%;
-    grid-template-columns:1fr;
-}
+    .card p{
+        font-size:16px;
+        line-height:1.6;
+    }
 
-}
+    .steps{
+        flex-direction:column;
+        gap:15px;
+    }
 
+    .step{
+        width:100%;
+    }
 
-
-.button{
-    width:90%;
-    max-width:350px;
-}
-
-.step{
-    width:100%;
-}
-
-.card{
-    padding:25px;
-}
-
-.card p{
-    font-size:16px;
-}
+    .stories,
+    .founders{
+        padding:20px;
+    }
 
 }
 
 </style>
 
 </head>
+    
 
 <body>
 
