@@ -38,14 +38,7 @@ body{
 /* BUTTONS */
 
 .hero-buttons{
-    background:#0f5b2e;
-    padding:30px 20px;
 
-    display:grid;
-    grid-template-columns:repeat(4, 240px);
-    justify-content:center;
-    gap:15px;
-}
 
 .button{
     display:inline-block;
@@ -163,9 +156,13 @@ body{
 }
 
 .hero-buttons{
+    position:static;
+    transform:none;
+
     grid-template-columns:1fr;
     justify-content:center;
 }
+
 
 
 .button{
@@ -196,17 +193,39 @@ body{
 <section class="hero">
     <img src="Hero-v2.jpg" alt="Join The Club Golf">
 </section>
-<div style="
-background:#FFD700;
-padding:20px;
-text-align:center;
-">
+<section class="hero" style="position:relative;">
+
+<img src="Hero-v2.jpg" alt="Join The Club Golf">
+
+<div class="hero-buttons">
 
 <a href="buy.html" class="button">
-🛒 SHOP NOW
+🛒 BUY NOW
+</a>
+
+<a href="start.html" class="button">
+🏌️ START MY STORY
+</a>
+
+<a href="track.html" class="button">
+🔍 TRACK A BALL
+</a>
+
+<a href="founders.html" class="button">
+🏆 FOUNDER'S COLLECTION
+</a>
+
+<a href="members.html" class="button">
+✅ CREATE ACCOUNT
+</a>
+
+<a href="members.html" class="button">
+👤 MEMBER LOGIN
 </a>
 
 </div>
+
+</section>
 
 <div class="hero-buttons">
 
