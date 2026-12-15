@@ -38,7 +38,17 @@ body{
 /* BUTTONS */
 
 .hero-buttons{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
 
+    display:grid;
+    grid-template-columns:repeat(3, 260px);
+    gap:15px;
+
+    z-index:10;
+}
 
 .button{
     display:inline-block;
@@ -82,7 +92,7 @@ body{
 
 .card h2{
     text-align:center;
-    margin-bottom:30px;
+    margin-bottom:10px;
     color:#0f5b2e;
 }
 
@@ -190,9 +200,7 @@ body{
 
 <body>
 
-<section class="hero">
-    <img src="Hero-v2.jpg" alt="Join The Club Golf">
-</section>
+
 <section class="hero" style="position:relative;">
 
 <img src="Hero-v2.jpg" alt="Join The Club Golf">
@@ -227,25 +235,6 @@ body{
 
 </section>
 
-<div class="hero-buttons">
-
-<a href="buy.html" class="button">
-🛒 BUY NOW
-</a>
-
-<a href="start.html" class="button">
-🏌️ START MY STORY
-</a>
-
-<a href="track.html" class="button">
-🔍 TRACK A BALL
-</a>
-
-<a href="founders.html" class="button">
-🏆 FOUNDER'S COLLECTION
-</a>
-
-</div>
 <section class="content">
 
 <div class="card">
