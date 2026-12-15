@@ -42,9 +42,9 @@ body{
     padding:30px 20px;
 
     display:grid;
-    grid-template-columns:repeat(2, 260px);
+    grid-template-columns:repeat(4, 240px);
     justify-content:center;
-    gap:20px;
+    gap:15px;
 }
 
 .button{
@@ -163,9 +163,10 @@ body{
 }
 
 .hero-buttons{
-    flex-direction:column;
-    align-items:center;
+    grid-template-columns:1fr;
+    justify-content:center;
 }
+
 
 .button{
     width:90%;
@@ -195,6 +196,17 @@ body{
 <section class="hero">
     <img src="Hero-v2.jpg" alt="Join The Club Golf">
 </section>
+<div style="
+background:#FFD700;
+padding:20px;
+text-align:center;
+">
+
+<a href="buy.html" class="button">
+🛒 SHOP NOW
+</a>
+
+</div>
 
 <div class="hero-buttons">
 
@@ -419,32 +431,6 @@ Buy Serialized Golf Balls or Create Your Own Tracking Number
 🛒 SHOP NOW
 </a>
 
-<section style="
-background:#FFD700;
-padding:30px;
-text-align:center;
-">
-
-<h2 style="
-color:#0f5b2e;
-margin-bottom:15px;
-">
-🛒 Join The Club Is Now Available
-</h2>
-
-<p style="
-color:black;
-font-size:20px;
-margin-bottom:20px;
-">
-Serialized Golf Balls and Bring-Your-Own-Ball Tracking Plans
-</p>
-
-<a href="buy.html" class="button">
-SHOP NOW
-</a>
-
-</section>
 
 </body>
 </html>
