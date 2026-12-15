@@ -505,15 +505,14 @@ await supabaseClient
     photo_url: photoUrl,
     video_url: videoUrl
 });
-const { data: owner, error: ownerError } =
-await supabaseClient
-.from('sleeve_registrations')
-.select('*')
-.or(
-`ball_1.eq.${ballId},
-ball_2.eq.${ballId},
-ball_3.eq.${ballId}`
+if(owner && owner.length > 0){
+
+console.log(
+'EMAIL FOUND:',
+owner[0].email
 );
+
+}
 
 console.log('BALL ID:', ballId);
 console.log('OWNER:', owner);
