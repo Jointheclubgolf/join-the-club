@@ -516,31 +516,27 @@ console.log('BALL ID:', ballId);
 console.log('OWNER:', owner);
 console.log('OWNER ERROR:', ownerError);
 
-if(owner && owner.length > 0){
+if (owner && owner.length > 0) {
 
-const { data: notificationData, error: notificationError } =
-await supabaseClient
-.from('email_notifications')
-.insert({
-    ball_id: ballId,
-    recipient_email: owner[0].email,
-    subject: 'Your Ball Was Found!',
-    body: `${ballId} has a new sighting at ${course}.`
-});
+    const { data: notificationData, error: notificationError } =
+    await supabaseClient
+    .from('email_notifications')
+    .insert({
+        ball_id: ballId,
+        recipient_email: owner[0].email,
+        subject: 'Your Ball Was Found!',
+        body: `${ballId} has a new sighting at ${course}.`
+    });
 
-console.log('NOTIFICATION DATA:', notificationData);
-console.log('NOTIFICATION ERROR:', notificationError);
+    console.log('NOTIFICATION DATA:', notificationData);
+    console.log('NOTIFICATION ERROR:', notificationError);
 
-if(notificationError){
-
-    alert(
-        notificationError.message
-    );
-
+    if (notificationError) {
+        alert(notificationError.message);
+    }
 }
 
-}
-if(error){
+if (error) {
 
 console.log(error);
 
@@ -555,14 +551,11 @@ document.getElementById('confirmation').innerHTML =
 '✅ Sighting Saved To Database';
 
 setTimeout(() => {
-window.location.href =
-'ball.html?id=' + ballId;
+    window.location.href = 'ball.html?id=' + ballId;
 }, 1500);
 
 }
 
 </script>
-
 </body>
-
 </html>
