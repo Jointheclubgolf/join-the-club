@@ -505,41 +505,27 @@ await supabaseClient
     photo_url: photoUrl,
     video_url: videoUrl
 });
-if(owner && owner.length > 0){
 
-console.log(
-'EMAIL FOUND:',
-owner[0].email
-);
-
-}
+const { data: owner, error: ownerError } =
+await supabaseClient
+.from('sleeve_registrations')
+.select('*')
+.or(`ball_1.eq.${ballId},ball_2.eq.${ballId},ball_3.eq.${ballId}`);
 
 console.log('BALL ID:', ballId);
 console.log('OWNER:', owner);
 console.log('OWNER ERROR:', ownerError);
 
-console.log(
-'EMAIL FOUND:',
-owner[0].email
-);
 if(owner && owner.length > 0){
 
-await supabaseClient
-.from('email_notifications')
-.insert({
-
-ball_id: ballId,
-
-recipient_email:
-owner[0].email,
-
-subject:
-'🏌️ Your Ball Was Found!',
-
-body:
-`${ballId} has a new sighting at ${course}.`
-
-});
+    await supabaseClient
+    .from('email_notifications')
+    .insert({
+        ball_id: ballId,
+        recipient_email: owner[0].email,
+        subject: 'Your Ball Was Found!',
+        body: `${ballId} has a new sighting at ${course}.`
+    });
 
 }
 
