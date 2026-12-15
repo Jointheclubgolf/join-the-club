@@ -169,12 +169,21 @@ body{
     max-height:none;
 }
 
-.hero-buttons{
-    position:static;
-    transform:none;
+@media(max-width:768px){
 
+.hero{
+    position:relative;
+}
+
+.hero-buttons{
+    position:absolute;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90%;
     grid-template-columns:1fr;
-    justify-content:center;
+}
+
 }
 
 
