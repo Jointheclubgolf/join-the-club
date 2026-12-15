@@ -163,6 +163,12 @@ Loading Ball Story...
 
 <br>
 
+<a id="foundBallBtn" href="#" class="button">
+I Found This Ball
+</a>
+
+<br><br>
+
 <a href="track.html" class="button">
 Track Another Ball
 </a>
@@ -191,7 +197,8 @@ params.get('id') || 'JTC-0001';
 
 document.getElementById('ballTitle').innerText =
 ballId;
-
+document.getElementById('foundBallBtn').href =
+'track.html?ball=' + ballId;
 
 
 loadOwner();

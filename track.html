@@ -275,6 +275,22 @@ window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
+const urlParams =
+new URLSearchParams(
+window.location.search
+);
+
+const incomingBall =
+urlParams.get('ball');
+
+if(incomingBall){
+
+document.getElementById(
+'sightingBallId'
+).value =
+incomingBall;
+
+}
 
 async function trackBall(){
 
