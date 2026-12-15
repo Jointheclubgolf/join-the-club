@@ -24,18 +24,15 @@ body{
 /* HERO IMAGE */
 
 .hero{
-    height:550px;
-    overflow:hidden;
+    width:100%;
 }
+
 
 .hero img{
     width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center 45%;
+    height:auto;
     display:block;
 }
-
 
 
 /* BUTTONS */
@@ -44,10 +41,10 @@ body{
     background:#0f5b2e;
     padding:30px 20px;
 
-    display:flex;
+    display:grid;
+    grid-template-columns:repeat(2, 260px);
     justify-content:center;
-    gap:15px;
-    flex-wrap:wrap;
+    gap:20px;
 }
 
 .button{
@@ -201,34 +198,20 @@ body{
 
 <div class="hero-buttons">
 
-<a href="buy.html" class="button" style="
-background:#FFD700;
-font-size:22px;
-font-weight:bold;
-">
+<a href="buy.html" class="button">
 🛒 BUY NOW
 </a>
 
 <a href="start.html" class="button">
-Start My Ball Story
+🏌️ START MY STORY
 </a>
-        Start My Ball Story
-    </a>
 
-    <a href="track.html" class="button">
-    Track A Ball
+<a href="track.html" class="button">
+🔍 TRACK A BALL
 </a>
 
 <a href="founders.html" class="button">
-    Founder's Collection
-</a>
-
-    <a href="members.html" class="button">
-Create Free Account
-</a>
-
-<a href="members.html" class="button">
-Member Login
+🏆 FOUNDER'S COLLECTION
 </a>
 
 </div>
