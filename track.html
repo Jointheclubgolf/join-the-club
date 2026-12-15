@@ -219,10 +219,37 @@ Enter a Ball ID to view its history.
 
 <label>Ball ID</label>
 
+<div style="
+display:flex;
+align-items:center;
+max-width:260px;
+">
+
+<span style="
+background:#eee;
+color:black;
+padding:14px;
+border:1px solid #ccc;
+border-right:none;
+border-radius:8px 0 0 8px;
+font-weight:bold;
+display:flex;
+align-items:center;
+">
+JTC-
+</span>
+
 <input
 type="text"
 id="sightingBallId"
-placeholder="JTC-0001">
+placeholder="0001"
+style="
+margin:0;
+border-radius:0 8px 8px 0;
+border-left:none;
+">
+
+</div>
 
 <label>Course Name</label>
 
@@ -293,7 +320,7 @@ if(incomingBall){
 document.getElementById(
 'sightingBallId'
 ).value =
-incomingBall;
+incomingBall.replace('JTC-','');
 
 }
 
