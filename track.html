@@ -518,14 +518,24 @@ console.log('OWNER ERROR:', ownerError);
 
 if(owner && owner.length > 0){
 
-    await supabaseClient
-    .from('email_notifications')
-    .insert({
-        ball_id: ballId,
-        recipient_email: owner[0].email,
-        subject: 'Your Ball Was Found!',
-        body: `${ballId} has a new sighting at ${course}.`
-    });
+const { data: notificationData, error: notificationError } =
+await supabaseClient
+.from('email_notifications')
+.insert({
+    ball_id: ballId,
+    recipient_email: owner[0].email,
+    subject: 'Your Ball Was Found!',
+    body: `${ballId} has a new sighting at ${course}.`
+});
+
+console.log('NOTIFICATION DATA:', notificationData);
+console.log('NOTIFICATION ERROR:', notificationError);
+
+if(notificationError){
+
+    alert(
+        notificationError.message
+    );
 
 }
 
