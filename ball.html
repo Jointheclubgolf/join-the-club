@@ -203,38 +203,6 @@ document.getElementById('foundBallBtn').href =
 
 loadBall();
 
-async function loadOwner(){
-
-const { data, error } =
-await supabaseClient
-.from('sleeve_registrations')
-.select('*')
-.or(
-`ball_1.eq.${ballId},ball_2.eq.${ballId},ball_3.eq.${ballId}`
-)
-.limit(1);
-
-if(error){
-console.log(error);
-return;
-}
-
-if(!data || data.length === 0){
-return;
-}
-
-document.getElementById('ownerCard')
-.style.display = 'block';
-
-document.getElementById('ownerName')
-.innerText =
-data[0].member_name || '';
-
-document.getElementById('ownerCourse')
-.innerText =
-data[0].course || '';
-
-}
 async function loadBall(){
 
 const { data, error } =
