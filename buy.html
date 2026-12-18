@@ -1,104 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Buy | Join The Club</title>
+<title>Buy | Join The Club Golf</title>
 
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-font-family:Arial,sans-serif;
-background:#0f5b2e;
-color:white;
-text-align:center;
+body {
+    font-family: Arial, sans-serif;
+    background: #0f5b2e;
+    color: white;
+    text-align: center;
 }
 
-.hero{
-width:100%;
+.hero {
+    width: 100%;
 }
 
-.hero img{
-width:100%;
-display:block;
+.hero img {
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
-.products{
-max-width:1200px;
-margin:auto;
-padding:40px 20px;
+.products {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
 }
 
-h1{
-color:#FFD700;
-margin-bottom:15px;
+h1 {
+    color: #FFD700;
+    margin-bottom: 15px;
 }
 
-.subtitle{
-font-size:20px;
-margin-bottom:40px;
+.subtitle {
+    font-size: 20px;
+    margin-bottom: 40px;
 }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
-margin-bottom:50px;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
 }
 
-.card{
-background:white;
-color:black;
-padding:25px;
-border-radius:15px;
-box-shadow:0 4px 12px rgba(0,0,0,.2);
+.card {
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
 }
 
-.card h2{
-color:#0f5b2e;
-margin-bottom:10px;
+.card h2 {
+    color: #0f5b2e;
+    margin-bottom: 10px;
 }
 
-.price{
-font-size:42px;
-font-weight:bold;
-color:#0f5b2e;
-margin:15px 0;
+.price {
+    font-size: 42px;
+    font-weight: bold;
+    color: #0f5b2e;
+    margin: 15px 0;
 }
 
-.buy-btn{
-display:inline-block;
-margin-top:15px;
-padding:15px 25px;
-background:#FFD700;
-color:black;
-font-weight:bold;
-text-decoration:none;
-border-radius:10px;
+.card p {
+    margin-bottom: 8px;
 }
 
-.buy-btn:hover{
-background:#ffea00;
+.buy-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px 25px;
+    background: #FFD700;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 10px;
 }
 
-.byob{
-background:rgba(255,255,255,.1);
-padding:40px;
-border-radius:20px;
-margin-top:40px;
+.buy-btn:hover {
+    background: #ffea00;
 }
 
-.footer{
-padding:40px;
-font-size:22px;
-color:#FFD700;
+.byob {
+    background: rgba(255,255,255,.1);
+    padding: 40px 20px;
+    border-radius: 20px;
+    margin-top: 40px;
+}
+
+.footer {
+    padding: 40px;
+    font-size: 22px;
+    color: #FFD700;
+}
+
+@media (max-width: 768px) {
+
+    .products {
+        padding: 25px 15px;
+    }
+
+    .byob {
+        padding: 25px 15px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
 }
 
 </style>
@@ -107,17 +130,29 @@ color:#FFD700;
 
 <body>
 
+<!-- JOIN THE CLUB PRICING IMAGE -->
+
 <div class="hero">
 
 <img
-src="jointheclubgolf-full-page-ad-byob (1).png"
-alt="Join The Club Pricing">
+    src="jtc-pricing-updated.png"
+    alt="Join The Club Golf Pricing">
 
 </div>
 
+
+<!-- MAIN CONTENT -->
+
 <div class="products">
 
-<h1>Join The Club</h1>
+<h1>Join The Club Golf</h1>
+
+<p class="subtitle">
+Every Golf Ball Has a Story
+</p>
+
+
+<!-- INTRODUCTION -->
 
 <div class="card" style="margin-bottom:30px;">
 
@@ -126,10 +161,9 @@ alt="Join The Club Pricing">
 <p>
 No need to purchase special balls.
 <br><br>
-Get your own JTC tracking numbers and turn any golf ball into a trackable Join The Club ball.
+Get your own JTC tracking numbers and turn
+any golf ball into a trackable Join The Club ball.
 </p>
-
-<br>
 
 <a href="#byob" class="buy-btn">
 Use My Own Balls
@@ -137,66 +171,104 @@ Use My Own Balls
 
 </div>
 
+
+<!-- PHYSICAL GOLF BALLS -->
+
+<h1>Serialized Golf Balls</h1>
+
 <div class="grid">
 
-<div class="card">
-    <h2>Tier 1</h2>
-    <div class="price">$5.99</div>
-    <p>3 Serialized Golf Balls</p>
-    <p><strong>+ $4.99 US Shipping</strong></p>
 
-    <a href="https://buy.stripe.com/14A14f65QdSpazucuYaVa06"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="buy-btn">
-       Buy Now
-    </a>
+<!-- TIER 1 -->
+
+<div class="card">
+
+<h2>Tier 1</h2>
+
+<div class="price">$5.99</div>
+
+<p>3 Serialized Golf Balls</p>
+<p><strong>+ $4.99 US Shipping</strong></p>
+
+<a
+href="https://buy.stripe.com/14A14f65QdSpazucuYaVa06"
+target="_blank"
+rel="noopener noreferrer"
+class="buy-btn">
+
+Buy Now
+
+</a>
+
 </div>
 
+
+<!-- TIER 2 -->
+
 <div class="card">
+
 <h2>Tier 2</h2>
+
 <div class="price">$4.99</div>
+
 <p>3 Serialized Golf Balls</p>
 <p><strong>+ $4.99 US Shipping</strong></p>
 
+<a
+href="https://buy.stripe.com/28E28jam6dSp4b6dz2aVa05"
+target="_blank"
+rel="noopener noreferrer"
+class="buy-btn">
 
-<a href="https://buy.stripe.com/28E28jam6dSp4b6dz2aVa05"
-   target="_blank"
-   class="buy-btn">
 Buy Now
+
 </a>
 
-
 </div>
+
+
+<!-- TIER 3 -->
 
 <div class="card">
+
 <h2>Tier 3</h2>
+
 <div class="price">$3.99</div>
+
 <p>3 Serialized Golf Balls</p>
 <p><strong>+ $4.99 US Shipping</strong></p>
 
-<a href="https://buy.stripe.com/eVqeV5dyi15D372cuYaVa04"
-   target="_blank"
-   class="buy-btn">
+<a
+href="https://buy.stripe.com/eVqeV5dyi15D372cuYaVa04"
+target="_blank"
+rel="noopener noreferrer"
+class="buy-btn">
+
 Buy Now
+
 </a>
 
-
 </div>
 
 </div>
 
-<div class="byob" id="byob">
+
+<!-- DIGITAL TRACKING PACKAGES -->
+
+<section class="byob" id="byob">
 
 <h1>🏌️ Bring Your Own Ball</h1>
 
 <p class="subtitle">
 Already Have Golf Balls?
+<br>
 Turn Any Ball Into A Join The Club Ball.
 </p>
 
 <p style="margin-bottom:25px;font-size:18px;">
-Get your own JTC tracking numbers and assign them to any golf ball you own.
+
+Get your own JTC tracking numbers and assign
+them to any golf ball you own.
 
 <br><br>
 
@@ -206,113 +278,39 @@ Get your own JTC tracking numbers and assign them to any golf ball you own.
 
 <br><br>
 
-When another golfer finds your ball, they'll know exactly where to report it.
+When another golfer finds your ball,
+they'll know exactly where to report it.
+
 </p>
+
+
+<!-- DIGITAL PRICING GRID -->
 
 <div class="grid">
 
-    <!-- STARTER PACK -->
-    <div class="card">
 
-        <h2>Starter Pack</h2>
+<!-- STARTER PACK -->
 
-        <div class="price">$4.99</div>
+<div class="card">
 
-        <p><strong>12 Ball IDs</strong></p>
-        <p>1 Dozen Tracking Codes</p>
-        <p>Ball Tracking</p>
-        <p>Email Notifications</p>
-        <p>Digital Delivery - No Shipping</p>
+<h2>Starter Pack</h2>
 
-        <a href="https://buy.stripe.com/9B65kvgKubKh9vq3YsaVa03"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="buy-btn">
-            Buy Now
-        </a>
+<div class="price">$4.99</div>
 
-    </div>
+<p><strong>12 Ball IDs</strong></p>
 
+<p>1 Dozen Tracking Codes</p>
 
-    <!-- PLAYER PACK -->
-    <div class="card">
+<p>Ball Tracking</p>
 
-        <h2>Player Pack</h2>
+<p>Email Notifications</p>
 
-        <div class="price">$9.99</div>
+<p>Digital Delivery - No Shipping</p>
 
-        <p><strong>36 Ball IDs</strong></p>
-        <p>3 Dozen Tracking Codes</p>
-        <p>Ball Tracking</p>
-        <p>Email Notifications</p>
-        <p>Ball History</p>
-        <p>Digital Delivery - No Shipping</p>
+<a
+href="https://buy.stripe.com/9B65kvgKubKh9vq3YsaVa03"
+target="_blank"
+rel="noopener noreferrer"
+class="buy-btn">
 
-        <a href="https://buy.stripe.com/6oU4gr8dY29H4b6gLeaVa01"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="buy-btn">
-            Most Popular
-        </a>
-
-    </div>
-
-
-    <!-- END DIGITAL PRICING GRID -->
-</div>
-
-<!-- CREATE FIRST BALL -->
-<a href="start.html" class="buy-btn">
-    Create My First Ball
-</a>
-
-<!-- END BRING YOUR OWN BALL SECTION -->
-</div>
-
-<!-- END PRODUCTS SECTION -->
-</div>
-
-<!-- FOOTER -->
-<div class="footer">
-    jointheclubgolf.com
-</div>
-
-</body>
-</html>
-
-<!-- END DIGITAL PRICING GRID -->
-</div>
-
-<!-- CREATE FIRST BALL -->
-<a href="start.html" class="buy-btn">
-    Create My First Ball
-</a>
-
-<!-- END BRING YOUR OWN BALL SECTION -->
-</div>
-
-<!-- END PRODUCTS SECTION -->
-</div>
-
-<!-- FOOTER -->
-<div class="footer">
-    jointheclubgolf.com
-</div>
-
-</body>
-</html>
-
-<a href="start.html" class="buy-btn">
-Create My First Ball
-</a>
-
-</div>
-
-</div>
-
-<div class="footer">
-jointheclubgolf.com
-</div>
-
-</body>
-</html>
+Buy 
