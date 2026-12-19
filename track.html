@@ -1003,9 +1003,17 @@ async function submitSighting() {
 
   const hole = $('hole').value;
 
+  // Capture the location selected on the Finder Map.
+const selectedPin =
+  method === 'course' || method === 'manual'
+    ? finderPinLocation
+    : null;
+
   const body = {
     ball_id: ballId,
     location_method: method,
+    map_pin_latitude: selectedPin?.latitude ?? null,
+map_pin_longitude: selectedPin?.longitude ?? null,
     location_description:
       method === 'manual' ? description : null,
     course: method === 'course' ? course : null,
