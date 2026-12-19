@@ -1061,19 +1061,12 @@ $('hole').addEventListener('input', () => {
     findGolfHole();
   }
 });
-// Automatically fill city and state
-if (item.city) {
-  $('city').value = item.city;
-}
 
-if (item.state) {
-  $('state').value = item.state;
-}
 
 $('findCourseBtn').addEventListener('click', findGolfCourse);
 
 document.querySelectorAll(
-  
+
   'input[name="locationMethod"]'
 ).forEach(input => {
   input.addEventListener('change', updateLocationFields);
