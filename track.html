@@ -397,6 +397,8 @@ let finderPinLocation = null;
 let selectedCourseLocation = null;
 // Remember previously found golf holes.
 const holeLocationCache = new Map();
+// Track searches currently running.
+const pendingHoleSearches = new Map();
 
 function initializeFinderMap() {
 
@@ -612,6 +614,12 @@ async function findGolfHole() {
 // Check whether this hole was found previously.
 
 const cacheKey = `${lat},${lon},${hole}`;
+// Prevent duplicate searches for the same hole.
+if (pendingHoleSearches.has(cacheKey)) {
+  status.textContent =
+    'Hole lookup already in progress. Please wait.';
+  return;
+}
 
 if (holeLocationCache.has(cacheKey)) {
 
@@ -645,6 +653,9 @@ if (holeLocationCache.has(cacheKey)) {
   'https://overpass.kumi.systems/api/interpreter',
   'https://overpass-api.de/api/interpreter'
 ];
+// Mark this hole search as running.
+pendingHoleSearches.set(cacheKey, true);
+
   // Limit how long each server can take.
 const HOLE_LOOKUP_TIMEOUT = 8000;
 
@@ -687,6 +698,7 @@ const HOLE_LOOKUP_TIMEOUT = 8000;
   }
 
   if (!result) {
+    pendingHoleSearches.delete(cacheKey);
     status.textContent =
       'Hole lookup is temporarily unavailable. ' +
       'You can still place your pin manually.';
@@ -700,6 +712,7 @@ const HOLE_LOOKUP_TIMEOUT = 8000;
   );
 
   if (matches.length !== 1) {
+    pendingHoleSearches.delete(cacheKey);
     status.textContent =
       'Hole ' + hole +
       ' could not be confirmed. ' +
@@ -722,6 +735,8 @@ holeLocationCache.set(cacheKey, {
     18
   );
 
+  // Clear the completed search.
+pendingHoleSearches.delete(cacheKey);
   status.textContent =
     'Hole ' + hole +
     ' located. Tap where the ball was found.';
