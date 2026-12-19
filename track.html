@@ -615,6 +615,9 @@ function updateLocationFields() {
   }
 
 }
+
+function getGPS() {
+
   if (!navigator.geolocation) {
     $('gpsStatus').textContent =
       'GPS is unavailable. Choose another location option.';
