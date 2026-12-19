@@ -249,8 +249,22 @@ button:disabled {
 </div>
 
 <div id="courseFields" class="hidden">
+
   <label for="course">Golf Course</label>
-  <input id="course" placeholder="Enter golf course name">
+
+  <input
+    type="text"
+    id="course"
+    placeholder="Enter golf course name">
+
+  <button
+    type="button"
+    id="findCourseBtn">
+    ⛳ Find Golf Course
+  </button>
+
+  <p id="courseSearchStatus" aria-live="polite"></p>
+
 </div>
 
 <div id="manualFields" class="hidden">
@@ -345,6 +359,9 @@ button:disabled {
 const SUPABASE_URL =
   'https://xdzwilovrapjftnzldfl.supabase.co';
 
+const GEOAPIFY_API_KEY =
+  'b02c11ee5ba846ffbbc7436df67411b8';
+
 const SUPABASE_KEY =
   'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
 
@@ -432,6 +449,134 @@ function initializeFinderMap() {
       'Pin placed! Tap again to move it.';
   });
 }
+
+// JTC Golf - Find Golf Course
+
+// JTC Golf - Golf Course Search
+
+async function findGolfCourse() {
+
+  const course = $('course').value.trim();
+  const city = $('city').value.trim();
+  const state = $('state').value.trim();
+
+  const status = $('courseSearchStatus');
+
+  if (!course || !city || !state) {
+    status.textContent =
+      'Enter the golf course, city, and state.';
+    return;
+  }
+
+  if (!GEOAPIFY_API_KEY ||
+      GEOAPIFY_API_KEY.includes('PASTE_')) {
+    status.textContent =
+      'Geoapify API key is not configured.';
+    return;
+  }
+
+  status.replaceChildren();
+  status.textContent = 'Searching for golf course...';
+
+  const searchText =
+    `${course}, ${city}, ${state}, USA`;
+
+  const url = new URL(
+    'https://api.geoapify.com/v1/geocode/search'
+  );
+
+  url.searchParams.set('text', searchText);
+  url.searchParams.set('format', 'json');
+  url.searchParams.set('limit', '5');
+  url.searchParams.set('filter', 'countrycode:us');
+  url.searchParams.set('apiKey', GEOAPIFY_API_KEY);
+
+  try {
+
+    const response = await fetch(url.toString());
+
+    if (!response.ok) {
+      throw new Error('Course lookup failed');
+    }
+
+    const result = await response.json();
+
+    const matches = (result.results || []).filter(
+      item =>
+        Number.isFinite(item.lat) &&
+        Number.isFinite(item.lon)
+    );
+
+    status.replaceChildren();
+
+    if (matches.length === 0) {
+      status.textContent =
+        'No matching location found. Check the course name, city, and state.';
+      return;
+    }
+
+    const message = document.createElement('p');
+    message.textContent =
+      'Select the correct location from these matches:';
+    status.appendChild(message);
+
+    matches.forEach(item => {
+
+      const button = document.createElement('button');
+
+      button.type = 'button';
+
+      button.textContent =
+        item.formatted ||
+        `${course}, ${city}, ${state}`;
+
+      button.style.display = 'block';
+      button.style.margin = '10px 0';
+
+      button.addEventListener('click', () => {
+
+        initializeFinderMap();
+
+        finderMap.setView(
+          [item.lat, item.lon],
+          16
+        );
+
+        if (finderPin) {
+          finderMap.removeLayer(finderPin);
+          finderPin = null;
+        }
+
+        finderPinLocation = null;
+
+        $('finderMapStatus').textContent =
+          'Location selected. Tap the map to mark where the ball was found.';
+
+        status.replaceChildren();
+
+        const selected = document.createElement('p');
+        selected.textContent =
+          'Selected location: ' +
+          (item.formatted || course);
+
+        status.appendChild(selected);
+
+      });
+
+      status.appendChild(button);
+
+    });
+
+  } catch (error) {
+
+    console.error('Golf course search error:', error);
+
+    status.textContent =
+      'Unable to search right now. Please try again.';
+
+  }
+}
+
 
 function normalizeBall(value) {
   const cleaned = value.trim().toUpperCase();
@@ -785,6 +930,7 @@ $('trackBtn').addEventListener('click', trackBall);
 $('submitBtn').addEventListener('click', submitSighting);
 
 $('gpsBtn').addEventListener('click', getGPS);
+$('findCourseBtn').addEventListener('click', findGolfCourse);
 
 document.querySelectorAll(
   'input[name="locationMethod"]'
