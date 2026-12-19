@@ -259,6 +259,29 @@ button:disabled {
     id="locationDescription"
     placeholder="Describe where you found the ball"></textarea>
 </div>
+<div id="finderMapSection" class="hidden">
+
+  <h3>📍 Mark Where You Found the Ball</h3>
+
+  <p>
+    Optional: Tap the map to place a pin
+    where you found the golf ball.
+  </p>
+
+  <div id="finderMap"
+       style="
+         width:100%;
+         height:350px;
+         border-radius:15px;
+         margin:15px 0;
+       ">
+  </div>
+
+  <p id="finderMapStatus">
+    Tap the map to place your pin.
+  </p>
+
+</div>
 
 <label for="hole">Hole Number (Optional)</label>
 <input id="hole" type="number" min="1" max="18">
@@ -353,6 +376,62 @@ L.tileLayer(
 const journeyMarkers = L.layerGroup().addTo(journeyMap);
 
 let journeyRoute = null;
+// JTC Golf - Finder Location Pin
+
+// JTC Golf Finder Map
+
+let finderMap = null;
+let finderPin = null;
+let finderPinLocation = null;
+
+function initializeFinderMap() {
+
+  if (finderMap) {
+    finderMap.invalidateSize();
+    return;
+  }
+
+  finderMap = L.map('finderMap').setView(
+    [39.5, -98.35],
+    4
+  );
+
+  L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }
+  ).addTo(finderMap);
+
+  finderMap.on('click', function(event) {
+
+    const latitude = event.latlng.lat;
+    const longitude = event.latlng.lng;
+
+    finderPinLocation = {
+      latitude,
+      longitude
+    };
+
+    if (finderPin) {
+      finderMap.removeLayer(finderPin);
+    }
+
+    finderPin = L.marker(
+      [latitude, longitude]
+    ).addTo(finderMap);
+
+    finderPin.bindPopup(
+      '📍 Ball found here'
+    ).openPopup();
+
+    document.getElementById(
+      'finderMapStatus'
+    ).textContent =
+      'Pin placed! Tap again to move it.';
+  });
+}
 
 function normalizeBall(value) {
   const cleaned = value.trim().toUpperCase();
@@ -486,6 +565,7 @@ async function trackBall() {
 }
 
 function updateLocationFields() {
+
   const method =
     document.querySelector(
       'input[name="locationMethod"]:checked'
@@ -506,9 +586,35 @@ function updateLocationFields() {
   gpsLatitude = null;
   gpsLongitude = null;
   $('gpsStatus').textContent = '';
-}
 
-function getGPS() {
+  // Show Finder Map for course or manual location.
+
+  const showFinderMap =
+    method === 'course' || method === 'manual';
+
+  $('finderMapSection').classList.toggle(
+    'hidden',
+    !showFinderMap
+  );
+
+  if (showFinderMap) {
+
+    setTimeout(() => {
+      initializeFinderMap();
+    }, 100);
+
+  } else {
+
+    finderPinLocation = null;
+
+    if (finderPin && finderMap) {
+      finderMap.removeLayer(finderPin);
+      finderPin = null;
+    }
+
+  }
+
+}
   if (!navigator.geolocation) {
     $('gpsStatus').textContent =
       'GPS is unavailable. Choose another location option.';
