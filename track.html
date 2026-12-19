@@ -395,6 +395,8 @@ let finderMap = null;
 let finderPin = null;
 let finderPinLocation = null;
 let selectedCourseLocation = null;
+// Remember previously found golf holes.
+const holeLocationCache = new Map();
 
 function initializeFinderMap() {
 
@@ -607,6 +609,26 @@ async function findGolfHole() {
 
   const lat = selectedCourseLocation.latitude;
   const lon = selectedCourseLocation.longitude;
+// Check whether this hole was found previously.
+
+const cacheKey = `${lat},${lon},${hole}`;
+
+if (holeLocationCache.has(cacheKey)) {
+
+  const cached = holeLocationCache.get(cacheKey);
+
+  initializeFinderMap();
+
+  finderMap.setView(
+    [cached.lat, cached.lon],
+    18
+  );
+
+  status.textContent =
+    'Hole ' + hole + ' loaded from saved map data.';
+
+  return;
+}
 
   status.textContent =
     'Searching for Hole ' + hole + '...';
@@ -623,6 +645,8 @@ async function findGolfHole() {
     'https://overpass.kumi.systems/api/interpreter',
     'https://overpass-api.de/api/interpreter'
   ];
+  // Limit how long each server can take.
+const HOLE_LOOKUP_TIMEOUT = 8000;
 
   let result = null;
 
@@ -631,15 +655,16 @@ async function findGolfHole() {
     try {
 
       const response = await fetch(server, {
-        method: 'POST',
-        headers: {
-          'Content-Type':
-            'application/x-www-form-urlencoded'
-        },
-        body: new URLSearchParams({
-          data: query
-        })
-      });
+  method: 'POST',
+  headers: {
+    'Content-Type':
+      'application/x-www-form-urlencoded'
+  },
+  body: new URLSearchParams({
+    data: query
+  }),
+  signal: AbortSignal.timeout(HOLE_LOOKUP_TIMEOUT)
+});
 
       if (!response.ok) {
         continue;
@@ -683,6 +708,12 @@ async function findGolfHole() {
   }
 
   const location = matches[0].center;
+  // Remember this hole for future searches.
+
+holeLocationCache.set(cacheKey, {
+  lat: location.lat,
+  lon: location.lon
+});
 
   initializeFinderMap();
 
@@ -1082,12 +1113,28 @@ $('trackBtn').addEventListener('click', trackBall);
 $('submitBtn').addEventListener('click', submitSighting);
 
 $('gpsBtn').addEventListener('click', getGPS);
+// Wait until the golfer finishes typing.
+
+let holeSearchTimer = null;
+
 $('hole').addEventListener('input', () => {
+
+  clearTimeout(holeSearchTimer);
+
   const hole = Number($('hole').value);
 
-  if (Number.isInteger(hole) && hole >= 1 && hole <= 18) {
-    findGolfHole();
+  if (
+    !Number.isInteger(hole) ||
+    hole < 1 ||
+    hole > 18
+  ) {
+    return;
   }
+
+  holeSearchTimer = setTimeout(() => {
+    findGolfHole();
+  }, 700);
+
 });
 
 
