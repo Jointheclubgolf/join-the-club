@@ -255,12 +255,25 @@ button:disabled {
   rows="5"
   placeholder="Tell us about finding the ball"></textarea>
 
+  <label for="photo">📸 Upload Photo (Optional)</label>
+<input
+  type="file"
+  id="photo"
+  accept="image/*">
+
+<label for="video">🎥 Upload Video (Optional)</label>
+<input
+  type="file"
+  id="video"
+  accept="video/*">
+
 <h3>Human Verification</h3>
 
-<!--
-PASTE YOUR CLOUDFLARE SITE KEY BELOW.
-Replace only PASTE_YOUR_SITE_KEY_HERE.
--->
+<div
+  class="cf-turnstile"
+  data-sitekey="0x4AAAAAAG3CSYgN8jEoeCff"
+  data-theme="light">
+</div>
 
 <div
   class="cf-turnstile"
