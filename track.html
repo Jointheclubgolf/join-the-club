@@ -770,6 +770,32 @@ function getGPS() {
     position => {
       gpsLatitude = position.coords.latitude;
       gpsLongitude = position.coords.longitude;
+  // Zoom the Finder Map to the GPS location.
+
+  $('finderMapSection').classList.remove('hidden');
+
+ initializeFinderMap();
+
+setTimeout(() => {
+  finderMap.invalidateSize();
+
+  finderMap.setView(
+    [gpsLatitude, gpsLongitude],
+    17
+  );
+}, 150);
+
+  if (finderPin) {
+    finderMap.removeLayer(finderPin);
+  }
+
+  finderPin = L.marker(
+    [gpsLatitude, gpsLongitude]
+  ).addTo(finderMap);
+
+  finderPin.bindPopup(
+    'Your reported GPS location'
+  ).openPopup();
 
       $('gpsStatus').textContent =
         'Location received. Exact coordinates will remain private.';
