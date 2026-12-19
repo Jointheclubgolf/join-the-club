@@ -7,290 +7,279 @@
 
 <title>Track A Ball | Join The Club</title>
 
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:Arial,sans-serif;
-    background:#0f5132;
-    color:white;
-}
-
-.hero img{
-    width:100%;
-    display:block;
-}
-
-.container{
-    max-width:1000px;
-    margin:auto;
-    padding:40px 20px;
-}
-
-h1{
-    text-align:center;
-    color:#FFD700;
-    margin-bottom:10px;
-}
-
-.subtitle{
-    text-align:center;
-    margin-bottom:40px;
-    font-size:18px;
-}
-
-.search-box{
-    background:rgba(255,255,255,.1);
-    padding:25px;
-    border-radius:15px;
-    margin-bottom:30px;
-    text-align:center;
-}
-
-input,
-textarea{
-    width:100%;
-    padding:14px;
-    margin-top:10px;
-    margin-bottom:20px;
-    border:none;
-    border-radius:8px;
-    font-size:16px;
-}
-
-button{
-    background:#FFD700;
-    color:black;
-    border:none;
-    padding:14px 24px;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#ffea00;
-}
-
-.card{
-    background:rgba(255,255,255,.1);
-    padding:25px;
-    border-radius:15px;
-    margin-bottom:30px;
-}
-
-.timeline{
-    border-left:3px solid #FFD700;
-    padding-left:20px;
-    margin-top:20px;
-}
-
-.entry{
-    margin-bottom:20px;
-}
-
-.entry h4{
-    color:#FFD700;
-}
-
-.full-story-btn{
-    display:inline-block;
-    margin-top:20px;
-    background:#FFD700;
-    color:black;
-    padding:15px 25px;
-    border-radius:10px;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-#confirmation{
-    color:#FFD700;
-    margin-top:20px;
-    font-weight:bold;
-}
-
-.home-link{
-    text-align:center;
-    margin-top:40px;
-}
-
-.home-link a{
-    color:#FFD700;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-@media(max-width:768px){
-
-.container{
-    padding:20px;
-}
-
-.subtitle{
-    font-size:16px;
-}
-
-}
-
-</style>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async defer>
+</script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f5132;
+  color: white;
+}
+
+.hero img {
+  width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+h1 {
+  color: #FFD700;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+button {
+  background: #FFD700;
+  color: black;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ball-input {
+  display: flex;
+  max-width: 280px;
+  margin: 15px 0;
+}
+
+.ball-input span {
+  background: #eee;
+  color: black;
+  padding: 14px;
+  border-radius: 8px 0 0 8px;
+}
+
+.ball-input input {
+  margin: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.location-option {
+  margin: 15px 0;
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+.location-option label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.location-option input[type="radio"] {
+  width: auto;
+  margin: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+.entry {
+  border-left: 3px solid #FFD700;
+  padding-left: 15px;
+  margin: 20px 0;
+}
+
+.entry h3 {
+  color: #FFD700;
+}
+
+.entry img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 10px;
+}
+
+#confirmation, #gpsStatus {
+  margin-top: 15px;
+}
+
+.home-link {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.home-link a {
+  color: #FFD700;
+}
+</style>
 </head>
 
 <body>
 
 <div class="hero">
-    <img src="Track-A-Ball.jpg" alt="Track A Ball">
+  <img src="Track-A-Ball.jpg" alt="Track A Ball">
 </div>
 
 <div class="container">
 
 <h1>Track A Ball</h1>
+<p class="subtitle">Every Golf Ball Has A Story</p>
 
-<p class="subtitle">
-Every Golf Ball Has A Story
-</p>
+<div class="card">
+  <h2>Find A Ball</h2>
 
-<div class="search-box">
+  <label for="ballId">Tracking Number</label>
+  <div class="ball-input">
+    <span>JTC-</span>
+    <input id="ballId" placeholder="0002">
+  </div>
 
-<h2>Find A Ball</h2>
-
-<div style="
-display:flex;
-align-items:center;
-max-width:260px;
-margin:0 auto 20px auto;
-">
-
-<span style="
-background:#eee;
-color:black;
-padding:14px;
-border:1px solid #ccc;
-border-right:none;
-border-radius:8px 0 0 8px;
-font-weight:bold;
-display:flex;
-align-items:center;
-">
-JTC-
-</span>
-
-<input
-type="text"
-id="ballId"
-placeholder="0001"
-style="
-margin:0;
-border-radius:0 8px 8px 0;
-border-left:none;
-">
-
+  <button type="button" id="trackBtn">Track Ball</button>
 </div>
 
-<button onclick="trackBall()">
-Track Ball
-</button>
-
+<div class="card">
+  <h2>Ball Journey</h2>
+  <div id="journey" aria-live="polite">
+    Enter a tracking number to view its history.
+  </div>
 </div>
 
 <div class="card">
 
-<h2>Ball Journey</h2>
+<h2>⛳ Report a Found Ball</h2>
 
-<div id="journey">
+<p>Tell us where you found this golf ball.</p>
 
-Enter a Ball ID to view its history.
+<label for="sightingBallId">Tracking Number</label>
 
+<div class="ball-input">
+  <span>JTC-</span>
+  <input id="sightingBallId" placeholder="0002">
 </div>
 
+<h3>Where Did You Find It?</h3>
+<p>Choose one of these three options.</p>
+
+<div class="location-option">
+  <label>
+    <input type="radio" name="locationMethod" value="gps">
+    📍 Use My GPS Location
+  </label>
 </div>
 
-<div class="card">
-
-<h2>Add A New Sighting</h2>
-
-<label>Ball ID</label>
-
-<div style="
-display:flex;
-align-items:center;
-max-width:260px;
-margin-bottom:20px;
-">
-
-<span style="
-background:#eee;
-color:black;
-padding:14px;
-border:1px solid #ccc;
-border-right:none;
-border-radius:8px 0 0 8px;
-font-weight:bold;
-display:flex;
-align-items:center;
-">
-JTC-
-</span>
-
-<input
-type="text"
-id="sightingBallId"
-placeholder="0001"
-style="
-margin:0;
-border-radius:0 8px 8px 0;
-border-left:none;
-">
-
+<div class="location-option">
+  <label>
+    <input type="radio" name="locationMethod" value="course">
+    ⛳ Choose Golf Course
+  </label>
 </div>
 
-<label>Course Name</label>
+<div class="location-option">
+  <label>
+    <input type="radio" name="locationMethod" value="manual">
+    ✍️ Describe Where I Found It
+  </label>
+</div>
 
-<input type="text" id="course" placeholder="Augusta National">
+<div id="gpsFields" class="hidden">
+  <button type="button" id="gpsBtn">
+    Share My Location
+  </button>
+  <p id="gpsStatus" aria-live="polite"></p>
+</div>
 
-<label>Hole Number</label>
-<input type="number" id="hole" placeholder="12">
+<div id="courseFields" class="hidden">
+  <label for="course">Golf Course</label>
+  <input id="course" placeholder="Enter golf course name">
+</div>
 
-<label>City</label>
-<input type="text" id="city" placeholder="Augusta">
+<div id="manualFields" class="hidden">
+  <label for="locationDescription">Where Was It Found?</label>
+  <textarea
+    id="locationDescription"
+    placeholder="Describe where you found the ball"></textarea>
+</div>
 
-<label>State</label>
-<input type="text" id="state" placeholder="Georgia">
+<label for="hole">Hole Number (Optional)</label>
+<input id="hole" type="number" min="1" max="18">
 
-<label>Your Story</label>
+<label for="city">City (Optional)</label>
+<input id="city">
+
+<label for="state">State (Optional)</label>
+<input id="state">
+
+<label for="story">Your Story (Optional)</label>
 <textarea
-id="story"
-rows="5"
-placeholder="Tell us where you found the ball and where it is going next."></textarea>
+  id="story"
+  rows="5"
+  placeholder="Tell us about finding the ball"></textarea>
 
-<label>Upload Photo</label>
-<input type="file" id="photo" accept="image/*">
+<h3>Human Verification</h3>
 
-<label>Upload Video</label>
-<input type="file" id="video" accept="video/*">
+<!--
+PASTE YOUR CLOUDFLARE SITE KEY BELOW.
+Replace only PASTE_YOUR_SITE_KEY_HERE.
+-->
 
-<button onclick="submitSighting()">
-Submit Sighting
+<div
+  class="cf-turnstile"
+  data-sitekey="0x4AAAAAAG3CSYgN8jEoeCff"
+  data-theme="light">
+</div>
+
+<br>
+
+<button type="button" id="submitBtn">
+  Submit Sighting
 </button>
 
-<div id="confirmation"></div>
+<p id="confirmation" role="status" aria-live="polite"></p>
 
 </div>
 
 <div class="home-link">
-
-<a href="index.html">
-← Return To Home
-</a>
-
+  <a href="index.html">← Return Home</a>
 </div>
 
 </div>
@@ -298,234 +287,352 @@ Submit Sighting
 <script>
 
 const SUPABASE_URL =
-'https://xdzwilovrapjftnzldfl.supabase.co';
+  'https://xdzwilovrapjftnzldfl.supabase.co';
 
 const SUPABASE_KEY =
-'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
+  'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
 
 const supabaseClient =
-window.supabase.createClient(
+  window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
-);
-const urlParams =
-new URLSearchParams(
-window.location.search
-);
+  );
 
-const incomingBall =
-urlParams.get('ball');
+const $ = id => document.getElementById(id);
 
-if(incomingBall){
+let gpsLatitude = null;
+let gpsLongitude = null;
 
-document.getElementById(
-'sightingBallId'
-).value =
-incomingBall.replace('JTC-','');
-
+function normalizeBall(value) {
+  const cleaned = value.trim().toUpperCase();
+  return cleaned.startsWith('JTC-')
+    ? cleaned
+    : 'JTC-' + cleaned;
 }
 
-async function trackBall(){
+function displayBall(value) {
+  return value.replace(/^JTC-/i, '');
+}
 
-const ballId =
-'JTC-' +
-document.getElementById('ballId')
-.value
-.trim();
+const params = new URLSearchParams(location.search);
+const incomingBall = params.get('ball');
 
-const journey =
-document.getElementById('journey');
+if (incomingBall) {
+  $('sightingBallId').value = displayBall(incomingBall);
+}
 
-if(ballId === ''){
-    journey.innerHTML =
-    'Please enter a Ball ID.';
+function addText(parent, tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  parent.appendChild(element);
+  return element;
+}
+
+async function trackBall() {
+  const input = $('ballId').value.trim();
+  const journey = $('journey');
+
+  journey.replaceChildren();
+
+  if (!input) {
+    journey.textContent = 'Please enter a tracking number.';
     return;
-}
+  }
 
-const { data, error } =
-await supabaseClient
-.from('sightings')
-.select('*')
-.eq('ball_id', ballId)
-.order('created_at', { ascending:true });
+  const ballId = normalizeBall(input);
 
-if(error){
-    journey.innerHTML = error.message;
+  if (!/^JTC-[A-Z0-9-]{4,32}$/.test(ballId)) {
+    journey.textContent = 'Invalid tracking number.';
     return;
-}
+  }
 
-if(!data || data.length === 0){
-    journey.innerHTML =
-    'No sightings found for this ball.';
+  journey.textContent = 'Loading ball history...';
+
+  const { data, error } = await supabaseClient
+    .from('sightings')
+    .select(
+      'ball_id,course,hole,city,state,story,photo_url,' +
+      'location_method,location_description,created_at'
+    )
+    .eq('ball_id', ballId)
+    .order('created_at', { ascending: true });
+
+  journey.replaceChildren();
+
+  if (error) {
+    journey.textContent = 'Unable to load ball history.';
     return;
+  }
+
+  addText(journey, 'h3', ballId);
+
+  if (!data || data.length === 0) {
+    addText(journey, 'p', 'No sightings found for this ball.');
+    return;
+  }
+
+  data.forEach(item => {
+    const entry = document.createElement('div');
+    entry.className = 'entry';
+
+    const locationText =
+      item.location_description ||
+      item.course ||
+      [item.city, item.state].filter(Boolean).join(', ') ||
+      'Location not specified';
+
+    addText(entry, 'h3', locationText);
+
+    if (item.course && item.location_description) {
+      addText(entry, 'p', 'Course: ' + item.course);
+    }
+
+    if (item.city || item.state) {
+      addText(
+        entry,
+        'p',
+        [item.city, item.state].filter(Boolean).join(', ')
+      );
+    }
+
+    if (item.hole != null) {
+      addText(entry, 'p', 'Hole ' + item.hole);
+    }
+
+    if (item.created_at) {
+      addText(
+        entry,
+        'p',
+        new Date(item.created_at).toLocaleDateString()
+      );
+    }
+
+    if (item.story) {
+      addText(entry, 'p', item.story);
+    }
+
+    if (item.photo_url) {
+      try {
+        const photoUrl = new URL(item.photo_url);
+        if (
+          photoUrl.protocol === 'https:' &&
+          photoUrl.hostname ===
+            'xdzwilovrapjftnzldfl.supabase.co'
+        ) {
+          const img = document.createElement('img');
+          img.src = photoUrl.href;
+          img.alt = 'Ball sighting photo';
+          img.loading = 'lazy';
+          entry.appendChild(img);
+        }
+      } catch {
+        // Ignore invalid photo URLs.
+      }
+    }
+
+    journey.appendChild(entry);
+  });
 }
 
-let html = '';
+function updateLocationFields() {
+  const method =
+    document.querySelector(
+      'input[name="locationMethod"]:checked'
+    )?.value;
 
-data.forEach(item => {
+  $('gpsFields').classList.toggle(
+    'hidden', method !== 'gps'
+  );
 
-html += `
+  $('courseFields').classList.toggle(
+    'hidden', method !== 'course'
+  );
 
-<div class="entry">
+  $('manualFields').classList.toggle(
+    'hidden', method !== 'manual'
+  );
 
-<h4>${item.course}</h4>
-
-<p>
-${item.city}, ${item.state}<br>
-Hole ${item.hole}<br><br>
-
-${item.story}
-
-${item.photo_url ?
-`
-<br><br>
-
-<img
-src="${item.photo_url}"
-style="
-width:100%;
-max-width:500px;
-border-radius:12px;
-margin-top:15px;
-display:block;
-box-shadow:0 4px 12px rgba(0,0,0,.2);
-"
->
-
-`
-: ''}
-
-</p>
-
-</div>
-
-`;
-
-});
-
-journey.innerHTML = `
-
-<h3>🏆 ${ballId}</h3>
-
-<div class="timeline">
-
-${html}
-
-</div>
-
-`;
-
+  gpsLatitude = null;
+  gpsLongitude = null;
+  $('gpsStatus').textContent = '';
 }
 
+function getGPS() {
+  if (!navigator.geolocation) {
+    $('gpsStatus').textContent =
+      'GPS is unavailable. Choose another location option.';
+    return;
+  }
 
-async function submitSighting(){
+  $('gpsStatus').textContent =
+    'Requesting location permission...';
 
-const ballId =
-'JTC-' +
-document.getElementById('sightingBallId')
-.value
-.trim();
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      gpsLatitude = position.coords.latitude;
+      gpsLongitude = position.coords.longitude;
 
+      $('gpsStatus').textContent =
+        'Location received. Exact coordinates will remain private.';
+    },
+    () => {
+      gpsLatitude = null;
+      gpsLongitude = null;
 
-const course =
-document.getElementById('course').value;
-
-const hole =
-document.getElementById('hole').value;
-
-const city =
-document.getElementById('city').value;
-
-const state =
-document.getElementById('state').value;
-
-const story =
-document.getElementById('story').value;
-
-const photoFile =
-document.getElementById('photo').files[0];
-
-const videoFile =
-document.getElementById('video').files[0];
-
-if(
-ballId === '' ||
-course === '' ||
-hole === '' ||
-city === '' ||
-state === '' ||
-story === ''
-){
-document.getElementById('confirmation').innerHTML =
-'Please complete all fields.';
-return;
-}
-let photoUrl = '';
-let videoUrl = '';
-
-if(photoFile){
-
-const photoName =
-Date.now() + '-' + photoFile.name;
-
-const { data: photoData, error: photoError } =
-await supabaseClient.storage
-.from('sightings')
-.upload(photoName, photoFile, {
-upsert:false
-});
-
-
-if(photoError){
-
-console.log('PHOTO ERROR', photoError);
-
-}else{
-
-photoUrl =
-SUPABASE_URL +
-'/storage/v1/object/public/sightings/' +
-photoName;
-
-
+      $('gpsStatus').textContent =
+        'Location unavailable. Try again or choose another option.';
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
 }
 
-}
+async function submitSighting() {
+  const confirmation = $('confirmation');
+  const button = $('submitBtn');
 
-const { error } =
-await supabaseClient
-.from('sightings')
-.insert({
+  confirmation.textContent = '';
+
+  const rawBall = $('sightingBallId').value.trim();
+
+  if (!rawBall) {
+    confirmation.textContent =
+      'Please enter a tracking number.';
+    return;
+  }
+
+  const ballId = normalizeBall(rawBall);
+
+  const method =
+    document.querySelector(
+      'input[name="locationMethod"]:checked'
+    )?.value;
+
+  if (!method) {
+    confirmation.textContent =
+      'Please choose where you found the ball.';
+    return;
+  }
+
+  const course = $('course').value.trim();
+  const description = $('locationDescription').value.trim();
+
+  if (method === 'course' && !course) {
+    confirmation.textContent =
+      'Please enter the golf course.';
+    return;
+  }
+
+  if (method === 'manual' && !description) {
+    confirmation.textContent =
+      'Please describe where you found the ball.';
+    return;
+  }
+
+  if (
+    method === 'gps' &&
+    (gpsLatitude === null || gpsLongitude === null)
+  ) {
+    confirmation.textContent =
+      'Please share your GPS location first.';
+    return;
+  }
+
+  const token =
+    document.querySelector(
+      '[name="cf-turnstile-response"]'
+    )?.value;
+
+  if (!token) {
+    confirmation.textContent =
+      'Please complete human verification.';
+    return;
+  }
+
+  const hole = $('hole').value;
+
+  const body = {
     ball_id: ballId,
-    course: course,
-    hole: hole,
-    city: city,
-    state: state,
-    story: story,
-    photo_url: photoUrl,
-    video_url: videoUrl
+    location_method: method,
+    location_description:
+      method === 'manual' ? description : null,
+    course: method === 'course' ? course : null,
+    hole: hole || null,
+    city: $('city').value.trim(),
+    state: $('state').value.trim(),
+    story: $('story').value.trim(),
+    latitude: method === 'gps' ? gpsLatitude : null,
+    longitude: method === 'gps' ? gpsLongitude : null,
+    turnstile_token: token
+  };
+
+  button.disabled = true;
+  confirmation.textContent = 'Validating your report...';
+
+  try {
+    const { data, error } =
+      await supabaseClient.functions.invoke(
+        'report-ball-found',
+        { body }
+      );
+
+    if (error || !data) {
+      confirmation.textContent =
+        data?.error || 'Unable to validate your report.';
+      return;
+    }
+
+    if (data.result === 'VALIDATED') {
+      confirmation.textContent =
+        '✅ Report validated successfully. ' +
+        'Saving is not enabled yet.';
+      return;
+    }
+
+    if (data.result === 'SIGHTING_SAVED') {
+      confirmation.textContent =
+        '✅ Your sighting has been saved!';
+
+      setTimeout(() => {
+        window.location.href =
+          'ball.html?id=' + encodeURIComponent(ballId);
+      }, 1500);
+
+      return;
+    }
+
+    confirmation.textContent =
+      data.error || 'Unable to process report.';
+
+  } catch (error) {
+    console.error(error);
+    confirmation.textContent =
+      'An unexpected error occurred.';
+  } finally {
+    button.disabled = false;
+
+    if (window.turnstile) {
+      window.turnstile.reset();
+    }
+  }
+}
+
+$('trackBtn').addEventListener('click', trackBall);
+
+$('submitBtn').addEventListener('click', submitSighting);
+
+$('gpsBtn').addEventListener('click', getGPS);
+
+document.querySelectorAll(
+  'input[name="locationMethod"]'
+).forEach(input => {
+  input.addEventListener('change', updateLocationFields);
 });
-
-if (error) {
-    console.error('Sighting save error:', error);
-
-    document.getElementById('confirmation').textContent =
-        'Unable to save sighting. Please try again.';
-
-    return;
-}
-
-
-
-document.getElementById('confirmation').innerHTML =
-'✅ Sighting Saved To Database';
-
-setTimeout(() => {
-    window.location.href = 'ball.html?id=' + ballId;
-}, 1500);
-
-}
 
 </script>
+
 </body>
 </html>
