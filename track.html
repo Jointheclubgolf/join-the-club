@@ -689,9 +689,14 @@ async function findGolfHole() {
                 found.get(number).push(item.center);
               }
             }
+console.log(
+  'JTC Golf hole lookup:',
+  'Course:', courseKey,
+  'Holes found:', found.size,
+  'Hole numbers:', [...found.keys()]
+);
 
             courseHoleCache.set(courseKey, found);
-
             return found;
 
           } catch (error) {
