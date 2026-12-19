@@ -297,6 +297,48 @@ async function checkMemberLogin() {
   }
 
   await loadStats();
+  await loadMyBalls(data.user.id);
+}
+async function loadMyBalls(userId) {
+
+  const container = document.getElementById('myBalls');
+
+  if (!container) return;
+
+  const { data, error } = await supabaseClient
+    .from('sleeve_registrations')
+    .select('ball_1, ball_2, ball_3')
+    .eq('auth_user_id', userId);
+
+  if (error) {
+    console.error(error);
+    container.textContent = 'Unable to load your golf balls.';
+    return;
+  }
+
+  const balls = [...new Set(
+    (data || [])
+      .flatMap(row => [row.ball_1, row.ball_2, row.ball_3])
+      .filter(Boolean)
+  )];
+
+  container.replaceChildren();
+
+  if (balls.length === 0) {
+    container.textContent = 'No registered golf balls found.';
+    return;
+  }
+
+  balls.forEach(ball => {
+    const card = document.createElement('div');
+    card.className = 'ball';
+
+    const title = document.createElement('strong');
+    title.textContent = ball;
+
+    card.appendChild(title);
+    container.appendChild(card);
+  });
 }
 
 checkMemberLogin();
