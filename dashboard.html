@@ -294,8 +294,20 @@ window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
+async function checkMemberLogin() {
 
-loadStats();
+  const { data, error } =
+    await supabaseClient.auth.getUser();
+
+  if (error || !data.user) {
+    window.location.replace('members.html');
+    return;
+  }
+
+  await loadStats();
+}
+
+checkMemberLogin();
 
 async function loadStats(){
 
