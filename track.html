@@ -544,6 +544,13 @@ selectedCourseLocation = {
           [item.lat, item.lon],
           15
         );
+        if (item.city) {
+  $('city').value = item.city;
+}
+
+if (item.state) {
+  $('state').value = item.state;
+}
 
         if (finderPin) {
           finderMap.removeLayer(finderPin);
@@ -1047,7 +1054,22 @@ $('trackBtn').addEventListener('click', trackBall);
 $('submitBtn').addEventListener('click', submitSighting);
 
 $('gpsBtn').addEventListener('click', getGPS);
-$('hole').addEventListener('change', findGolfHole);
+$('hole').addEventListener('input', () => {
+  const hole = Number($('hole').value);
+
+  if (Number.isInteger(hole) && hole >= 1 && hole <= 18) {
+    findGolfHole();
+  }
+});
+// Automatically fill city and state
+if (item.city) {
+  $('city').value = item.city;
+}
+
+if (item.state) {
+  $('state').value = item.state;
+}
+
 $('findCourseBtn').addEventListener('click', findGolfCourse);
 
 document.querySelectorAll(
