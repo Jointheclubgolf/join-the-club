@@ -594,6 +594,11 @@ if (item.state) {
 
 // JTC Golf - Automatic Hole Lookup
 
+// JTC Golf - Faster Course Hole Lookup
+
+const courseHoleCache = new Map();
+const pendingCourseLookups = new Map();
+
 async function findGolfHole() {
 
   const hole = Number($('hole').value);
@@ -604,129 +609,136 @@ async function findGolfHole() {
   }
 
   if (!selectedCourseLocation) {
-    status.textContent =
-      'Please select a golf course first.';
+    status.textContent = 'Please select a golf course first.';
     return;
   }
 
   const lat = selectedCourseLocation.latitude;
   const lon = selectedCourseLocation.longitude;
-// Check whether this hole was found previously.
+  const courseKey = `${lat},${lon}`;
 
-const cacheKey = `${lat},${lon},${hole}`;
-// Prevent duplicate searches for the same hole.
-if (pendingHoleSearches.has(cacheKey)) {
-  status.textContent =
-    'Hole lookup already in progress. Please wait.';
-  return;
-}
+  let holes = courseHoleCache.get(courseKey);
 
-if (holeLocationCache.has(cacheKey)) {
+  if (!holes) {
 
-  const cached = holeLocationCache.get(cacheKey);
+    status.textContent =
+      'Loading available golf holes. You can still place a pin manually.';
 
-  initializeFinderMap();
+    if (!pendingCourseLookups.has(courseKey)) {
 
-  finderMap.setView(
-    [cached.lat, cached.lon],
-    18
-  );
+      const lookup = (async () => {
 
-  status.textContent =
-    'Hole ' + hole + ' loaded from saved map data.';
+        const query = `
+          [out:json][timeout:10];
+          way(around:1200,${lat},${lon})["golf"="hole"]["ref"];
+          out center;
+        `;
 
-  return;
-}
+        const servers = [
+          'https://overpass-api.de/api/interpreter',
+          'https://overpass.kumi.systems/api/interpreter'
+        ];
 
-  status.textContent =
-    'Searching for Hole ' + hole + '...';
+        for (const server of servers) {
 
-  const query = `
-    [out:json][timeout:20];
-    way(around:1200,${lat},${lon})
-      ["golf"="hole"]
-      ["ref"="${hole}"];
-    out center;
-  `;
+          try {
 
-  const servers = [
-  'https://overpass.kumi.systems/api/interpreter',
-  'https://overpass-api.de/api/interpreter'
-];
-// Mark this hole search as running.
-pendingHoleSearches.set(cacheKey, true);
+            const response = await fetch(server, {
+              method: 'POST',
+              headers: {
+                'Content-Type':
+                  'application/x-www-form-urlencoded'
+              },
+              body: new URLSearchParams({ data: query }),
+              signal: AbortSignal.timeout(6000)
+            });
 
-  // Limit how long each server can take.
-const HOLE_LOOKUP_TIMEOUT = 8000;
+            if (!response.ok) continue;
 
-  let result = null;
+            const text = await response.text();
 
-  for (const server of servers) {
+            if (!text.trimStart().startsWith('{')) {
+              continue;
+            }
+
+            const result = JSON.parse(text);
+
+            if (!Array.isArray(result.elements)) {
+              continue;
+            }
+
+            const found = new Map();
+
+            for (const item of result.elements) {
+
+              const number = Number(item.tags?.ref);
+
+              if (
+                Number.isInteger(number) &&
+                number >= 1 &&
+                number <= 18 &&
+                item.center &&
+                Number.isFinite(item.center.lat) &&
+                Number.isFinite(item.center.lon)
+              ) {
+
+                if (!found.has(number)) {
+                  found.set(number, []);
+                }
+
+                found.get(number).push(item.center);
+              }
+            }
+
+            courseHoleCache.set(courseKey, found);
+
+            return found;
+
+          } catch (error) {
+            console.warn('Hole service unavailable:', error);
+          }
+        }
+
+        return null;
+
+      })();
+
+      pendingCourseLookups.set(courseKey, lookup);
+    }
 
     try {
-
-      const response = await fetch(server, {
-  method: 'POST',
-  headers: {
-    'Content-Type':
-      'application/x-www-form-urlencoded'
-  },
-  body: new URLSearchParams({
-    data: query
-  }),
-  signal: AbortSignal.timeout(HOLE_LOOKUP_TIMEOUT)
-});
-
-      if (!response.ok) {
-        continue;
-      }
-
-      const text = await response.text();
-      const parsed = JSON.parse(text);
-
-      if (Array.isArray(parsed.elements)) {
-        result = parsed;
-        break;
-      }
-
-    } catch (error) {
-      console.warn(
-        'Hole lookup server unavailable:',
-        error
-      );
+      holes = await pendingCourseLookups.get(courseKey);
+    } finally {
+      pendingCourseLookups.delete(courseKey);
     }
   }
 
-  if (!result) {
-    pendingHoleSearches.delete(cacheKey);
-    status.textContent =
-      'Hole lookup is temporarily unavailable. ' +
-      'You can still place your pin manually.';
+  // Ignore results from an earlier course selection.
+  if (
+    !selectedCourseLocation ||
+    `${selectedCourseLocation.latitude},${selectedCourseLocation.longitude}`
+      !== courseKey ||
+    Number($('hole').value) !== hole
+  ) {
     return;
   }
 
-  const matches = result.elements.filter(item =>
-    item.center &&
-    Number.isFinite(item.center.lat) &&
-    Number.isFinite(item.center.lon)
-  );
+  if (!holes) {
+    status.textContent =
+      'Hole lookup unavailable. Tap the map to mark the location manually.';
+    return;
+  }
+
+  const matches = holes.get(hole) || [];
 
   if (matches.length !== 1) {
-    pendingHoleSearches.delete(cacheKey);
     status.textContent =
       'Hole ' + hole +
-      ' could not be confirmed. ' +
-      'Please locate it manually on the map.';
+      ' could not be uniquely identified. Please locate it manually.';
     return;
   }
 
-  const location = matches[0].center;
-  // Remember this hole for future searches.
-
-holeLocationCache.set(cacheKey, {
-  lat: location.lat,
-  lon: location.lon
-});
+  const location = matches[0];
 
   initializeFinderMap();
 
@@ -735,11 +747,10 @@ holeLocationCache.set(cacheKey, {
     18
   );
 
-  // Clear the completed search.
-pendingHoleSearches.delete(cacheKey);
   status.textContent =
-    'Hole ' + hole +
-    ' located. Tap where the ball was found.';
+    'Possible Hole ' + hole +
+    ' location found. Confirm it is on the correct course, ' +
+    'then tap where the ball was discovered.';
 }
 
 function normalizeBall(value) {
