@@ -297,7 +297,9 @@ async function checkMemberLogin() {
     return;
   }
 
-  // TEMPORARY ADMIN SALES REPORT TESTconst { data: salesReport, error: salesError } =
+  // TEMPORARY ADMIN SALES REPORT TEST
+
+const { data: salesReport, error: salesError } =
   await supabaseClient.functions.invoke(
     'jtc-admin-sales-report',
     { body: {} }
