@@ -299,21 +299,7 @@ async function checkMemberLogin() {
 
   await loadStats();
   await loadMyBalls(data.user.id);
-  // TEMPORARY JTC ADMIN TEST
-
-const { data: adminResult, error: adminError } =
-  await supabaseClient.functions.invoke(
-    'jtc-admin-sales-report',
-    { body: {} }
-  );
-
-if (adminError) {
-  console.error('Admin test failed:', adminError);
-  alert('Admin verification failed. Check console.');
-} else {
-  alert(adminResult?.result || 'Unexpected response');
-}
-}
+ 
 async function loadMyBalls(userId) {
 
   const container = document.getElementById('myBalls');
