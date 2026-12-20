@@ -307,11 +307,7 @@ const { data: salesReport, error: salesError } =
   await loadStats();
 await loadMyBalls(data.user.id);
 
-const { data: salesReport, error: salesError } =
-  await supabaseClient.functions.invoke(
-    'jtc-admin-sales-report',
-    { body: {} }
-  );
+
   if (salesError) {
   console.error('Sales report error:', salesError);
   alert('Sales report test failed. Check console.');
