@@ -299,6 +299,26 @@ async function checkMemberLogin() {
 
   await loadStats();
   await loadMyBalls(data.user.id);
+  // TEMPORARY ADMIN SALES REPORT TEST
+
+const { data: salesReport, error: salesError } =
+  await supabaseClient.functions.invoke(
+    'jtc-admin-sales-report',
+    { body: {} }
+  );
+
+if (salesError) {
+  console.error('Sales report test failed:', salesError);
+  alert('Sales report test failed. Check console.');
+} else if (salesReport?.result === 'ADMIN_VERIFIED') {
+  alert(
+    'JTC Admin Sales Report Working!\n' +
+    'Orders returned: ' +
+    salesReport.total_orders_returned
+  );
+} else {
+  alert('Unexpected sales report response.');
+}
  
 async function loadMyBalls(userId) {
 
