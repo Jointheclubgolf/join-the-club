@@ -1124,6 +1124,16 @@ const selectedPin =
     ? finderPinLocation
     : null;
 
+// Require consent before submitting a public map pin.
+const publicMapConsent =
+  document.getElementById('publicMapConsent')?.checked === true;
+
+if (selectedPin && !publicMapConsent) {
+  confirmation.textContent =
+    'Please approve public map sharing or remove your map pin.';
+  return;
+}
+
   const body = {
     ball_id: ballId,
     location_method: method,
