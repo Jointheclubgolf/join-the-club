@@ -345,6 +345,9 @@ const sightingCounts = {};
     return;
   }
 
+balls.sort((a, b) =>
+  a.localeCompare(b, undefined, { numeric: true })
+);
   balls.forEach(ball => {
     const card = document.createElement('div');
     card.className = 'ball';
