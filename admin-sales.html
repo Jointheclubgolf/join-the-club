@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>JTC Admin Sales Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f5b2e;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+h1 {
+  color: #FFD700;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  color: #123b24;
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.stat {
+  background: #fff8dc;
+  border: 2px solid #FFD700;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 30px;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #0f5b2e;
+  color: white;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.button {
+  display: inline-block;
+  background: #FFD700;
+  color: black;
+  padding: 14px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#status {
+  text-align: center;
+  padding: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏆 JTC Sales & Delivery Dashboard</h1>
+  <p>Private Administrator Reporting</p>
+</header>
+
+<div class="container">
+
+  <p id="status" role="status">
+    Verifying administrator access...
+  </p>
+
+  <main id="adminContent" hidden>
+
+    <div class="card">
+
+      <h2>💰 Sales Overview</h2>
+
+      <div class="stats">
+
+        <div class="stat">
+          Total Digital Orders
+          <strong id="totalOrders">0</strong>
+        </div>
+
+        <div class="stat">
+          Paid Orders
+          <strong id="paidOrders">0</strong>
+        </div>
+
+        <div class="stat">
+          Orders Marked Sent
+          <strong id="sentOrders">0</strong>
+        </div>
+
+        <div class="stat">
+          Orders Needing Attention
+          <strong id="attentionOrders">0</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>📦 Digital Orders</h2>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Purchase Date</th>
+              <th>Customer</th>
+              <th>Package</th>
+              <th>Payment</th>
+              <th>Delivery</th>
+            </tr>
+          </thead>
+
+          <tbody id="ordersTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <a href="dashboard.html" class="button">
+    ← Member Dashboard
+  </a>
+
+</div>
+
+<script>
+
+const SUPABASE_URL =
+  'https://xdzwilovrapjftnzldfl.supabase.co';
+
+// Replace with the publishable key from dashboard.html.
+const SUPABASE_KEY =
+  'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
+
+const supabaseClient =
+  window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+async function loadAdminSales() {
+
+  const status =
+    document.getElementById('status');
+
+  try {
+
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+      status.textContent =
+        'Please sign in to access this page.';
+      return;
+    }
+
+    const { data, error } =
+      await supabaseClient.functions.invoke(
+        'jtc-admin-sales-report',
+        { body: {} }
+      );
+
+    if (error) {
+      console.error('Admin report error:', error);
+      status.textContent =
+        'Access denied or report unavailable.';
+      return;
+    }
+
+    if (data?.result !== 'ADMIN_VERIFIED' ||
+        !Array.isArray(data.orders)) {
+      status.textContent =
+        'Administrator verification failed.';
+      return;
+    }
+
+    const orders = data.orders;
+
+    const paid =
+      orders.filter(o =>
+        o.payment_status === 'paid'
+      ).length;
+
+    const sent =
+      orders.filter(o =>
+        o.delivery_status === 'sent'
+      ).length;
+
+    const attention =
+      orders.filter(o =>
+        o.email_error ||
+        (o.payment_status === 'paid' &&
+         o.delivery_status !== 'sent')
+      ).length;
+
+    document.getElementById('totalOrders')
+      .textContent = orders.length;
+
+    document.getElementById('paidOrders')
+      .textContent = paid;
+
+    document.getElementById('sentOrders')
+      .textContent = sent;
+
+    document.getElementById('attentionOrders')
+      .textContent = attention;
+
+    const table =
+      document.getElementById('ordersTable');
+
+    table.replaceChildren();
+
+    orders.forEach(order => {
+
+      const row = document.createElement('tr');
+
+      const values = [
+        order.created_at
+          ? new Date(order.created_at).toLocaleString()
+          : 'Unknown',
+        order.customer_email || 'Unknown',
+        order.package_size ?? '',
+        order.payment_status || '',
+        order.delivery_status || ''
+      ];
+
+      values.forEach(value => {
+        const cell = document.createElement('td');
+        cell.textContent = String(value);
+        row.appendChild(cell);
+      });
+
+      table.appendChild(row);
+
+    });
+
+    document.getElementById('adminContent')
+      .hidden = false;
+
+    status.textContent =
+      'Administrator access verified.';
+
+  } catch (err) {
+
+    console.error('Sales dashboard error:', err);
+
+    status.textContent =
+      'Unable to load the sales dashboard.';
+
+  }
+
+}
+
+loadAdminSales();
+
+</script>
+
+</body>
+</html>
