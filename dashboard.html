@@ -315,7 +315,23 @@ async function loadMyBalls(userId) {
     container.textContent = 'Unable to load your golf balls.';
     return;
   }
+const { data: sightings, error: sightingsError } =
+  await supabaseClient
+    .from('sightings')
+    .select('ball_id');
 
+if (sightingsError) {
+  console.error(sightingsError);
+  container.textContent = 'Unable to load sightings.';
+  return;
+}
+
+const sightingCounts = {};
+
+(sightings || []).forEach(row => {
+  sightingCounts[row.ball_id] =
+    (sightingCounts[row.ball_id] || 0) + 1;
+});
   const balls = [...new Set(
     (data || [])
       .flatMap(row => [row.ball_1, row.ball_2, row.ball_3])
