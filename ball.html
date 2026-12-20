@@ -186,13 +186,15 @@ function safePhotoUrl(value) {
     const url = new URL(value);
 
     if (
-      url.protocol !== 'https:' &&
-      url.protocol !== 'http:'
+      url.protocol !== 'https:' ||
+      url.hostname !==
+        'xdzwilovrapjftnzldfl.supabase.co'
     ) {
       return '';
     }
 
     return escapeHtml(url.href);
+
   } catch {
     return '';
   }
