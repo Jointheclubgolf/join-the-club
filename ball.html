@@ -179,6 +179,14 @@ document.getElementById('foundBallBtn').href =
 
 loadBall();
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 async function loadBall(){
 
 const { data, error } =
@@ -230,19 +238,19 @@ data.forEach(item => {
 html += `
 <div class="entry">
 
-<h4>${item.course}</h4>
+<h4>${escapeHtml(item.course)}</h4>
 
 <p>
 
-${item.city}, ${item.state}
+${escapeHtml(item.city)}, ${escapeHtml(item.state)}
 
 <br>
 
-Hole ${item.hole}
+Hole ${escapeHtml(item.hole)}
 
 <br><br>
 
-${item.story}
+${escapeHtml(item.story)}
 
 ${item.photo_url ? `
 <br><br>
