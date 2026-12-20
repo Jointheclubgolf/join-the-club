@@ -292,8 +292,58 @@ button:disabled {
   </div>
 
   <p id="finderMapStatus">
-    Tap the map to place your pin.
+  Tap the map to place your pin.
+</p>
+
+<div class="map-consent"
+     style="
+       background:#eef7ee;
+       color:#0f5b2e;
+       padding:20px;
+       border-radius:12px;
+       margin-top:20px;
+       border:2px solid #FFD700;
+     ">
+
+  <h3>🗺️ Public Journey Map</h3>
+
+  <p>
+    Your selected map location may appear
+    publicly as part of this golf ball's journey.
   </p>
+
+  <p>
+    Exact GPS coordinates will remain private.
+    GPS discoveries will use approximate
+    public locations.
+  </p>
+
+  <label style="
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    cursor:pointer;
+  ">
+
+    <input
+      type="checkbox"
+      id="publicMapConsent"
+      style="
+        width:20px;
+        height:20px;
+        flex-shrink:0;
+      "
+    >
+
+    <span>
+      I understand that my selected map pin
+      may be displayed publicly as part of
+      this golf ball's journey.
+    </span>
+
+  </label>
+
+</div>
 
 </div>
 
