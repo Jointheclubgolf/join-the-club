@@ -236,6 +236,48 @@ body{
         grid-template-columns:1fr;
     }
 }
+/* HOW IT WORKS - FOUR CARDS SIDE BY SIDE */
+
+.steps {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+    margin-top:30px;
+    align-items:stretch;
+}
+
+.steps .step {
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    padding:30px 20px;
+    background:white;
+    border:2px solid #e5c65b;
+    border-radius:18px;
+    text-align:center;
+}
+
+.steps .step h3 {
+    color:#0f5b2e;
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+/* TABLETS */
+
+@media (max-width:900px) {
+    .steps {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width:600px) {
+    .steps {
+        grid-template-columns:1fr;
+    }
+}
 </style>
 
 </head>
