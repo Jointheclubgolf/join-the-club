@@ -395,6 +395,28 @@ count.textContent =
 
 card.appendChild(title);
 card.appendChild(count);
+const trophies = [];
+
+if (total >= 5) {
+  trophies.push('🏆 Five Sightings');
+}
+
+if (total >= 10) {
+  trophies.push('🏆 Ten Sightings');
+}
+
+if (total >= 25) {
+  trophies.push('👑 Legendary Journey');
+}
+
+const trophyDisplay = document.createElement('p');
+
+trophyDisplay.textContent =
+  trophies.length
+    ? trophies.join(' | ')
+    : 'No trophies yet';
+
+card.appendChild(trophyDisplay);
 
 container.appendChild(card);
   });
