@@ -417,6 +417,16 @@ trophyDisplay.textContent =
     : 'No trophies yet';
 
 card.appendChild(trophyDisplay);
+const journeyButton = document.createElement('a');
+
+journeyButton.href =
+  'ball.html?id=' + encodeURIComponent(ball);
+
+journeyButton.className = 'button';
+
+journeyButton.textContent = '📖 View Journey';
+
+card.appendChild(journeyButton);
 
 container.appendChild(card);
   });
