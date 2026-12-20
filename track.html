@@ -184,7 +184,7 @@ button:disabled {
   <button type="button" id="trackBtn">Track Ball</button>
 </div>
 
-<div class="card">
+<div class="card" id="journeySection" hidden>
   <h2>Ball Journey</h2>
   <div id="journeyMap"
      style="
@@ -834,6 +834,9 @@ function addText(parent, tag, text) {
 }
 
 async function trackBall() {
+
+document.getElementById('journeySection').hidden = false;
+
   const input = $('ballId').value.trim();
   const journey = $('journey');
 
