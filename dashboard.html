@@ -297,9 +297,9 @@ async function checkMemberLogin() {
     return;
   }
 
-  await loadStats();
-  await loadMyBalls(data.user.id);
   // TEMPORARY ADMIN SALES REPORT TEST
+  await loadStats();
+await loadMyBalls(data.user.id);
 
 const { data: salesReport, error: salesError } =
   await supabaseClient.functions.invoke(
