@@ -112,11 +112,19 @@ body{
 }
 
 .step{
-    width:220px;
-    padding:20px;
-    background:#f5f5f5;
-    border-radius:12px;
+    box-sizing:border-box;
+    width:100%;
+    padding:30px 20px;
+    background:white;
+    border:2px solid #e5c65b;
+    border-radius:18px;
     text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.10);
+    transition:transform 0.3s ease;
+}
+
+.step:hover{
+    transform:translateY(-5px);
 }
 
 .step h3{
@@ -140,13 +148,13 @@ body{
 
 /* FOUNDERS */
 
-.founders{
-    margin-top:40px;
-    padding:30px;
-    background:#f8f8f8;
-    border-radius:12px;
-    text-align:center;
-}
+    .founders{
+        margin-top:40px;
+        padding:30px;
+        background:#f8f8f8;
+        border-radius:12px;
+        text-align:center;
+    }
 
 /* MOBILE */
 
