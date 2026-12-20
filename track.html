@@ -1135,10 +1135,14 @@ if (selectedPin && !publicMapConsent) {
 }
 
   const body = {
-    ball_id: ballId,
-    location_method: method,
-    map_pin_latitude: selectedPin?.latitude ?? null,
-map_pin_longitude: selectedPin?.longitude ?? null,
+  ball_id: ballId,
+  location_method: method,
+
+  map_pin_latitude: selectedPin?.latitude ?? null,
+  map_pin_longitude: selectedPin?.longitude ?? null,
+
+  public_map_consent:
+    selectedPin !== null && publicMapConsent,
     location_description:
       method === 'manual' ? description : null,
     course: method === 'course' ? course : null,
