@@ -308,22 +308,6 @@ const { data: salesReport, error: salesError } =
 await loadMyBalls(data.user.id);
 
 
-  if (salesError) {
-  console.error('Sales report error:', salesError);
-  alert('Sales report test failed. Check console.');
-
-} else if (salesReport?.result === 'ADMIN_VERIFIED') {
-
-  alert(
-    'JTC Admin Sales Report Working!\n' +
-    'Orders returned: ' +
-    salesReport.total_orders_returned
-  );
-
-} else {
-  alert('Unexpected sales report response.');
-}
-
 if (salesError) {
   console.error('Sales report test failed:', salesError);
   alert('Sales report test failed. Check console.');
@@ -336,7 +320,9 @@ if (salesError) {
 } else {
   alert('Unexpected sales report response.');
 }
- 
+
+} // END checkMemberLogin
+
 async function loadMyBalls(userId) {
 
   const container = document.getElementById('myBalls');
