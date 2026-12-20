@@ -216,7 +216,26 @@ body{
     }
 
 }
+/* HALL OF FAME GRID */
 
+.hall-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.hall-grid .step {
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+}
+
+@media (max-width:768px) {
+    .hall-grid {
+        grid-template-columns:1fr;
+    }
+}
 </style>
 
 </head>
@@ -315,7 +334,7 @@ The first two Founder Collection balls have already been found and are creating 
 The most legendary golf balls currently being tracked in the Join The Club community.
 </p>
 
-<br>
+<div class="hall-grid">
 
 <div class="step">
 
@@ -336,8 +355,6 @@ View Story
 </a>
 
 </div>
-
-<br>
 
 <div class="step">
 
@@ -381,7 +398,9 @@ View Story
 
 </div>
 
-</div>
+</div> <!-- End hall-grid -->
+
+</div> <!-- End founders -->
 <h2>How It Works</h2>
 
 <div class="steps">
