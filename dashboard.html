@@ -250,7 +250,8 @@ View Story
 </div>
 
 <div class="stat">
-🏆 Awards Earned: 5
+🏆 Awards Earned:
+<span id="awardsCount">0</span>
 </div>
 
 <a href="profile.html" class="button">
@@ -348,6 +349,36 @@ const sightingCounts = {};
 balls.sort((a, b) =>
   a.localeCompare(b, undefined, { numeric: true })
 );
+
+let totalAwards = 0;
+
+balls.forEach(ball => {
+
+  const sightings = sightingCounts[ball] || 0;
+
+  // Five Sightings Trophy
+  if (sightings >= 5) {
+    totalAwards++;
+  }
+
+  // Ten Sightings Trophy
+  if (sightings >= 10) {
+    totalAwards++;
+  }
+
+  // Legendary Journey Trophy
+  if (sightings >= 25) {
+    totalAwards++;
+  }
+
+});
+
+const awardsDisplay =
+  document.getElementById('awardsCount');
+
+if (awardsDisplay) {
+  awardsDisplay.textContent = totalAwards;
+}
   balls.forEach(ball => {
     const card = document.createElement('div');
     card.className = 'ball';
