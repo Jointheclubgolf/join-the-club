@@ -297,7 +297,9 @@ async function checkMemberLogin() {
     return;
   }
 
-  
+  await loadStats();
+
+  await loadMyBalls(data.user.id);
 
 } // END checkMemberLogin
 
