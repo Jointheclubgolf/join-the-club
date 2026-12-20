@@ -349,11 +349,20 @@ const sightingCounts = {};
     const card = document.createElement('div');
     card.className = 'ball';
 
-    const title = document.createElement('strong');
-    title.textContent = ball;
+const title = document.createElement('strong');
+title.textContent = ball;
 
-    card.appendChild(title);
-    container.appendChild(card);
+const count = document.createElement('p');
+
+const total = sightingCounts[ball] || 0;
+
+count.textContent =
+  `Sightings: ${total}`;
+
+card.appendChild(title);
+card.appendChild(count);
+
+container.appendChild(card);
   });
 }
 
