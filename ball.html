@@ -179,6 +179,24 @@ document.getElementById('foundBallBtn').href =
 
 loadBall();
 
+function safePhotoUrl(value) {
+  if (!value) return '';
+
+  try {
+    const url = new URL(value);
+
+    if (
+      url.protocol !== 'https:' &&
+      url.protocol !== 'http:'
+    ) {
+      return '';
+    }
+
+    return escapeHtml(url.href);
+  } catch {
+    return '';
+  }
+}
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -252,10 +270,10 @@ Hole ${escapeHtml(item.hole)}
 
 ${escapeHtml(item.story)}
 
-${item.photo_url ? `
+${safePhotoUrl(item.photo_url) ? `
 <br><br>
 <img
-src="${item.photo_url}"
+src="${safePhotoUrl(item.photo_url)}"
 style="
 width:100%;
 max-width:450px;
