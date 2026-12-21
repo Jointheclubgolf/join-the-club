@@ -1,0 +1,155 @@
+CREATE OR REPLACE FUNCTION public.save_jtc_sighting(p_ball_id text, p_location_method text, p_location_description text, p_course text, p_hole integer, p_city text, p_state text, p_story text, p_latitude double precision, p_longitude double precision)
+ RETURNS bigint
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+    v_sighting_id BIGINT;
+    v_recent_count INTEGER;
+    v_owner_count INTEGER;
+BEGIN
+
+    -- Validate tracking number.
+
+    IF p_ball_id IS NULL
+       OR p_ball_id !~ '^JTC-[A-Z0-9-]{4,32}$'
+    THEN
+        RAISE EXCEPTION 'Invalid tracking number';
+    END IF;
+
+    -- Validate location method.
+
+    IF p_location_method IS NULL
+       OR p_location_method NOT IN (
+           'gps', 'course', 'manual'
+       )
+    THEN
+        RAISE EXCEPTION 'Invalid location method';
+    END IF;
+
+    IF p_location_method = 'course'
+       AND NULLIF(TRIM(p_course), '') IS NULL
+    THEN
+        RAISE EXCEPTION 'Golf course required';
+    END IF;
+
+    IF p_location_method = 'manual'
+       AND NULLIF(
+           TRIM(p_location_description), ''
+       ) IS NULL
+    THEN
+        RAISE EXCEPTION 'Location description required';
+    END IF;
+
+    -- Validate GPS coordinates.
+
+    IF p_location_method = 'gps'
+       AND (
+           p_latitude IS NULL
+           OR p_longitude IS NULL
+           OR p_latitude NOT BETWEEN -90 AND 90
+           OR p_longitude NOT BETWEEN -180 AND 180
+       )
+    THEN
+        RAISE EXCEPTION 'Valid GPS coordinates required';
+    END IF;
+
+    -- Validate optional information.
+
+    IF p_hole IS NOT NULL
+       AND p_hole NOT BETWEEN 1 AND 18
+    THEN
+        RAISE EXCEPTION 'Invalid hole number';
+    END IF;
+
+    IF LENGTH(COALESCE(p_course, '')) > 150
+       OR LENGTH(COALESCE(p_location_description, '')) > 500
+       OR LENGTH(COALESCE(p_city, '')) > 100
+       OR LENGTH(COALESCE(p_state, '')) > 100
+       OR LENGTH(COALESCE(p_story, '')) > 2000
+    THEN
+        RAISE EXCEPTION 'Sighting information too long';
+    END IF;
+
+    -- Lock processing for this ball.
+
+    PERFORM pg_catalog.pg_advisory_xact_lock(
+        pg_catalog.hashtextextended(p_ball_id, 0)
+    );
+
+    -- Require exactly one registered owner.
+
+    SELECT COUNT(*)
+    INTO v_owner_count
+    FROM public.sleeve_registrations
+    WHERE p_ball_id IN (
+        ball_1,
+        ball_2,
+        ball_3
+    );
+
+    IF v_owner_count <> 1 THEN
+        RAISE EXCEPTION
+            'Ball registration missing or requires review';
+    END IF;
+
+    -- Enforce 3 reports per ball within 24 hours.
+
+    SELECT COUNT(*)
+    INTO v_recent_count
+    FROM public.sightings
+    WHERE ball_id = p_ball_id
+      AND created_at >=
+          NOW() - INTERVAL '24 hours';
+
+    IF v_recent_count >= 3 THEN
+        RAISE EXCEPTION
+            'Report limit reached for this ball';
+    END IF;
+
+    -- Save public sighting.
+
+    INSERT INTO public.sightings (
+        ball_id,
+        location_method,
+        location_description,
+        course,
+        hole,
+        city,
+        state,
+        story
+    )
+    VALUES (
+        p_ball_id,
+        p_location_method,
+        p_location_description,
+        p_course,
+        p_hole,
+        p_city,
+        p_state,
+        p_story
+    )
+    RETURNING id INTO v_sighting_id;
+
+    -- Save private GPS information.
+
+    IF p_location_method = 'gps' THEN
+
+        INSERT INTO jtc_private.sighting_locations (
+            sighting_id,
+            latitude,
+            longitude
+        )
+        VALUES (
+            v_sighting_id,
+            p_latitude,
+            p_longitude
+        );
+
+    END IF;
+
+    RETURN v_sighting_id;
+
+END;
+$function$

@@ -1166,10 +1166,25 @@ if (selectedPin && !publicMapConsent) {
       );
 
     if (error || !data) {
-      confirmation.textContent =
-        data?.error || 'Unable to validate your report.';
-      return;
+
+  console.error('Sighting report error:', error);
+
+  let message = data?.error;
+
+  if (error?.context) {
+    try {
+      const details = await error.context.json();
+      message = details?.error || message;
+    } catch {
+      // Keep the existing message.
     }
+  }
+
+  confirmation.textContent =
+    message || 'Unable to validate your report.';
+
+  return;
+}
 
     if (data.result === 'VALIDATED') {
       confirmation.textContent =
