@@ -82,6 +82,13 @@ margin-top:20px;
 
 </style>
 
+<!-- LEAFLET JOURNEY MAP STYLES -->
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+
 </head>
 
 <body>
@@ -129,9 +136,37 @@ Active
 
 <h2>Ball Timeline</h2>
 
+<!-- JTC GOLF BALL JOURNEY MAP -->
+
+<div id="journeyMapSection">
+
+  <h2>🗺️ Follow This Golf Ball's Journey</h2>
+
+  <p>
+    Explore the places this golf ball has traveled.
+    Each map pin represents a recorded discovery.
+  </p>
+
+  <div id="journeyMap"
+       style="
+         width:100%;
+         height:350px;
+         border-radius:15px;
+         margin:20px 0;
+       ">
+  </div>
+
+  <p id="journeyMapStatus">
+    Loading journey locations...
+  </p>
+
+</div>
+
+<!-- EXISTING DISCOVERY STORIES -->
+
 <div id="timelineContainer">
 
-Loading Ball Story...
+  Loading Ball Story...
 
 </div>
 
@@ -151,6 +186,8 @@ Track Another Ball
 
 </div>
 
+<!-- LEAFLET JOURNEY MAP LIBRARY -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 
 const SUPABASE_URL =
@@ -296,9 +333,132 @@ display:block;
 document.getElementById(
 'timelineContainer'
 ).innerHTML = html;
+loadJourneyMap(data);
 
 }
+// JTC GOLF BALL JOURNEY MAP
 
+let journeyLeafletMap = null;
+
+function loadJourneyMap(sightings) {
+
+  const status =
+    document.getElementById('journeyMapStatus');
+
+  const mapElement =
+    document.getElementById('journeyMap');
+
+  if (!status || !mapElement) return;
+
+  if (typeof L === 'undefined') {
+    status.textContent = 'Map library unavailable.';
+    return;
+  }
+
+  // Only use approved public map coordinates.
+  const mappedSightings = (sightings || []).filter(item => {
+
+    const lat = item.map_pin_latitude;
+    const lng = item.map_pin_longitude;
+
+    return (
+      typeof lat === 'number' &&
+      typeof lng === 'number' &&
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
+      lat >= -90 &&
+      lat <= 90 &&
+      lng >= -180 &&
+      lng <= 180
+    );
+
+  });
+
+  if (journeyLeafletMap) {
+    journeyLeafletMap.remove();
+    journeyLeafletMap = null;
+  }
+
+  if (mappedSightings.length === 0) {
+    mapElement.style.display = 'none';
+
+    status.textContent =
+      'No mapped discoveries yet. Future approved locations will appear here.';
+
+    return;
+  }
+
+  mapElement.style.display = 'block';
+
+  journeyLeafletMap = L.map('journeyMap');
+
+  L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }
+  ).addTo(journeyLeafletMap);
+
+  const markers = [];
+
+  mappedSightings.forEach(item => {
+
+    const marker = L.marker([
+      item.map_pin_latitude,
+      item.map_pin_longitude
+    ]).addTo(journeyLeafletMap);
+
+    // Use text-only popup content to avoid HTML injection.
+    const popup = document.createElement('div');
+
+    const title = document.createElement('strong');
+    title.textContent =
+      item.course || item.location_description ||
+      'Golf Ball Discovery';
+
+    popup.appendChild(title);
+
+    if (item.hole != null) {
+      const hole = document.createElement('p');
+      hole.textContent = 'Hole ' + item.hole;
+      popup.appendChild(hole);
+    }
+
+    if (item.created_at) {
+      const date = document.createElement('p');
+      date.textContent =
+        new Date(item.created_at).toLocaleDateString();
+      popup.appendChild(date);
+    }
+
+    if (item.story) {
+      const story = document.createElement('p');
+      story.textContent = item.story;
+      popup.appendChild(story);
+    }
+
+    marker.bindPopup(popup);
+    markers.push(marker);
+
+  });
+
+  const group = L.featureGroup(markers);
+
+  journeyLeafletMap.fitBounds(
+    group.getBounds().pad(0.2),
+    { maxZoom: 14 }
+  );
+
+  setTimeout(() => {
+    journeyLeafletMap?.invalidateSize();
+  }, 150);
+
+  status.textContent =
+    mappedSightings.length +
+    ' mapped discovery location(s).';
+
+} 
 </script>
 
 </body>

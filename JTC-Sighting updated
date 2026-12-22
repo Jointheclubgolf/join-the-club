@@ -1,8 +1,24 @@
-CREATE OR REPLACE FUNCTION public.save_jtc_sighting(p_ball_id text, p_location_method text, p_location_description text, p_course text, p_hole integer, p_city text, p_state text, p_story text, p_latitude double precision, p_longitude double precision)
- RETURNS bigint
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
+BEGIN;
+
+CREATE OR REPLACE FUNCTION public.save_jtc_sighting(
+    p_ball_id text,
+    p_location_method text,
+    p_location_description text,
+    p_course text,
+    p_hole integer,
+    p_city text,
+    p_state text,
+    p_story text,
+    p_latitude double precision,
+    p_longitude double precision,
+    p_map_pin_latitude double precision,
+    p_map_pin_longitude double precision,
+    p_public_map_consent boolean
+)
+RETURNS bigint
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
 AS $function$
 DECLARE
     v_sighting_id BIGINT;
@@ -62,6 +78,35 @@ BEGIN
     THEN
         RAISE EXCEPTION 'Invalid hole number';
     END IF;
+    -- Validate public map coordinates.
+
+IF (p_map_pin_latitude IS NULL)
+   <> (p_map_pin_longitude IS NULL)
+THEN
+    RAISE EXCEPTION
+        'Both public map coordinates are required';
+END IF;
+
+IF p_map_pin_latitude IS NOT NULL THEN
+
+    IF p_location_method NOT IN ('course', 'manual')
+   OR p_map_pin_latitude = 'Infinity'::double precision
+   OR p_map_pin_latitude = '-Infinity'::double precision
+   OR p_map_pin_longitude = 'Infinity'::double precision
+   OR p_map_pin_longitude = '-Infinity'::double precision
+   OR p_map_pin_latitude = 'NaN'::double precision
+   OR p_map_pin_longitude = 'NaN'::double precision
+   OR p_map_pin_latitude NOT BETWEEN -90 AND 90
+   OR p_map_pin_longitude NOT BETWEEN -180 AND 180
+THEN
+    RAISE EXCEPTION 'Invalid public map coordinates';
+END IF;
+
+    IF p_public_map_consent IS DISTINCT FROM TRUE THEN
+        RAISE EXCEPTION 'Public map consent required';
+    END IF;
+
+END IF;
 
     IF LENGTH(COALESCE(p_course, '')) > 150
        OR LENGTH(COALESCE(p_location_description, '')) > 500
@@ -110,27 +155,33 @@ BEGIN
 
     -- Save public sighting.
 
-    INSERT INTO public.sightings (
-        ball_id,
-        location_method,
-        location_description,
-        course,
-        hole,
-        city,
-        state,
-        story
-    )
-    VALUES (
-        p_ball_id,
-        p_location_method,
-        p_location_description,
-        p_course,
-        p_hole,
-        p_city,
-        p_state,
-        p_story
-    )
-    RETURNING id INTO v_sighting_id;
+    -- Save public sighting and approved map location.
+
+INSERT INTO public.sightings (
+    ball_id,
+    location_method,
+    location_description,
+    course,
+    hole,
+    city,
+    state,
+    story,
+    map_pin_latitude,
+    map_pin_longitude
+)
+VALUES (
+    p_ball_id,
+    p_location_method,
+    p_location_description,
+    p_course,
+    p_hole,
+    p_city,
+    p_state,
+    p_story,
+    p_map_pin_latitude,
+    p_map_pin_longitude
+)
+RETURNING id INTO v_sighting_id;
 
     -- Save private GPS information.
 
@@ -153,3 +204,22 @@ BEGIN
 
 END;
 $function$
+;
+
+REVOKE ALL ON FUNCTION public.save_jtc_sighting(
+    text, text, text, text, integer,
+text, text, text, double precision,
+double precision, double precision,
+double precision, boolean
+)
+FROM PUBLIC, anon, authenticated;
+
+GRANT EXECUTE ON FUNCTION public.save_jtc_sighting(
+    text, text, text, text, integer,
+    text, text, text, double precision,
+    double precision, double precision,
+    double precision, boolean
+)
+TO service_role;
+
+COMMIT;
