@@ -449,6 +449,22 @@ html += `
 </h4>
 
 <p>
+${item.created_at && !isNaN(new Date(item.created_at).getTime()) ? `
+  <div style="
+    color:#0f5b2e;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:12px;
+  ">
+    📅 Date Recorded:
+    ${new Date(item.created_at).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    })}
+  </div>
+` : ''}
+
 
 ${item.city || item.state ? `
   ${escapeHtml(
