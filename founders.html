@@ -365,6 +365,41 @@ Each time one of these balls is found, the story grows.
 
 </div>
 
+<script>
+(async function updateFounderProgress() {
+
+  const progressText =
+    document.getElementById('founderProgressText');
+
+  if (!progressText) return;
+
+  try {
+    const { data, error } = await supabaseClient
+      .from('sightings')
+      .select('ball_id')
+      .gte('ball_id', 'JTC-0001')
+      .lte('ball_id', 'JTC-0025');
+
+    if (error) throw error;
+
+    const founderBalls = new Set(
+      (data || [])
+        .map(item => item.ball_id)
+        .filter(id => /^JTC-00(0[1-9]|1[0-9]|2[0-5])$/.test(id))
+    );
+
+    progressText.textContent =
+      `${founderBalls.size} of 25 Founder Balls Have Started Their Journeys`;
+
+  } catch (error) {
+    console.error('Founder progress error:', error);
+
+    progressText.textContent =
+      'Founder journey progress temporarily unavailable.';
+  }
+
+})();
+</script>
 </body>
 
 </html>
