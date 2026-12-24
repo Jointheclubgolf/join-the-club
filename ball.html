@@ -720,6 +720,11 @@ const totalDistanceDisplay =
 const longestJumpDisplay =
   document.getElementById('longestJourneyJump');
 
+  console.log('Distance display elements found:', {
+  total: !!totalDistanceDisplay,
+  longest: !!longestJumpDisplay
+});
+
 if (totalDistanceDisplay) {
   totalDistanceDisplay.textContent =
     Math.round(totalJourneyYards).toLocaleString();
