@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Join The Club Ball Tracker</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#0f5b2e;
+color:white;
+margin:0;
+padding:0;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:30px;
+}
+
+.hero{
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.hero h1{
+color:#0f5b2e;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin-top:25px;
+}
+
+.stat{
+background:#f5f5f5;
+padding:15px;
+border-radius:12px;
+color:black;
+}
+
+.timeline{
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+}
+
+.entry{
+border-left:4px solid #FFD700;
+padding-left:15px;
+margin-bottom:20px;
+}
+
+.entry h4{
+color:#0f5b2e;
+margin-bottom:10px;
+}
+
+.button{
+display:inline-block;
+background:#FFD700;
+color:black;
+padding:15px 25px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+margin-top:20px;
+}
+
+</style>
+
+<!-- LEAFLET JOURNEY MAP STYLES -->
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+
+<h1 id="ballTitle">Loading...</h1>
+<p id="ballSubtitle">
+Every Golf Ball Has A Story
+</p>
+
+<p>
+Founder Collection Ball
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<strong>Stories</strong><br>
+<span id="storyCount">0</span>
+</div>
+
+<div class="stat">
+<strong>Courses</strong><br>
+<span id="courseCount">0</span>
+</div>
+
+<div class="stat">
+<strong>Golfers</strong><br>
+<span id="golferCount">0</span>
+</div>
+
+<div class="stat">
+<strong>Status</strong><br>
+Active
+</div>
+
+</div>
+
+</div>
+
+<div class="timeline">
+
+<h2>Ball Timeline</h2>
+
+<!-- JTC GOLF BALL JOURNEY MAP -->
+
+<div id="journeyMapSection">
+
+  <h2>🗺️ Follow This Golf Ball's Journey</h2>
+
+  <p>
+    Explore the places this golf ball has traveled.
+    Each map pin represents a recorded discovery.
+  </p>
+
+  <div id="journeyMap"
+       style="
+         width:100%;
+         height:350px;
+         border-radius:15px;
+         margin:20px 0;
+       ">
+  </div>
+
+  <p id="journeyMapStatus">
+    Loading journey locations...
+  </p>
+
+</div>
+
+<!-- EXISTING DISCOVERY STORIES -->
+
+<div id="timelineContainer">
+
+  Loading Ball Story...
+
+</div>
+
+</div>
+
+<br>
+
+<a id="foundBallBtn" href="#" class="button">
+I Found This Ball
+</a>
+
+<br><br>
+
+<a href="track.html" class="button">
+Track Another Ball
+</a>
+
+</div>
+
+<!-- LEAFLET JOURNEY MAP LIBRARY -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+const SUPABASE_URL =
+'https://xdzwilovrapjftnzldfl.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
+
+const supabaseClient =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const params =
+new URLSearchParams(window.location.search);
+
+const ballId =
+params.get('id') || 'JTC-0001';
+
+document.getElementById('ballTitle').innerText =
+ballId;
+document.getElementById('foundBallBtn').href =
+'track.html?ball=' + ballId;
+
+
+loadBall();
+
+function safePhotoUrl(value) {
+  if (!value) return '';
+
+  try {
+    const url = new URL(value);
+
+    if (
+      url.protocol !== 'https:' ||
+      url.hostname !==
+        'xdzwilovrapjftnzldfl.supabase.co'
+    ) {
+      return '';
+    }
+
+    return escapeHtml(url.href);
+
+  } catch {
+    return '';
+  }
+}
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+async function loadBall(){
+
+const { data, error } =
+await supabaseClient
+.from('sightings')
+.select('*')
+.eq('ball_id', ballId)
+.order('created_at',{ascending:true});
+
+if(error){
+
+console.log("ERROR =", error);
+
+document.getElementById(
+'timelineContainer'
+).innerHTML =
+JSON.stringify(error);
+
+return;
+
+}
+console.log("DATA =", data);
+console.log("FIRST RECORD =", data[0]);
+console.log("PHOTO URL =", data[0]?.photo_url);
+
+document.getElementById('storyCount').innerText =
+data.length;
+
+const uniqueCourses =
+new Set(data.map(x => x.course));
+
+document.getElementById('courseCount').innerText =
+uniqueCourses.size;
+
+document.getElementById('golferCount').innerText =
+data.length;
+
+let html = '';
+
+if(data.length === 0){
+
+html =
+'<p>No stories have been submitted for this ball yet.</p>';
+
+}
+
+data.forEach(item => {
+
+html += `
+<div class="entry">
+
+<h4>${escapeHtml(item.course)}</h4>
+
+<p>
+
+${escapeHtml(item.city)}, ${escapeHtml(item.state)}
+
+<br>
+
+Hole ${escapeHtml(item.hole)}
+
+<br><br>
+
+${escapeHtml(item.story)}
+
+${safePhotoUrl(item.photo_url) ? `
+<br><br>
+<img
+src="${safePhotoUrl(item.photo_url)}"
+style="
+width:100%;
+max-width:450px;
+border-radius:12px;
+margin-top:15px;
+display:block;
+"
+>
+` : ''}
+
+</p>
+
+</div>
+`;
+
+});
+
+document.getElementById(
+'timelineContainer'
+).innerHTML = html;
+loadJourneyMap(data);
+
+}
+// JTC GOLF BALL JOURNEY MAP
+
+let journeyLeafletMap = null;
+
+function loadJourneyMap(sightings) {
+
+  const status =
+    document.getElementById('journeyMapStatus');
+
+  const mapElement =
+    document.getElementById('journeyMap');
+
+  if (!status || !mapElement) return;
+
+  if (typeof L === 'undefined') {
+    status.textContent = 'Map library unavailable.';
+    return;
+  }
+
+  // Only use approved public map coordinates.
+  const mappedSightings = (sightings || []).filter(item => {
+
+    const lat = item.map_pin_latitude;
+    const lng = item.map_pin_longitude;
+
+    return (
+      typeof lat === 'number' &&
+      typeof lng === 'number' &&
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
+      lat >= -90 &&
+      lat <= 90 &&
+      lng >= -180 &&
+      lng <= 180
+    );
+
+  });
+
+  if (journeyLeafletMap) {
+    journeyLeafletMap.remove();
+    journeyLeafletMap = null;
+  }
+
+  if (mappedSightings.length === 0) {
+    mapElement.style.display = 'none';
+
+    status.textContent =
+      'No mapped discoveries yet. Future approved locations will appear here.';
+
+    return;
+  }
+
+  mapElement.style.display = 'block';
+
+  journeyLeafletMap = L.map('journeyMap');
+
+  L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }
+  ).addTo(journeyLeafletMap);
+
+  const markers = [];
+
+  mappedSightings.forEach(item => {
+
+    const marker = L.marker([
+      item.map_pin_latitude,
+      item.map_pin_longitude
+    ]).addTo(journeyLeafletMap);
+
+    // Use text-only popup content to avoid HTML injection.
+    const popup = document.createElement('div');
+
+    const title = document.createElement('strong');
+    title.textContent =
+      item.course || item.location_description ||
+      'Golf Ball Discovery';
+
+    popup.appendChild(title);
+
+    if (item.hole != null) {
+      const hole = document.createElement('p');
+      hole.textContent = 'Hole ' + item.hole;
+      popup.appendChild(hole);
+    }
+
+    if (item.created_at) {
+      const date = document.createElement('p');
+      date.textContent =
+        new Date(item.created_at).toLocaleDateString();
+      popup.appendChild(date);
+    }
+
+    if (item.story) {
+      const story = document.createElement('p');
+      story.textContent = item.story;
+      popup.appendChild(story);
+    }
+
+    marker.bindPopup(popup);
+    markers.push(marker);
+
+  });
+
+  const group = L.featureGroup(markers);
+
+ // Unlock the Complete Journey after 5 discoveries.
+
+const completeJourneyUnlocked =
+  sightings.length >= 5;
+
+if (completeJourneyUnlocked) {
+
+  status.textContent =
+    '🏆 COMPLETE JOURNEY UNLOCKED! ' +
+    sightings.length + ' recorded discoveries. ' +
+    mappedSightings.length + ' mapped locations.';
+
+} else {
+
+  status.textContent =
+    sightings.length + ' of 5 discoveries recorded. ' +
+    'Complete Journey unlocks at 5!';
+
+}
+
+// Automatically frame all available public map pins.
+
+journeyLeafletMap.fitBounds(
+  group.getBounds().pad(0.2),
+  { maxZoom: completeJourneyUnlocked ? 14 : 17 }
+);
+
+  setTimeout(() => {
+    journeyLeafletMap?.invalidateSize();
+  }, 150);
+
+  status.textContent =
+    mappedSightings.length +
+  483
+
+} 
+</script>
+
+</body>
+</html>

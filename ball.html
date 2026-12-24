@@ -350,6 +350,15 @@ function loadJourneyMap(sightings) {
 
   if (!status || !mapElement) return;
 
+  // Five-discovery journey milestone
+
+const totalDiscoveries = Array.isArray(sightings)
+  ? sightings.length
+  : 0;
+
+const completeJourneyUnlocked =
+  totalDiscoveries >= 5;
+
   if (typeof L === 'undefined') {
     status.textContent = 'Map library unavailable.';
     return;
@@ -476,9 +485,12 @@ journeyLeafletMap.fitBounds(
     journeyLeafletMap?.invalidateSize();
   }, 150);
 
-  status.textContent =
-    mappedSightings.length +
-  483
+  status.textContent = completeJourneyUnlocked
+  ? '🏆 COMPLETE JOURNEY UNLOCKED! ' +
+    totalDiscoveries + ' recorded discoveries. ' +
+    mappedSightings.length + ' mapped locations.'
+  : totalDiscoveries + ' of 5 discoveries recorded. ' +
+    mappedSightings.length + ' mapped locations.';
 
 } 
 </script>
