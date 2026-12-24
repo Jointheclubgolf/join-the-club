@@ -349,8 +349,13 @@ SUPABASE_KEY
 const params =
 new URLSearchParams(window.location.search);
 
+// JTC GOLF - CLEAN BALL TRACKING NUMBER
+
 const ballId =
-params.get('id') || 'JTC-0001';
+  (params.get('id') || 'JTC-0001')
+    .trim()
+    .replace(/\.+$/, '')
+    .trim();
 
 document.getElementById('ballTitle').innerText =
 ballId;
