@@ -140,12 +140,18 @@ footer {
 </section>
 
 <section class="card">
+
   <h2>🏆 My Achievements</h2>
+
   <p>
-    Your golf ball journey achievements
-    will appear here as we connect the
-    trophy system.
+    Follow your golf ball adventures
+    and unlock achievements!
   </p>
+
+  <div id="achievementContainer">
+    Loading achievements...
+  </div>
+
 </section>
 
 <a href="dashboard.html" class="button">
@@ -295,6 +301,9 @@ async function loadMyBalls() {
       ])
       .filter(Boolean)
   )];
+  // Load achievements for registered golf balls.
+
+await loadAchievements(balls);
 
   container.replaceChildren();
 
@@ -325,6 +334,63 @@ async function loadMyBalls() {
 
     container.appendChild(row);
   });
+}
+// JTC MEMBER ACHIEVEMENTS
+
+async function loadAchievements(balls) {
+
+  const container =
+    document.getElementById('achievementContainer');
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  const addAchievement = (icon, title, unlocked) => {
+    const row = document.createElement('p');
+
+    row.textContent =
+      `${icon} ${title}: ${unlocked ? 'UNLOCKED' : 'LOCKED'}`;
+
+    row.style.padding = '12px';
+    row.style.borderRadius = '8px';
+    row.style.background =
+      unlocked ? '#e4f5e8' : '#f1f1f1';
+
+    container.appendChild(row);
+  };
+
+  if (!balls.length) {
+    addAchievement('🏆', 'First Ball Registered', false);
+    addAchievement('📍', 'First Discovery', false);
+    addAchievement('🌟', 'Five Discoveries', false);
+    addAchievement('🗺️', 'Ten Discoveries', false);
+    return;
+  }
+
+  container.textContent = 'Loading achievements...';
+
+  const { data, error } = await supabaseClient
+    .from('sightings')
+    .select('ball_id')
+    .in('ball_id', balls);
+
+  if (error) {
+    container.textContent =
+      'Unable to load achievements.';
+    console.error('Achievement loading failed:', error.message);
+    return;
+  }
+
+  const discoveryCount = (data || []).length;
+
+  container.replaceChildren();
+
+  addAchievement('🏆', 'First Ball Registered', true);
+  addAchievement('📍', 'First Discovery', discoveryCount >= 1);
+  addAchievement('🌟', 'Five Discoveries', discoveryCount >= 5);
+  addAchievement('🗺️', 'Ten Discoveries', discoveryCount >= 10);
+
 }
 
 document.getElementById('saveProfile')
