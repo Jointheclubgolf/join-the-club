@@ -213,9 +213,74 @@ Founder Ball Registry
 <div class="collection-grid" id="founderRegistry"></div>
 
 <script>
-const founderRegistry = document.getElementById('founderRegistry');
+<script>
+async function loadFounderRegistry() {
 
-for (let i = 1; i <= 25; i++) {
+  const founderRegistry =
+    document.getElementById('founderRegistry');
+
+  const { data, error } = await supabaseClient
+    .from('sightings')
+    .select('ball_id')
+    .gte('ball_id', 'JTC-0001')
+    .lte('ball_id', 'JTC-0025');
+
+  if (error) {
+    console.error('Founder registry error:', error);
+    return;
+  }
+
+  const counts = {};
+
+  for (const item of data || []) {
+    counts[item.ball_id] =
+      (counts[item.ball_id] || 0) + 1;
+  }
+
+  founderRegistry.innerHTML = '';
+
+  for (let i = 1; i <= 25; i++) {
+
+    const ballNumber =
+      `JTC-${String(i).padStart(4, '0')}`;
+
+    const discoveries = counts[ballNumber] || 0;
+
+    const ballDiv = document.createElement('div');
+    ballDiv.className = 'ball';
+
+    ballDiv.style.border =
+      discoveries > 0
+        ? '3px solid #0f5b2e'
+        : '3px solid #d4af37';
+
+    const link = document.createElement('a');
+    link.href = `ball.html?id=${ballNumber}`;
+    link.style.color = '#0f5132';
+    link.style.textDecoration = 'none';
+    link.style.display = 'block';
+
+    const title = document.createElement('strong');
+    title.textContent = ballNumber;
+
+    const status = document.createElement('div');
+    status.style.marginTop = '8px';
+    status.style.fontSize = '14px';
+
+    status.textContent =
+      discoveries > 0
+        ? `🟢 ${discoveries} Recorded Discoveries`
+        : '🟡 Awaiting First Discovery';
+
+    link.appendChild(title);
+    link.appendChild(status);
+    ballDiv.appendChild(link);
+    founderRegistry.appendChild(ballDiv);
+  }
+}
+
+loadFounderRegistry();
+</script>
 
   const ballNumber = `JTC-${String(i).padStart(4, '0')}`;
 
