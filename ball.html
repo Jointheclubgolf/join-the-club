@@ -712,6 +712,24 @@ for (let i = 1; i < journeyPoints.length; i++) {
 console.log('JTC Journey Distances:', journeyDistances);
 console.log('Total Journey Yards:', Math.round(totalJourneyYards));
 console.log('Longest Jump Yards:', Math.round(longestJumpYards));
+// JTC GOLF - DISPLAY JOURNEY DISTANCES
+
+const totalDistanceDisplay =
+  document.getElementById('totalJourneyDistance');
+
+const longestJumpDisplay =
+  document.getElementById('longestJourneyJump');
+
+if (totalDistanceDisplay) {
+  totalDistanceDisplay.textContent =
+    Math.round(totalJourneyYards).toLocaleString();
+}
+
+if (longestJumpDisplay) {
+  longestJumpDisplay.textContent =
+    Math.round(longestJumpYards).toLocaleString();
+}
+
 
   L.polyline(journeyPoints, {
     color: '#FFD700',
