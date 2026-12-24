@@ -262,6 +262,22 @@ Track Another Ball
 >
   📤 Share This Ball's Journey
 </button>
+<br><br>
+
+<button
+  id="copyJourneyBtn"
+  type="button"
+  class="button"
+  style="border:none;cursor:pointer;"
+>
+  📋 Copy Journey Link
+</button>
+
+<p id="copyJourneyStatus"
+   role="status"
+   aria-live="polite"
+   style="font-size:14px;">
+</p>
 
 <p id="shareJourneyStatus"
    role="status"
@@ -694,6 +710,41 @@ if (shareJourneyBtn) {
       if (shareJourneyStatus) {
         shareJourneyStatus.textContent =
           'Sharing was canceled or unavailable.';
+      }
+
+    }
+
+  });
+
+}
+// JTC GOLF - COPY JOURNEY LINK
+
+const copyJourneyBtn =
+  document.getElementById('copyJourneyBtn');
+
+const copyJourneyStatus =
+  document.getElementById('copyJourneyStatus');
+
+if (copyJourneyBtn) {
+
+  copyJourneyBtn.addEventListener('click', async () => {
+
+    const journeyUrl = window.location.href;
+
+    try {
+
+      await navigator.clipboard.writeText(journeyUrl);
+
+      if (copyJourneyStatus) {
+        copyJourneyStatus.textContent =
+          '✅ Journey link copied!';
+      }
+
+    } catch (error) {
+
+      if (copyJourneyStatus) {
+        copyJourneyStatus.textContent =
+          'Unable to copy automatically.';
       }
 
     }
