@@ -479,6 +479,23 @@ const marker = L.marker(
 
   });
 
+  // Connect approved public discovery locations.
+
+if (mappedSightings.length >= 2) {
+
+  const journeyPoints = mappedSightings.map(item => [
+    item.map_pin_latitude,
+    item.map_pin_longitude
+  ]);
+
+  L.polyline(journeyPoints, {
+    color: '#FFD700',
+    weight: 4,
+    opacity: 0.9,
+    dashArray: '8, 6'
+  }).addTo(journeyLeafletMap);
+
+}
   const group = L.featureGroup(markers);
 
  // Unlock the Complete Journey after 5 discoveries.
