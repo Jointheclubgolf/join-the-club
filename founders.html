@@ -225,22 +225,24 @@ Only 25 golf balls were created in this inaugural release, each carrying its own
 
 </div>
 
-<p>
+<div id="founderActivityList" style="
+  margin-top:20px;
+  line-height:1.8;
+  font-size:17px;
+">
 
-✅ JTC-0001 - Found
+  <p style="color:#0f5132;">
+    ⛳ Loading Founder Ball Activity...
+  </p>
 
-</p>
+</div>
 
-<p>
-
-✅ JTC-0002 - Found
-
-</p>
-
-<p>
-
-The first stories are already being written.
-
+<p style="
+  margin-top:15px;
+  font-style:italic;
+  color:#555;
+">
+  The first stories are already being written.
 </p>
 
 </div>
@@ -415,6 +417,76 @@ Each time one of these balls is found, the story grows.
 
 })();
 </script>268
+<script>
+async function updateFounderActivity() {
+
+  const activityList =
+    document.getElementById('founderActivityList');
+
+  if (!activityList) return;
+
+  try {
+
+    const { data, error } = await supabaseClient
+      .from('sightings')
+      .select('ball_id')
+      .gte('ball_id', 'JTC-0001')
+      .lte('ball_id', 'JTC-0025');
+
+    if (error) throw error;
+
+    const counts = {};
+
+    for (const item of data || []) {
+      if (/^JTC-00(0[1-9]|1[0-9]|2[0-5])$/.test(item.ball_id)) {
+        counts[item.ball_id] =
+          (counts[item.ball_id] || 0) + 1;
+      }
+    }
+
+    activityList.innerHTML = '';
+
+    for (let i = 1; i <= 25; i++) {
+
+      const ballId =
+        `JTC-${String(i).padStart(4, '0')}`;
+
+      const count = counts[ballId] || 0;
+
+      if (count === 0) continue;
+
+      const row = document.createElement('p');
+
+      const link = document.createElement('a');
+      link.href = `ball.html?id=${ballId}`;
+      link.textContent = ballId;
+      link.style.color = '#0f5132';
+      link.style.fontWeight = 'bold';
+
+      row.append('🟢 ', link);
+      row.append(
+        ` - ${count} Recorded ${count === 1 ? 'Discovery' : 'Discoveries'}`
+      );
+
+      activityList.appendChild(row);
+    }
+
+    if (!activityList.children.length) {
+      activityList.textContent =
+        'No Founder discoveries recorded yet.';
+    }
+
+  } catch (error) {
+
+    console.error('Founder activity error:', error);
+
+    activityList.textContent =
+      'Founder activity temporarily unavailable.';
+  }
+}
+
+updateFounderActivity();
+</script>
 </body>
 
 </html>
