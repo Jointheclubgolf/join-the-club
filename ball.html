@@ -445,10 +445,32 @@ function loadJourneyMap(sightings) {
 
   const group = L.featureGroup(markers);
 
-  journeyLeafletMap.fitBounds(
-    group.getBounds().pad(0.2),
-    { maxZoom: 17 }
-  );
+ // Unlock the Complete Journey after 5 discoveries.
+
+const completeJourneyUnlocked =
+  sightings.length >= 5;
+
+if (completeJourneyUnlocked) {
+
+  status.textContent =
+    '🏆 COMPLETE JOURNEY UNLOCKED! ' +
+    sightings.length + ' recorded discoveries. ' +
+    mappedSightings.length + ' mapped locations.';
+
+} else {
+
+  status.textContent =
+    sightings.length + ' of 5 discoveries recorded. ' +
+    'Complete Journey unlocks at 5!';
+
+}
+
+// Automatically frame all available public map pins.
+
+journeyLeafletMap.fitBounds(
+  group.getBounds().pad(0.2),
+  { maxZoom: completeJourneyUnlocked ? 14 : 17 }
+);
 
   setTimeout(() => {
     journeyLeafletMap?.invalidateSize();
@@ -456,7 +478,7 @@ function loadJourneyMap(sightings) {
 
   status.textContent =
     mappedSightings.length +
-    ' mapped discovery location(s).';
+  
 
 } 
 </script>
