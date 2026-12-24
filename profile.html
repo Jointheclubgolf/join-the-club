@@ -347,18 +347,51 @@ async function loadAchievements(balls) {
   container.replaceChildren();
 
   const addAchievement = (icon, title, unlocked) => {
-    const row = document.createElement('p');
 
-    row.textContent =
-      `${icon} ${title}: ${unlocked ? 'UNLOCKED' : 'LOCKED'}`;
+  const badge = document.createElement('div');
 
-    row.style.padding = '12px';
-    row.style.borderRadius = '8px';
-    row.style.background =
-      unlocked ? '#e4f5e8' : '#f1f1f1';
+  badge.style.cssText = `
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:18px;
+    margin:12px 0;
+    border-radius:14px;
+    border:2px solid ${unlocked ? '#FFD700' : '#aaa'};
+    background:${unlocked ? '#0f5b2e' : '#eeeeee'};
+    color:${unlocked ? '#FFD700' : '#777'};
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  `;
 
-    container.appendChild(row);
-  };
+  const trophy = document.createElement('span');
+  trophy.textContent = icon;
+  trophy.style.fontSize = '32px';
+
+  const details = document.createElement('div');
+
+  const name = document.createElement('strong');
+  name.textContent = title;
+  name.style.display = 'block';
+  name.style.fontSize = '18px';
+
+  const status = document.createElement('span');
+  status.textContent = unlocked
+    ? '✅ UNLOCKED'
+    : '🔒 LOCKED';
+
+  status.style.display = 'block';
+  status.style.marginTop = '6px';
+  status.style.fontSize = '14px';
+
+  details.appendChild(name);
+  details.appendChild(status);
+
+  badge.appendChild(trophy);
+  badge.appendChild(details);
+
+  container.appendChild(badge);
+
+};
 
   if (!balls.length) {
     addAchievement('🏆', 'First Ball Registered', false);
