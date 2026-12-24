@@ -411,12 +411,39 @@ const completeJourneyUnlocked =
 
   const markers = [];
 
-  mappedSightings.forEach(item => {
+  mappedSightings.forEach((item, index) => {
 
-    const marker = L.marker([
-      item.map_pin_latitude,
-      item.map_pin_longitude
-    ]).addTo(journeyLeafletMap);
+    const numberedIcon = L.divIcon({
+  className: 'jtc-numbered-pin',
+  html: `
+    <div style="
+      background:#0f5b2e;
+      color:#FFD700;
+      border:3px solid #FFD700;
+      border-radius:50%;
+      width:36px;
+      height:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:bold;
+      font-size:16px;
+      box-shadow:0 3px 8px rgba(0,0,0,0.4);
+    ">
+      ${index + 1}
+    </div>
+  `,
+  iconSize: [36, 36],
+  iconAnchor: [18, 18]
+});
+
+const marker = L.marker(
+  [
+    item.map_pin_latitude,
+    item.map_pin_longitude
+  ],
+  { icon: numberedIcon }
+).addTo(journeyLeafletMap);
 
     // Use text-only popup content to avoid HTML injection.
     const popup = document.createElement('div');
