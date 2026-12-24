@@ -206,6 +206,37 @@ Active
   <h2 style="color:#FFD700;">
     ⛳ THE JOURNEY SO FAR
   </h2>
+  <!-- JTC Complete Journey Achievement -->
+
+<div id="journeyAchievement"
+     style="
+       display:none;
+       background:linear-gradient(135deg,#FFD700,#DAA520);
+       color:#0f5b2e;
+       border-radius:15px;
+       padding:20px;
+       margin:15px 0;
+       text-align:center;
+       box-shadow:0 4px 12px rgba(0,0,0,0.3);
+     ">
+
+  <div style="font-size:45px;">
+    🏆
+  </div>
+
+  <h3 style="margin:10px 0;">
+    COMPLETE JOURNEY UNLOCKED!
+  </h3>
+
+  <p style="font-weight:bold;">
+    This golf ball has reached five discoveries!
+  </p>
+
+  <p>
+    ⛳ Every Golf Ball Has a Story!
+  </p>
+
+</div>
 
   <p>📖 <strong>Recorded Discoveries:</strong>
     <span id="totalDiscoveries">0</span>
@@ -460,6 +491,17 @@ const totalDiscoveries = Array.isArray(sightings)
 
 const completeJourneyUnlocked =
   totalDiscoveries >= 5;
+  // JTC GOLF - COMPLETE JOURNEY ACHIEVEMENT
+
+const journeyAchievement =
+  document.getElementById('journeyAchievement');
+
+if (journeyAchievement) {
+
+  journeyAchievement.style.display =
+    completeJourneyUnlocked ? 'block' : 'none';
+
+}
 
   if (typeof L === 'undefined') {
     status.textContent = 'Map library unavailable.';
