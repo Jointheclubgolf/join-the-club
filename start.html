@@ -313,6 +313,20 @@ document.getElementById('ball3').value.trim()
 ? 'JTC-' + document.getElementById('ball3').value.trim()
 : '';
 
+// JTC GOLF - VALIDATE BALL NUMBERS
+
+const registeredBalls = [ball1, ball2, ball3]
+  .filter(ball => ball && ball !== 'JTC-');
+
+if (ball1 === 'JTC-') {
+  alert('Please enter your first golf ball number.');
+  return;
+}
+
+if (new Set(registeredBalls).size !== registeredBalls.length) {
+  alert('Each golf ball must have a different tracking number.');
+  return;
+}
 const memberName =
 document.getElementById('memberName').value;
 

@@ -439,19 +439,29 @@ data.forEach(item => {
 html += `
 <div class="entry">
 
-<h4>${escapeHtml(item.course)}</h4>
+<h4>
+  ${escapeHtml(item.course || 'Golf Ball Discovery')}
+</h4>
 
 <p>
 
-${escapeHtml(item.city)}, ${escapeHtml(item.state)}
+${item.city || item.state ? `
+  ${escapeHtml(
+    [item.city, item.state]
+      .filter(Boolean)
+      .join(', ')
+  )}
+  <br><br>
+` : ''}
 
-<br>
+${item.hole != null && item.hole !== '' ? `
+  Hole ${escapeHtml(item.hole)}
+  <br><br>
+` : ''}
 
-Hole ${escapeHtml(item.hole)}
-
-<br><br>
-
-${escapeHtml(item.story)}
+${item.story ? `
+  ${escapeHtml(item.story)}
+` : ''}
 
 ${safePhotoUrl(item.photo_url) ? `
 <br><br>
