@@ -656,6 +656,51 @@ if (mappedSightings.length >= 2) {
     item.map_pin_latitude,
     item.map_pin_longitude
   ]);
+  // JTC GOLF - JOURNEY DISTANCE CALCULATOR
+
+let totalJourneyYards = 0;
+let longestJumpYards = 0;
+
+const journeyDistances = [];
+
+for (let i = 1; i < journeyPoints.length; i++) {
+
+  const previousPoint = L.latLng(
+    journeyPoints[i - 1][0],
+    journeyPoints[i - 1][1]
+  );
+
+  const currentPoint = L.latLng(
+    journeyPoints[i][0],
+    journeyPoints[i][1]
+  );
+
+  // Leaflet calculates straight-line distance in meters.
+  const distanceMeters =
+    previousPoint.distanceTo(currentPoint);
+
+  // Convert meters to yards.
+  const distanceYards =
+    distanceMeters * 1.0936133;
+
+  totalJourneyYards += distanceYards;
+
+  longestJumpYards = Math.max(
+    longestJumpYards,
+    distanceYards
+  );
+
+  journeyDistances.push({
+    from: i,
+    to: i + 1,
+    yards: Math.round(distanceYards)
+  });
+
+}
+
+console.log('JTC Journey Distances:', journeyDistances);
+console.log('Total Journey Yards:', Math.round(totalJourneyYards));
+console.log('Longest Jump Yards:', Math.round(longestJumpYards));
 
   L.polyline(journeyPoints, {
     color: '#FFD700',
