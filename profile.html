@@ -417,12 +417,63 @@ async function loadAchievements(balls) {
 
   const discoveryCount = (data || []).length;
 
+  // Count discoveries for each registered golf ball.
+
+const ballDiscoveryCounts = {};
+
+balls.forEach(ballId => {
+  ballDiscoveryCounts[ballId] = 0;
+});
+
+(data || []).forEach(sighting => {
+  if (
+    Object.prototype.hasOwnProperty.call(
+      ballDiscoveryCounts,
+      sighting.ball_id
+    )
+  ) {
+    ballDiscoveryCounts[sighting.ball_id]++;
+  }
+});
+
   container.replaceChildren();
 
   addAchievement('🏆', 'First Ball Registered', true);
   addAchievement('📍', 'First Discovery', discoveryCount >= 1);
   addAchievement('🌟', 'Five Discoveries', discoveryCount >= 5);
   addAchievement('🗺️', 'Ten Discoveries', discoveryCount >= 10);
+// Individual golf ball achievements
+
+balls.forEach(ballId => {
+
+  const count = ballDiscoveryCounts[ballId] || 0;
+
+  const heading = document.createElement('h3');
+  heading.textContent = `⛳ ${ballId}`;
+  heading.style.marginTop = '25px';
+  heading.style.color = '#0f5b2e';
+
+  container.appendChild(heading);
+
+  addAchievement(
+    '🥉',
+    'First Discovery',
+    count >= 1
+  );
+
+  addAchievement(
+    '🥈',
+    'Five Discoveries',
+    count >= 5
+  );
+
+  addAchievement(
+    '🥇',
+    'Ten Discoveries',
+    count >= 10
+  );
+
+});
 
 }
 
