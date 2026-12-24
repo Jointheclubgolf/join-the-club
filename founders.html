@@ -211,6 +211,33 @@ Founder Ball Registry
 </h2>
 
 <div class="collection-grid" id="founderRegistry"></div>
+<script>
+(function () {
+  const registry = document.getElementById('founderRegistry');
+
+  if (!registry) return;
+
+  registry.innerHTML = '';
+
+  for (let i = 1; i <= 25; i++) {
+    const ballNumber = `JTC-${String(i).padStart(4, '0')}`;
+
+    const ballDiv = document.createElement('div');
+    ballDiv.className = 'ball';
+
+    const link = document.createElement('a');
+    link.href = `ball.html?id=${ballNumber}`;
+    link.textContent = ballNumber;
+
+    link.style.color = '#0f5132';
+    link.style.textDecoration = 'none';
+    link.style.display = 'block';
+
+    ballDiv.appendChild(link);
+    registry.appendChild(ballDiv);
+  }
+})();
+</script>
 
 <script>
 <script>
