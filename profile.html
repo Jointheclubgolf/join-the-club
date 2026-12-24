@@ -178,7 +178,7 @@ let currentUser = null;
 const message =
   document.getElementById('message');
 
-console.log("JTC PROFILE SCRIPT STARTED");  
+  
 
 async function loadProfile() {
 
@@ -193,4 +193,147 @@ console.log('PROFILE AUTH ERROR:', error?.message);
   }
 
   currentUser = data.user;
+    document.getElementById('email').value =
+    currentUser.email || '';
+
+  const { data: profile, error: profileError } =
+    await supabaseClient
+      .from('members')
+      .select('username, full_name')
+      .eq('id', currentUser.id)
+      .maybeSingle();
+
+  if (profileError) {
+    message.textContent =
+      'Unable to load profile: ' +
+      profileError.message;
+    return;
+  }
+
+  if (profile) {
+    document.getElementById('username').value =
+      profile.username || '';
+
+    document.getElementById('fullName').value =
+      profile.full_name || '';
+  }
+
+  await loadMyBalls();
+}
+
+async function saveProfile() {
+
+  if (!currentUser) return;
+
+  const username =
+    document.getElementById('username').value.trim();
+
+  const fullName =
+    document.getElementById('fullName').value.trim();
+
+  if (!username) {
+    message.textContent = 'Please enter a username.';
+    return;
+  }
+
+  message.textContent = 'Saving...';
+
+  const { data: existing, error: lookupError } =
+    await supabaseClient
+      .from('members')
+      .select('id')
+      .eq('id', currentUser.id)
+      .maybeSingle();
+
+  if (lookupError) {
+    message.textContent = lookupError.message;
+    return;
+  }
+
+  const result = existing
+    ? await supabaseClient
+        .from('members')
+        .update({
+          username,
+          full_name: fullName
+        })
+        .eq('id', currentUser.id)
+    : await supabaseClient
+        .from('members')
+        .insert({
+          id: currentUser.id,
+          username,
+          full_name: fullName
+        });
+
+  message.textContent = result.error
+    ? 'Unable to save: ' + result.error.message
+    : '✅ Profile saved successfully!';
+}
+
+async function loadMyBalls() {
+
+  const container = document.getElementById('myBalls');
+
+  const { data, error } = await supabaseClient
+    .from('sleeve_registrations')
+    .select('ball_1, ball_2, ball_3')
+    .eq('auth_user_id', currentUser.id);
+
+  if (error) {
+    container.textContent =
+      'Unable to load registered balls.';
+    return;
+  }
+
+  const balls = [...new Set(
+    (data || [])
+      .flatMap(row => [
+        row.ball_1,
+        row.ball_2,
+        row.ball_3
+      ])
+      .filter(Boolean)
+  )];
+
+  container.replaceChildren();
+
+  if (balls.length === 0) {
+    container.textContent =
+      'No registered golf balls yet.';
+    return;
+  }
+
+  balls.forEach(ballId => {
+
+    const row = document.createElement('div');
+    row.className = 'ball';
+
+    const title = document.createElement('strong');
+    title.textContent = ballId;
+
+    const link = document.createElement('a');
+    link.href =
+      'ball.html?id=' + encodeURIComponent(ballId);
+
+    link.className = 'button';
+    link.textContent = 'View Journey';
+
+    row.appendChild(title);
+    row.appendChild(document.createElement('br'));
+    row.appendChild(link);
+
+    container.appendChild(row);
+  });
+}
+
+document.getElementById('saveProfile')
+  .addEventListener('click', saveProfile);
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
 
