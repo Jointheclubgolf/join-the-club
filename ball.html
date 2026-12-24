@@ -156,6 +156,39 @@ Active
        ">
   </div>
 
+  <!-- JTC Golf Journey Summary -->
+<div id="journeySummary" style="
+  background:#0f5b2e;
+  color:white;
+  border:2px solid #FFD700;
+  border-radius:15px;
+  padding:20px;
+  margin:20px 0;
+  text-align:center;
+">
+
+  <h2 style="color:#FFD700;">
+    ⛳ THE JOURNEY SO FAR
+  </h2>
+
+  <p>📖 <strong>Recorded Discoveries:</strong>
+    <span id="totalDiscoveries">0</span>
+  </p>
+
+  <p>📍 <strong>Mapped Locations:</strong>
+    <span id="totalMapped">0</span>
+  </p>
+
+  <p>🏆 <strong>Journey Status:</strong>
+    <span id="journeyMilestone">Loading...</span>
+  </p>
+
+  <p style="font-size:13px;opacity:0.85;">
+    Map pins represent discoveries with approved
+    public locations.
+  </p>
+
+</div>
   <p id="journeyMapStatus">
     Loading journey locations...
   </p>
@@ -382,6 +415,31 @@ const completeJourneyUnlocked =
     );
 
   });
+// Update JTC Golf Journey Summary
+
+const discoveryCounter =
+  document.getElementById('totalDiscoveries');
+
+const mappedCounter =
+  document.getElementById('totalMapped');
+
+const milestoneCounter =
+  document.getElementById('journeyMilestone');
+
+if (discoveryCounter) {
+  discoveryCounter.textContent = totalDiscoveries;
+}
+
+if (mappedCounter) {
+  mappedCounter.textContent = mappedSightings.length;
+}
+
+if (milestoneCounter) {
+  milestoneCounter.textContent =
+    completeJourneyUnlocked
+      ? '🏆 Complete Journey Unlocked!'
+      : `${totalDiscoveries} of 5 discoveries`;
+}
 
   if (journeyLeafletMap) {
     journeyLeafletMap.remove();
