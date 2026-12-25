@@ -226,6 +226,65 @@ async function loadWeeklyMostFound() {
 }
 
 loadWeeklyMostFound();
+// JTC GOLF - WEEKLY LONGEST MAPPED JOURNEY
+
+async function loadWeeklyLongestJourney() {
+
+  const winner =
+    document.getElementById('longestJourneyWinner');
+
+  const result =
+    document.getElementById('longestJourneyResult');
+
+  if (!winner || !result) return;
+
+  try {
+
+    const { data, error } = await leaderboardSupabase
+      .rpc('get_weekly_longest_journey');
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      winner.textContent = 'No Winner Yet';
+      result.textContent =
+        'At least two mapped discoveries are needed.';
+      return;
+    }
+
+    const topBall = data[0];
+
+    winner.innerHTML = '';
+
+    const link = document.createElement('a');
+
+    link.href =
+      `ball.html?id=${encodeURIComponent(topBall.ball_id)}`;
+
+    link.textContent = topBall.ball_id;
+    link.style.color = '#0f5132';
+    link.style.textDecoration = 'none';
+
+    winner.appendChild(link);
+
+    const yards =
+      Number(topBall.total_mapped_yards);
+
+    result.textContent =
+      `${yards.toLocaleString('en-US')} Mapped Yards
+       • ${topBall.journey_segments} Journey Segments`;
+
+  } catch (error) {
+
+    console.error('Longest journey error:', error);
+
+    winner.textContent = 'Temporarily Unavailable';
+    result.textContent = 'Please check back soon.';
+  }
+}
+
+loadWeeklyLongestJourney();
+
 </script>
 
 </body>
