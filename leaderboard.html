@@ -97,6 +97,9 @@ footer {
   }
 }
 </style>
+<!-- JTC GOLF - SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
 
 <body>
@@ -164,6 +167,66 @@ footer {
   © 2026 Join The Club Golf<br>
   Every Golf Ball Has a Story.
 </footer>
+
+<!-- JTC GOLF - WEEKLY MOST FOUND -->
+<script>
+const leaderboardSupabase =
+  window.supabase.createClient(
+    'https://xdzwilovrapjftnzldfl.supabase.co',
+    'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok'
+  );
+
+async function loadWeeklyMostFound() {
+
+  const winner =
+    document.getElementById('mostFoundWinner');
+
+  const result =
+    document.getElementById('mostFoundResult');
+
+  if (!winner || !result) return;
+
+  try {
+
+    const { data, error } = await leaderboardSupabase
+      .rpc('get_weekly_most_found');
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      winner.textContent = 'No Winner Yet';
+      result.textContent =
+        'No discoveries recorded this week.';
+      return;
+    }
+
+    const topBall = data[0];
+
+    winner.innerHTML = '';
+
+    const link = document.createElement('a');
+    link.href =
+      `ball.html?id=${encodeURIComponent(topBall.ball_id)}`;
+    link.textContent = topBall.ball_id;
+    link.style.color = '#0f5132';
+    link.style.textDecoration = 'none';
+
+    winner.appendChild(link);
+
+    result.textContent =
+      `${topBall.weekly_discoveries} Recorded Discoveries This Week`;
+
+  } catch (error) {
+
+    console.error('Weekly leaderboard error:', error);
+
+    winner.textContent = 'Temporarily Unavailable';
+    result.textContent = 'Please check back soon.';
+  }
+}
+
+loadWeeklyMostFound();
+</script>
 
 </body>
 </html>
