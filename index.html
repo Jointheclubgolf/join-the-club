@@ -695,6 +695,23 @@ Founder Collection golf balls.
 <div class="founders">
 
 <h2>🏆 Hall Of Fame Balls</h2>
+<div id="hallOfFameTest" style="
+  background:#eef7ee;
+  color:#0f5132;
+  border:2px solid #d4af37;
+  border-radius:15px;
+  padding:20px;
+  margin:25px 0;
+  text-align:center;
+">
+
+  <h3>🏆 LIVE HALL OF FAME</h3>
+
+  <p id="hallOfFameTestStatus">
+    Preparing automatic rankings...
+  </p>
+
+</div>
 
 <p>
 The most legendary golf balls currently being tracked in the Join The Club community.
@@ -1007,6 +1024,86 @@ target.textContent =
 
 updateFeaturedCounts();
 
+</script>
+<!-- JTC GOLF - AUTOMATIC HALL OF FAME -->
+<script>
+async function loadLiveHallOfFame() {
+
+  const container =
+    document.getElementById('hallOfFameTest');
+
+  const status =
+    document.getElementById('hallOfFameTestStatus');
+
+  if (!container || !status) return;
+
+  try {
+
+    const { data, error } = await homeSupabase
+      .rpc('get_public_hall_of_fame');
+
+    if (error) throw error;
+
+    status.textContent = '';
+
+    if (!data || data.length === 0) {
+      status.textContent =
+        'No golf balls have qualified yet.';
+      return;
+    }
+
+    for (const ball of data) {
+
+      const card = document.createElement('div');
+
+      card.style.cssText = `
+        background:white;
+        border:2px solid #d4af37;
+        border-radius:12px;
+        padding:18px;
+        margin:15px 0;
+      `;
+
+      const title = document.createElement('h3');
+      title.textContent = ball.ball_id;
+
+      const count = document.createElement('p');
+      count.textContent =
+        `⛳ ${ball.discoveries} Recorded Discoveries`;
+
+      const achievement = document.createElement('p');
+
+      achievement.textContent =
+        ball.achievement === 'LEGEND'
+          ? '🥇 LEGEND'
+          : ball.achievement === 'CHAMPION'
+          ? '🥈 CHAMPION'
+          : '🥉 HALL OF FAME';
+
+      const link = document.createElement('a');
+      link.href =
+        `ball.html?id=${encodeURIComponent(ball.ball_id)}`;
+      link.textContent = 'View Journey';
+      link.className = 'button';
+
+      card.appendChild(title);
+      card.appendChild(count);
+      card.appendChild(achievement);
+      card.appendChild(link);
+
+      container.appendChild(card);
+    }
+
+  } catch (error) {
+
+    console.error('Hall of Fame error:', error);
+
+    status.textContent =
+      'Hall of Fame temporarily unavailable.';
+  }
+}
+
+loadLiveHallOfFame();
 </script>
 </body>
 </html>
