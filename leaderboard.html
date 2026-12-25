@@ -111,6 +111,15 @@ footer {
     Every Golf Ball Has a Story.<br>
     Every Week Creates New Legends.
   </p>
+
+  <p id="weeklyDateRange" style="
+    color:#ffd700;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:20px;
+  ">
+    Loading this week's dates...
+  </p>
 </header>
 
 <div class="container">
@@ -341,5 +350,62 @@ loadWeeklyNewcomer();
 
 </script>
 
+<script>
+(function updateWeeklyDates() {
+
+  const target =
+    document.getElementById('weeklyDateRange');
+
+  if (!target) return;
+
+  const today = new Date();
+
+  const easternDate = new Intl.DateTimeFormat(
+    'en-US',
+    {
+      timeZone: 'America/New_York',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric'
+    }
+  ).format(today);
+
+  const [month, day, year] =
+    easternDate.split('/').map(Number);
+
+  const current =
+    new Date(Date.UTC(year, month - 1, day));
+
+  const dayOfWeek = current.getUTCDay();
+
+  const daysSinceMonday =
+    (dayOfWeek + 6) % 7;
+
+  const monday = new Date(current);
+  monday.setUTCDate(
+    current.getUTCDate() - daysSinceMonday
+  );
+
+  const sunday = new Date(monday);
+  sunday.setUTCDate(
+    monday.getUTCDate() + 6
+  );
+
+  const formatDate = date =>
+    date.toLocaleDateString(
+      'en-US',
+      {
+        timeZone: 'UTC',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      }
+    );
+
+  target.textContent =
+    `${formatDate(monday)} – ${formatDate(sunday)}`;
+
+})();
+</script>
 </body>
 </html>
