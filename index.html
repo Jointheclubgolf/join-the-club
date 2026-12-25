@@ -550,6 +550,8 @@ body{
 }
 </style>
 
+<!-- JTC GOLF - SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
     
 
@@ -660,8 +662,9 @@ Founder Collection golf balls.
 
     <p>✅ Found Event Recorded</p>
 
-    <p>📖 23 Recorded Sightings</p>
-
+<p id="featuredCount0001">
+📖 Loading sightings...
+</p>
     <a href="ball.html?id=JTC-0001" class="button">
       View Journey
     </a>
@@ -676,7 +679,9 @@ Founder Collection golf balls.
 
     <p>✅ Found Event Recorded</p>
 
-    <p>📖 6 Recorded Sightings</p>
+<p id="featuredCount0002">
+📖 Loading sightings...
+</p>
 
     <a href="ball.html?id=JTC-0002" class="button">
       View Journey
@@ -951,5 +956,47 @@ Buy Serialized Golf Balls or Create Your Own Tracking Number
 
 </footer>
 
+<!-- JTC GOLF - HOMEPAGE LIVE COUNTS -->
+<script>
+
+const homeSupabase =
+window.supabase.createClient(
+  'https://xdzwilovrapjftnzldfl.supabase.co',
+  'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok'
+);
+// JTC GOLF - LIVE HOMEPAGE DISCOVERY COUNTS
+
+async function updateFeaturedCounts() {
+
+  const featuredBalls = [
+    { id: 'JTC-0001', element: 'featuredCount0001' },
+    { id: 'JTC-0002', element: 'featuredCount0002' }
+  ];
+
+  for (const ball of featuredBalls) {
+
+    const target = document.getElementById(ball.element);
+
+    if (!target) continue;
+
+    const { count, error } = await homeSupabase
+      .from('sightings')
+      .select('id', { count: 'exact', head: true })
+      .eq('ball_id', ball.id);
+
+    if (error) {
+      console.error('Homepage count error:', error);
+      target.textContent = '📖 Sightings unavailable';
+      continue;
+    }
+
+    target.textContent =
+      `📖 ${count ?? 0} Recorded Sightings`;
+  }
+}
+
+updateFeaturedCounts();
+
+</script>
 </body>
 </html>
