@@ -284,6 +284,60 @@ async function loadWeeklyLongestJourney() {
 }
 
 loadWeeklyLongestJourney();
+// JTC GOLF - WEEKLY NEWCOMER
+
+async function loadWeeklyNewcomer() {
+
+  const winner =
+    document.getElementById('newcomerWinner');
+
+  const result =
+    document.getElementById('newcomerResult');
+
+  if (!winner || !result) return;
+
+  try {
+
+    const { data, error } = await leaderboardSupabase
+      .rpc('get_weekly_newcomer');
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      winner.textContent = 'No Newcomer Yet';
+      result.textContent =
+        'Be the first to start a new journey this week!';
+      return;
+    }
+
+    const topBall = data[0];
+
+    winner.innerHTML = '';
+
+    const link = document.createElement('a');
+
+    link.href =
+      `ball.html?id=${encodeURIComponent(topBall.ball_id)}`;
+
+    link.textContent = topBall.ball_id;
+    link.style.color = '#0f5132';
+    link.style.textDecoration = 'none';
+
+    winner.appendChild(link);
+
+    result.textContent =
+      `${topBall.weekly_discoveries} Discoveries During First Week`;
+
+  } catch (error) {
+
+    console.error('Newcomer leaderboard error:', error);
+
+    winner.textContent = 'Temporarily Unavailable';
+    result.textContent = 'Please check back soon.';
+  }
+}
+
+loadWeeklyNewcomer();
 
 </script>
 
