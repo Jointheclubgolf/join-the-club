@@ -443,6 +443,110 @@ async function loadWeeklyNewcomer() {
 }
 
 loadWeeklyNewcomer();
+// JTC GOLF - PAST WEEKLY CHAMPIONS
+
+async function loadPastWeeklyChampions() {
+
+  const container =
+    document.getElementById('pastWeeklyChampions');
+
+  if (!container) return;
+
+  try {
+
+    const { data, error } = await leaderboardSupabase
+      .from('weekly_winners')
+      .select(
+        'week_start,week_end,award_type,ball_id,winning_value'
+      )
+      .order('week_start', { ascending: false })
+      .order('award_type', { ascending: true });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.textContent =
+        'No past champions recorded yet.';
+      return;
+    }
+
+    container.innerHTML = '';
+
+    const awardNames = {
+      most_found: '🥇 Most Found Ball',
+      longest_journey: '🚀 Longest Mapped Journey',
+      newcomer: '🌟 Newcomer of the Week'
+    };
+
+    data.forEach(champion => {
+
+      const card = document.createElement('div');
+
+      card.style.cssText = `
+        padding:20px;
+        margin:15px 0;
+        border:1px solid #d4af37;
+        border-radius:12px;
+        background:#f8fbf8;
+      `;
+
+      const title = document.createElement('h3');
+
+      title.textContent =
+        awardNames[champion.award_type] ||
+        champion.award_type;
+
+      title.style.color = '#0f5132';
+
+      const dates = document.createElement('p');
+
+      dates.textContent =
+        `${champion.week_start} through ${champion.week_end}`;
+
+      const link = document.createElement('a');
+
+      link.href =
+        `ball.html?id=${encodeURIComponent(champion.ball_id)}`;
+
+      link.textContent = champion.ball_id;
+
+      link.style.cssText = `
+        color:#0f5132;
+        font-size:22px;
+        font-weight:bold;
+        text-decoration:none;
+      `;
+
+      const result = document.createElement('p');
+
+      const value =
+        Number(champion.winning_value)
+          .toLocaleString('en-US');
+
+      result.textContent =
+        champion.award_type === 'longest_journey'
+          ? `${value} Mapped Yards`
+          : `${value} Recorded Discoveries`;
+
+      card.appendChild(title);
+      card.appendChild(dates);
+      card.appendChild(link);
+      card.appendChild(result);
+
+      container.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error('Past champions error:', error);
+
+    container.textContent =
+      'Past champions temporarily unavailable.';
+  }
+}
+
+loadPastWeeklyChampions();
 
 </script>
 
