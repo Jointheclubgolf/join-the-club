@@ -972,10 +972,12 @@ window.supabase.createClient(
 
 async function updateFeaturedCounts() {
 
-  const featuredBalls = [
-    { id: 'JTC-0001', element: 'featuredCount0001' },
-    { id: 'JTC-0002', element: 'featuredCount0002' }
-  ];
+const featuredBalls = [
+  { id: 'JTC-0001', element: 'featuredCount0001' },
+  { id: 'JTC-0002', element: 'featuredCount0002' },
+  { id: 'JTC-0001', element: 'hallCount0001' },
+  { id: 'JTC-0002', element: 'hallCount0002' }
+];
 
   for (const ball of featuredBalls) {
 
@@ -994,8 +996,12 @@ async function updateFeaturedCounts() {
       continue;
     }
 
-    target.textContent =
-      `📖 ${count ?? 0} Recorded Sightings`;
+   const icon = ball.element.startsWith('hall')
+  ? '⛳'
+  : '📖';
+
+target.textContent =
+  `${icon} ${count ?? 0} Recorded Sightings`;
   }
 }
 
