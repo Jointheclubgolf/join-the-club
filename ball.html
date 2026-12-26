@@ -162,6 +162,31 @@ Every Golf Ball Has A Story
   ⛳ Loading Collection...
 </div>
 
+<!-- JTC DIGITAL PASSPORT ACHIEVEMENT -->
+
+<div id="passportAchievement" style="
+  background:#0f5b2e;
+  color:white;
+  border:3px solid #FFD700;
+  border-radius:15px;
+  padding:20px;
+  margin:20px 0;
+  text-align:center;
+">
+
+  <div id="passportTrophy" style="font-size:45px;">
+    ⛳
+  </div>
+
+  <h2 id="passportRank" style="color:#FFD700;">
+    Loading Achievement...
+  </h2>
+
+  <p id="passportProgress">
+    Checking recorded discoveries...
+  </p>
+
+</div>
 <div class="stats">
 
 <div class="stat">
@@ -496,6 +521,50 @@ console.log("PHOTO URL =", data[0]?.photo_url);
 
 document.getElementById('storyCount').innerText =
 data.length;
+// JTC DIGITAL PASSPORT ACHIEVEMENT SYSTEM
+
+const discoveries = data.length;
+
+let trophy = '⛳';
+let rank = 'NEW ADVENTURE';
+let nextGoal = 1;
+
+if (discoveries >= 100) {
+  trophy = '👑';
+  rank = 'IMMORTAL';
+  nextGoal = null;
+} else if (discoveries >= 50) {
+  trophy = '💎';
+  rank = 'ELITE';
+  nextGoal = 100;
+} else if (discoveries >= 25) {
+  trophy = '🥇';
+  rank = 'LEGEND';
+  nextGoal = 50;
+} else if (discoveries >= 10) {
+  trophy = '🥈';
+  rank = 'CHAMPION';
+  nextGoal = 25;
+} else if (discoveries >= 5) {
+  trophy = '🥉';
+  rank = 'BRONZE';
+  nextGoal = 10;
+} else if (discoveries >= 1) {
+  trophy = '⛳';
+  rank = 'EXPLORER';
+  nextGoal = 5;
+}
+
+document.getElementById('passportTrophy').textContent =
+  trophy;
+
+document.getElementById('passportRank').textContent =
+  rank;
+
+document.getElementById('passportProgress').textContent =
+  nextGoal
+    ? `${discoveries} discoveries • ${nextGoal - discoveries} until next achievement`
+    : `${discoveries} discoveries • Highest achievement unlocked!`;
 
 const uniqueCourses =
 new Set(data.map(x => x.course));
