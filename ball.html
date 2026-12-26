@@ -150,9 +150,17 @@ margin-top:20px;
 Every Golf Ball Has A Story
 </p>
 
-<p>
-Founder Collection Ball
-</p>
+<div id="collectionBadge" style="
+  display:inline-block;
+  background:#FFD700;
+  color:#063d20;
+  padding:12px 25px;
+  border-radius:30px;
+  font-weight:bold;
+  margin:15px 0;
+">
+  ⛳ Loading Collection...
+</div>
 
 <div class="stats">
 
@@ -407,6 +415,26 @@ const ballId =
 
 document.getElementById('ballTitle').innerText =
 ballId;
+// JTC GOLF - AUTOMATIC FOUNDER COLLECTION BADGE
+
+const collectionBadge =
+  document.getElementById('collectionBadge');
+
+const founderMatch =
+  /^JTC-(\d{4})$/.exec(ballId.toUpperCase());
+
+const founderNumber =
+  founderMatch ? Number(founderMatch[1]) : 0;
+
+const isFounder =
+  founderNumber >= 1 && founderNumber <= 25;
+
+if (collectionBadge) {
+  collectionBadge.textContent = isFounder
+    ? '🏆 THE ORIGINAL 25 • FOUNDER COLLECTION'
+    : '⛳ JOIN THE CLUB GOLF • BALL PASSPORT';
+}
+
 document.getElementById('foundBallBtn').href =
 'track.html?ball=' + ballId;
 
