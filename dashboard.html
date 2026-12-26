@@ -308,7 +308,8 @@ View Story
 </div>
 
 <div class="stat">
-📖 Stories Added: 24
+📖 My Balls' Stories:
+<span id="profileStoriesCount">Loading...</span>
 </div>
 
 <div class="stat">
@@ -435,6 +436,15 @@ const myTotalDiscoveries =
 
 if (myDiscoveriesDisplay) {
   myDiscoveriesDisplay.textContent =
+    myTotalDiscoveries;
+}
+// JTC MEMBER PROFILE - STORIES ON REGISTERED BALLS
+
+const profileStoriesDisplay =
+  document.getElementById('profileStoriesCount');
+
+if (profileStoriesDisplay) {
+  profileStoriesDisplay.textContent =
     myTotalDiscoveries;
 }
   // JTC MEMBER DASHBOARD - REGISTERED BALL COUNT
