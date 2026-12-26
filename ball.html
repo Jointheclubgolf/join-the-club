@@ -187,6 +187,45 @@ Every Golf Ball Has A Story
   </p>
 
 </div>
+<!-- JTC PASSPORT ACHIEVEMENT PROGRESS BAR -->
+
+<div style="
+  background:#f5f5f5;
+  padding:20px;
+  border-radius:15px;
+  margin:20px 0;
+">
+
+  <h3 style="color:#0f5b2e;">
+    🏆 Journey Achievement Progress
+  </h3>
+
+  <div style="
+    background:#ddd;
+    border-radius:20px;
+    height:25px;
+    overflow:hidden;
+  ">
+
+    <div id="passportProgressBar" style="
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,#0f5b2e,#FFD700);
+      transition:width 0.8s ease;
+    "></div>
+
+  </div>
+
+  <p id="passportProgressText" style="
+    color:#0f5b2e;
+    font-weight:bold;
+    margin-top:12px;
+  ">
+    Loading progress...
+  </p>
+
+</div>
+
 <div class="stats">
   <div class="stat">
   <strong>📅 First Recorded Discovery</strong><br>
@@ -549,6 +588,38 @@ data.length;
 // JTC DIGITAL PASSPORT ACHIEVEMENT SYSTEM
 
 const discoveries = data.length;
+// JTC PASSPORT - JOURNEY PROGRESS BAR
+
+const achievementLevels = [1, 5, 10, 25, 50, 100];
+
+const nextLevel =
+  achievementLevels.find(level => discoveries < level);
+
+const previousLevel =
+  [...achievementLevels]
+    .reverse()
+    .find(level => discoveries >= level) || 0;
+
+let progressPercent = 100;
+
+if (nextLevel) {
+  progressPercent =
+    ((discoveries - previousLevel) /
+    (nextLevel - previousLevel)) * 100;
+}
+
+progressPercent = Math.max(
+  0,
+  Math.min(100, progressPercent)
+);
+
+document.getElementById('passportProgressBar').style.width =
+  progressPercent + '%';
+
+document.getElementById('passportProgressText').textContent =
+  nextLevel
+    ? `${discoveries} discoveries • ${nextLevel - discoveries} until next achievement`
+    : '👑 All achievement levels unlocked!';
 
 let trophy = '⛳';
 let rank = 'NEW ADVENTURE';
