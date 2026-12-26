@@ -383,28 +383,15 @@ if (welcomeDisplay) {
 
   await loadStats();
 
+await loadStats();
+
 await loadMyBalls(data.user.id);
 
 await loadRecentActivity();
+
 await loadFindOfTheWeek();
-// JTC NOTIFICATION ACCESS TEST
 
-const { data: notifications, error: notificationError } =
-  await supabaseClient
-    .from('notification_deliveries')
-    .select('id, ball_id, status, created_at')
-    .eq('status', 'sent')
-    .limit(5);
-
-if (notificationError) {
-  console.error('Notification access test:', notificationError);
-} else {
-  console.log(
-    'Notification access successful:',
-    notifications.length,
-    'records'
-  );
-}
+await loadMemberNotifications();
 
 } // END checkMemberLogin
 
@@ -799,6 +786,77 @@ async function loadFindOfTheWeek() {
   link.textContent = '📖 View Winning Ball';
 
   container.append(title, award, week, link);
+}
+// JTC MEMBER DASHBOARD - DISCOVERY NOTIFICATION CENTER
+
+async function loadMemberNotifications() {
+
+  const container =
+    document.getElementById('memberNotifications');
+
+  if (!container) return;
+
+  const { data, error } = await supabaseClient
+    .from('notification_deliveries')
+    .select('id, ball_id, status, created_at, sent_at')
+    .eq('status', 'sent')
+    .order('created_at', { ascending: false })
+    .limit(10);
+
+  if (error) {
+    console.error('Notification loading error:', error);
+    container.textContent =
+      'Unable to load notifications.';
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    container.textContent =
+      'No discovery notifications yet.';
+    return;
+  }
+
+  data.forEach(item => {
+
+    const card = document.createElement('div');
+
+    card.style.cssText = `
+      background:white;
+      color:#0f5b2e;
+      padding:15px;
+      border-radius:12px;
+      margin-bottom:12px;
+    `;
+
+    const title = document.createElement('strong');
+
+    title.textContent =
+      `🔔 ${item.ball_id} Has Been Found!`;
+
+    const date = document.createElement('p');
+
+    date.textContent = item.sent_at
+      ? `📅 ${new Date(item.sent_at).toLocaleDateString()}`
+      : '';
+
+    const link = document.createElement('a');
+
+    link.href =
+      'ball.html?id=' +
+      encodeURIComponent(item.ball_id);
+
+    link.className = 'button';
+
+    link.textContent = '📖 View Journey';
+
+    card.append(title, date, link);
+
+    container.appendChild(card);
+
+  });
+
 }
 checkMemberLogin();
 
