@@ -188,6 +188,10 @@ Every Golf Ball Has A Story
 
 </div>
 <div class="stats">
+  <div class="stat">
+  <strong>📅 First Recorded Discovery</strong><br>
+  <span id="passportFirstDate">Loading...</span>
+</div>
 
 <div class="stat">
 <strong>Stories</strong><br>
@@ -519,6 +523,27 @@ console.log("DATA =", data);
 console.log("FIRST RECORD =", data[0]);
 console.log("PHOTO URL =", data[0]?.photo_url);
 
+// JTC PASSPORT - FIRST RECORDED DISCOVERY
+
+const firstDateDisplay =
+  document.getElementById('passportFirstDate');
+
+const firstSighting =
+  data.find(item =>
+    item.created_at &&
+    !isNaN(new Date(item.created_at).getTime())
+  );
+
+if (firstDateDisplay) {
+  firstDateDisplay.textContent = firstSighting
+    ? new Date(firstSighting.created_at)
+        .toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        })
+    : 'No discoveries yet';
+}
 document.getElementById('storyCount').innerText =
 data.length;
 // JTC DIGITAL PASSPORT ACHIEVEMENT SYSTEM
