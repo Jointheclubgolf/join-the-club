@@ -261,25 +261,10 @@ Register Another Ball
 <div class="card">
 
 <h2>Recent Activity</h2>
-<p>
-JTC-0001 was found and returned to play.
-</p>
 
-<p>
-JTC-0001 was found and returned to play.
-</p>
-
-<br>
-
-<p>
-A new story was added for JTC-0002.
-</p>
-
-<br>
-
-<p>
-Your next adventure could be just one round away.
-</p>
+<div id="recentActivity">
+  Loading recent discoveries...
+</div>
 
 </div>
 <div class="card">
@@ -387,7 +372,9 @@ if (welcomeDisplay) {
 
   await loadStats();
 
-  await loadMyBalls(data.user.id);
+await loadMyBalls(data.user.id);
+
+await loadRecentActivity();
 
 } // END checkMemberLogin
 
@@ -629,6 +616,78 @@ container.appendChild(card);
   });
 }
 
+// JTC MEMBER DASHBOARD - LIVE RECENT ACTIVITY
+
+async function loadRecentActivity() {
+
+  const container =
+    document.getElementById('recentActivity');
+
+  if (!container) return;
+
+  const { data, error } = await supabaseClient
+    .from('sightings')
+    .select('ball_id, course, created_at')
+    .order('created_at', { ascending: false })
+    .limit(5);
+
+  if (error) {
+    console.error(error);
+    container.textContent =
+      'Unable to load recent activity.';
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    container.textContent =
+      'No discoveries recorded yet.';
+    return;
+  }
+
+  data.forEach(item => {
+
+    const activity = document.createElement('div');
+
+    activity.className = 'ball';
+
+    const title = document.createElement('strong');
+
+    title.textContent =
+      `⛳ ${item.ball_id}`;
+
+    const course = document.createElement('p');
+
+    course.textContent =
+      `📍 ${item.course || 'Location not provided'}`;
+
+    const date = document.createElement('p');
+
+    date.textContent = item.created_at
+      ? `📅 ${new Date(item.created_at).toLocaleDateString()}`
+      : '';
+
+    const link = document.createElement('a');
+
+    link.href =
+      'ball.html?id=' +
+      encodeURIComponent(item.ball_id);
+
+    link.textContent = '📖 View Journey';
+
+    link.className = 'button';
+
+    activity.appendChild(title);
+    activity.appendChild(course);
+    activity.appendChild(date);
+    activity.appendChild(link);
+
+    container.appendChild(activity);
+
+  });
+
+}
 checkMemberLogin();
 
 async function loadStats(){
