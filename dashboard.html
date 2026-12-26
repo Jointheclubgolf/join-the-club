@@ -299,7 +299,8 @@ View Story
 <h2>🏌️ My Profile</h2>
 
 <div class="stat">
-⛳ Balls Started: 12
+⛳ Balls Registered:
+<span id="profileBallsRegistered">Loading...</span>
 </div>
 
 <div class="stat">
@@ -444,7 +445,14 @@ const myBallCountDisplay =
 if (myBallCountDisplay) {
   myBallCountDisplay.textContent = balls.length;
 }
+// JTC MEMBER PROFILE - REGISTERED BALL COUNT
 
+const profileBallsDisplay =
+  document.getElementById('profileBallsRegistered');
+
+if (profileBallsDisplay) {
+  profileBallsDisplay.textContent = balls.length;
+}
   container.replaceChildren();
 
   if (balls.length === 0) {
