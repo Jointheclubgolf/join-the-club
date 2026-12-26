@@ -337,8 +337,8 @@ Every Golf Ball Has A Story
 </div>
 
 <div class="stat">
-<strong>Status</strong><br>
-Active
+<strong>⛳ Journey Status</strong><br>
+<span id="passportJourneyStatus">Loading...</span>
 </div>
 
 </div>
@@ -708,6 +708,30 @@ data.length;
 // JTC DIGITAL PASSPORT ACHIEVEMENT SYSTEM
 
 const discoveries = data.length;
+// JTC PASSPORT - JOURNEY STATUS
+
+const journeyStatusDisplay =
+  document.getElementById('passportJourneyStatus');
+
+let journeyStatus = '🌱 Awaiting First Discovery';
+
+if (discoveries >= 100) {
+  journeyStatus = '👑 Legendary Journey';
+} else if (discoveries >= 50) {
+  journeyStatus = '💎 Extraordinary Journey';
+} else if (discoveries >= 25) {
+  journeyStatus = '🥇 Historic Journey';
+} else if (discoveries >= 10) {
+  journeyStatus = '🥈 Championship Journey';
+} else if (discoveries >= 5) {
+  journeyStatus = '🏆 Growing Adventure';
+} else if (discoveries >= 1) {
+  journeyStatus = '⛳ Journey Underway';
+}
+
+if (journeyStatusDisplay) {
+  journeyStatusDisplay.textContent = journeyStatus;
+}
 // JTC PASSPORT - NEXT ACHIEVEMENT
 
 const achievementGoals = [
