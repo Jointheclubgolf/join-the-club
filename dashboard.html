@@ -304,7 +304,8 @@ View Story
 </div>
 
 <div class="stat">
-🔍 Balls Found: 8
+🔍 My Balls Discovered:
+<span id="profileBallsDiscovered">Loading...</span>
 </div>
 
 <div class="stat">
@@ -433,6 +434,20 @@ const myTotalDiscoveries =
   balls.reduce((total, ball) => {
     return total + (sightingCounts[ball] || 0);
   }, 0);
+// JTC MEMBER PROFILE - BALLS WITH DISCOVERIES
+
+const myBallsDiscovered =
+  balls.filter(ball =>
+    (sightingCounts[ball] || 0) > 0
+  ).length;
+
+const profileDiscoveredDisplay =
+  document.getElementById('profileBallsDiscovered');
+
+if (profileDiscoveredDisplay) {
+  profileDiscoveredDisplay.textContent =
+    myBallsDiscovered;
+}
 
 if (myDiscoveriesDisplay) {
   myDiscoveriesDisplay.textContent =
