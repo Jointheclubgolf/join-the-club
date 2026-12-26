@@ -748,10 +748,23 @@ html =
 
 }
 
-data.forEach(item => {
+data.forEach((item, index) => {
 
 html += `
 <div class="entry">
+
+<div style="
+  display:inline-block;
+  background:#0f5b2e;
+  color:#FFD700;
+  padding:8px 15px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:12px;
+">
+  📖 CHAPTER ${index + 1}
+</div>
 
 <h4>
   ${escapeHtml(item.course || 'Golf Ball Discovery')}
