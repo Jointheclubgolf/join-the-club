@@ -162,7 +162,22 @@ Track your balls, follow stories, and stay connected to the journey.
     Loading trophies...
   </div>
 
+  <!-- JTC MEMBER TROPHY PROGRESS -->
+
+  <div id="memberTrophyProgress" style="
+    background:#f5f5f5;
+    color:#0f5b2e;
+    padding:15px;
+    border-radius:12px;
+    margin-top:20px;
+    font-weight:bold;
+    text-align:left;
+  ">
+    Loading trophy progress...
+  </div>
+
 </div>
+
 <h2>My Balls</h2>
 <div class="stat" style="
   background:#f5f5f5;
@@ -515,7 +530,50 @@ if (trophyShowcase) {
   });
 
 }
-  balls.forEach(ball => {
+
+// JTC MEMBER DASHBOARD - NEXT TROPHY PROGRESS
+
+const trophyProgressDisplay =
+  document.getElementById('memberTrophyProgress');
+
+if (trophyProgressDisplay) {
+
+  const trophyGoals = [5, 10, 25, 50, 100];
+
+  const progressMessages = balls.map(ball => {
+
+    const count = sightingCounts[ball] || 0;
+
+    const nextGoal =
+      trophyGoals.find(goal => count < goal);
+
+    if (!nextGoal) {
+      return `${ball}: 👑 All trophy milestones unlocked!`;
+    }
+
+    return `${ball}: ${nextGoal - count} discoveries until ${nextGoal}!`;
+
+  });
+
+  trophyProgressDisplay.replaceChildren();
+
+  progressMessages.forEach(message => {
+
+    const p = document.createElement('p');
+
+    p.textContent = message;
+
+    p.style.marginBottom = '10px';
+
+    trophyProgressDisplay.appendChild(p);
+
+  });
+
+}
+
+// EXISTING MEMBER GOLF BALL CARDS CONTINUE BELOW
+
+balls.forEach(ball => {
     const card = document.createElement('div');
     card.className = 'ball';
 
