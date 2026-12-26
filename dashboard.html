@@ -366,6 +366,24 @@ await loadMyBalls(data.user.id);
 
 await loadRecentActivity();
 await loadFindOfTheWeek();
+// JTC NOTIFICATION ACCESS TEST
+
+const { data: notifications, error: notificationError } =
+  await supabaseClient
+    .from('notification_deliveries')
+    .select('id, ball_id, status, created_at')
+    .eq('status', 'sent')
+    .limit(5);
+
+if (notificationError) {
+  console.error('Notification access test:', notificationError);
+} else {
+  console.log(
+    'Notification access successful:',
+    notifications.length,
+    'records'
+  );
+}
 
 } // END checkMemberLogin
 
