@@ -656,6 +656,48 @@ data.length;
 // JTC DIGITAL PASSPORT ACHIEVEMENT SYSTEM
 
 const discoveries = data.length;
+// JTC PASSPORT - MILESTONE BADGES
+
+const milestoneBadges = [
+  { count: 5, icon: '🥉', name: 'Bronze' },
+  { count: 10, icon: '🥈', name: 'Champion' },
+  { count: 25, icon: '🥇', name: 'Legend' },
+  { count: 50, icon: '💎', name: 'Elite' },
+  { count: 100, icon: '👑', name: 'Immortal' }
+];
+
+const milestoneContainer =
+  document.getElementById('passportMilestones');
+
+if (milestoneContainer) {
+
+  milestoneContainer.innerHTML = '';
+
+  milestoneBadges.forEach(badge => {
+
+    const unlocked = discoveries >= badge.count;
+
+    const badgeElement = document.createElement('div');
+
+    badgeElement.style.cssText = `
+      background:${unlocked ? '#FFD700' : '#ddd'};
+      color:${unlocked ? '#063d20' : '#777'};
+      padding:15px;
+      border-radius:12px;
+      min-width:110px;
+      text-align:center;
+      font-weight:bold;
+      opacity:${unlocked ? '1' : '0.6'};
+    `;
+
+    badgeElement.textContent =
+      `${unlocked ? badge.icon : '🔒'} ${badge.name} (${badge.count})`;
+
+    milestoneContainer.appendChild(badgeElement);
+
+  });
+
+}
 // JTC PASSPORT - JOURNEY PROGRESS BAR
 
 const achievementLevels = [1, 5, 10, 25, 50, 100];
