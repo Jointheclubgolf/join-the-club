@@ -286,6 +286,28 @@ Every Golf Ball Has A Story
   </div>
 
 </div>
+<!-- JTC PASSPORT NEXT ACHIEVEMENT -->
+
+<div style="
+  background:#0f5b2e;
+  color:white;
+  border:2px solid #FFD700;
+  border-radius:15px;
+  padding:20px;
+  margin:20px 0;
+  text-align:center;
+">
+
+  <h3 style="color:#FFD700;">
+    🎯 NEXT ACHIEVEMENT
+  </h3>
+
+  <p id="passportNextAchievement"
+     style="font-size:20px;font-weight:bold;">
+    Loading...
+  </p>
+
+</div>
 <div class="stats">
   <div class="stat">
   <strong>📍 Latest Discovery</strong><br>
@@ -686,6 +708,30 @@ data.length;
 // JTC DIGITAL PASSPORT ACHIEVEMENT SYSTEM
 
 const discoveries = data.length;
+// JTC PASSPORT - NEXT ACHIEVEMENT
+
+const achievementGoals = [
+  { count: 1, name: 'Explorer', icon: '⛳' },
+  { count: 5, name: 'Bronze', icon: '🥉' },
+  { count: 10, name: 'Champion', icon: '🥈' },
+  { count: 25, name: 'Legend', icon: '🥇' },
+  { count: 50, name: 'Elite', icon: '💎' },
+  { count: 100, name: 'Immortal', icon: '👑' }
+];
+
+const nextAchievement =
+  achievementGoals.find(goal => discoveries < goal.count);
+
+const nextAchievementDisplay =
+  document.getElementById('passportNextAchievement');
+
+if (nextAchievementDisplay) {
+
+  nextAchievementDisplay.textContent = nextAchievement
+    ? `${nextAchievement.icon} ${nextAchievement.name} • ${nextAchievement.count - discoveries} discoveries to go!`
+    : '👑 IMMORTAL • All achievements unlocked!';
+
+}
 // JTC PASSPORT - MILESTONE BADGES
 
 const milestoneBadges = [
