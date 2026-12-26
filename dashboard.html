@@ -271,6 +271,10 @@ Register Another Ball
 
 <h2>🏆 Find Of The Week</h2>
 
+<div id="findOfTheWeek">
+  Loading weekly winner...
+</div>
+
 <p>
 Brandon discovered JTC-0001 at Augusta National.
 </p>
@@ -375,6 +379,7 @@ if (welcomeDisplay) {
 await loadMyBalls(data.user.id);
 
 await loadRecentActivity();
+await loadFindOfTheWeek();
 
 } // END checkMemberLogin
 
@@ -687,6 +692,58 @@ async function loadRecentActivity() {
 
   });
 
+}
+// JTC GOLF - LIVE WEEKLY WINNER
+
+async function loadFindOfTheWeek() {
+
+  const container =
+    document.getElementById('findOfTheWeek');
+
+  if (!container) return;
+
+  const { data, error } = await supabaseClient
+    .from('weekly_winners')
+    .select('week_start, week_end, award_type, ball_id, winning_value')
+    .eq('award_type', 'most_found')
+    .order('week_start', { ascending: false })
+    .limit(1);
+
+  if (error) {
+    console.error(error);
+    container.textContent =
+      'Unable to load weekly winner.';
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    container.textContent =
+      'No weekly winner recorded yet.';
+    return;
+  }
+
+  const winner = data[0];
+
+  const title = document.createElement('h3');
+  title.textContent = `🥇 ${winner.ball_id}`;
+
+  const award = document.createElement('p');
+  award.textContent =
+    `🏆 Most Found: ${winner.winning_value} discoveries`;
+
+  const week = document.createElement('p');
+  week.textContent =
+    `📅 Week: ${winner.week_start} to ${winner.week_end}`;
+
+  const link = document.createElement('a');
+  link.href =
+    'ball.html?id=' + encodeURIComponent(winner.ball_id);
+  link.className = 'button';
+  link.textContent = '📖 View Winning Ball';
+
+  container.append(title, award, week, link);
 }
 checkMemberLogin();
 
