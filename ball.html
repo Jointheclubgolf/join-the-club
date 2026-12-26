@@ -149,6 +149,43 @@ margin-top:20px;
 <p id="ballSubtitle">
 Every Golf Ball Has A Story
 </p>
+<!-- JTC OFFICIAL PASSPORT IDENTIFICATION -->
+
+<div style="
+  background:#f5f5f5;
+  border:2px solid #DAA520;
+  border-radius:15px;
+  padding:20px;
+  margin:20px 0;
+  text-align:center;
+">
+
+  <p style="
+    color:#0f5b2e;
+    font-size:13px;
+    letter-spacing:2px;
+    font-weight:bold;
+  ">
+    OFFICIAL BALL IDENTIFICATION
+  </p>
+
+  <div id="passportSerial" style="
+    font-size:30px;
+    font-weight:bold;
+    color:#0f5b2e;
+    letter-spacing:3px;
+  ">
+    Loading...
+  </div>
+
+  <p style="
+    color:#555;
+    font-size:13px;
+  ">
+    Every Golf Ball Has A Story
+  </p>
+
+</div>
 
 <div id="collectionBadge" style="
   display:inline-block;
@@ -483,6 +520,14 @@ const ballId =
 
 document.getElementById('ballTitle').innerText =
 ballId;
+// JTC OFFICIAL PASSPORT SERIAL NUMBER
+
+const passportSerial =
+  document.getElementById('passportSerial');
+
+if (passportSerial) {
+  passportSerial.textContent = ballId;
+}
 // JTC GOLF - AUTOMATIC FOUNDER COLLECTION BADGE
 
 const collectionBadge =
