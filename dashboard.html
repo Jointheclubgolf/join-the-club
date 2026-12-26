@@ -121,7 +121,9 @@ body{
 
 <div class="header">
 
-<h1>Welcome To Your Dashboard</h1>
+<h1 id="memberWelcome">
+  Welcome Back, Golfer! ⛳
+</h1>
 
 <p>
 Track your balls, follow stories, and stay connected to the journey.
@@ -134,6 +136,18 @@ Track your balls, follow stories, and stay connected to the journey.
 <div class="card">
 
 <h2>My Balls</h2>
+<div class="stat" style="
+  background:#f5f5f5;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+">
+
+  ⛳ <strong>My Registered Golf Balls:</strong>
+
+  <span id="myBallCount">Loading...</span>
+
+</div>
 
 <div id="myBalls">
   <p>Loading your golf balls...</p>
@@ -296,6 +310,22 @@ async function checkMemberLogin() {
     window.location.replace('members.html');
     return;
   }
+// JTC MEMBER DASHBOARD - PERSONALIZED WELCOME
+
+const welcomeDisplay =
+  document.getElementById('memberWelcome');
+
+if (welcomeDisplay) {
+
+  const memberName =
+    data.user.user_metadata?.full_name ||
+    data.user.user_metadata?.name ||
+    'Golfer';
+
+  welcomeDisplay.textContent =
+    `Welcome Back, ${memberName}! ⛳`;
+
+}
 
   await loadStats();
 
@@ -341,6 +371,14 @@ const sightingCounts = {};
       .flatMap(row => [row.ball_1, row.ball_2, row.ball_3])
       .filter(Boolean)
   )];
+  // JTC MEMBER DASHBOARD - REGISTERED BALL COUNT
+
+const myBallCountDisplay =
+  document.getElementById('myBallCount');
+
+if (myBallCountDisplay) {
+  myBallCountDisplay.textContent = balls.length;
+}
 
   container.replaceChildren();
 
