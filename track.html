@@ -685,9 +685,9 @@ async function findGolfHole() {
         `;
 
         const servers = [
-          'https://overpass-api.de/api/interpreter',
-          'https://overpass.kumi.systems/api/interpreter'
-        ];
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter'
+];
 
         for (const server of servers) {
 
@@ -996,65 +996,117 @@ function updateLocationFields() {
 
 function getGPS() {
 
-  if (!navigator.geolocation) {
-    $('gpsStatus').textContent =
-      'GPS is unavailable. Choose another location option.';
+  const status = $('gpsStatus');
+
+  if (!window.isSecureContext) {
+    status.textContent =
+      'GPS requires a secure HTTPS connection.';
     return;
   }
 
-  $('gpsStatus').textContent =
-    'Requesting location permission...';
-
-  navigator.geolocation.getCurrentPosition(
-    position => {
-      gpsLatitude = position.coords.latitude;
-      gpsLongitude = position.coords.longitude;
-  // Zoom the Finder Map to the GPS location.
-
-  $('finderMapSection').classList.remove('hidden');
-
- initializeFinderMap();
-
-setTimeout(() => {
-  finderMap.invalidateSize();
-
-  finderMap.setView(
-    [gpsLatitude, gpsLongitude],
-    17
-  );
-}, 150);
-
-  if (finderPin) {
-    finderMap.removeLayer(finderPin);
+  if (!navigator.geolocation) {
+    status.textContent =
+      'GPS is not supported on this device.';
+    return;
   }
 
-  finderPin = L.marker(
-    [gpsLatitude, gpsLongitude]
-  ).addTo(finderMap);
+  status.textContent =
+    'Getting your GPS location...';
 
-  finderPin.bindPopup(
-    'Your reported GPS location'
-  ).openPopup();
+  navigator.geolocation.getCurrentPosition(
 
-      $('gpsStatus').textContent =
-        'Location received. Exact coordinates will remain private.';
+    function(position) {
+
+      gpsLatitude = position.coords.latitude;
+      gpsLongitude = position.coords.longitude;
+
+      const latitude = gpsLatitude;
+      const longitude = gpsLongitude;
+
+      // Display the map section
+      $('finderMapSection').classList.remove('hidden');
+
+      // Initialize the map
+      initializeFinderMap();
+
+      // Center map on GPS position
+      finderMap.setView(
+        [latitude, longitude],
+        17
+      );
+
+      // Remove previous marker
+      if (finderPin) {
+        finderMap.removeLayer(finderPin);
+      }
+
+      // Create GPS marker
+      finderPin = L.marker(
+        [latitude, longitude]
+      ).addTo(finderMap);
+
+      finderPinLocation = null;
+
+      finderPin.bindPopup(
+        '📍 Your GPS Location'
+      ).openPopup();
+
+      // Refresh map after becoming visible
+      requestAnimationFrame(() => {
+
+        finderMap.invalidateSize();
+
+        finderMap.setView(
+          [latitude, longitude],
+          17
+        );
+
+      });
+
+      status.textContent =
+        '✅ GPS location found! Your position is shown on the map.';
+
+      $('finderMapStatus').textContent =
+        'Your GPS position is marked. Tap the map to adjust the pin if needed.';
+
     },
-    () => {
+
+    function(error) {
+
       gpsLatitude = null;
       gpsLongitude = null;
 
-      $('gpsStatus').textContent =
-        'Location unavailable. Try again or choose another option.';
+      if (error.code === 1) {
+        status.textContent =
+          'Location permission denied. Please allow GPS access.';
+      }
+
+      else if (error.code === 2) {
+        status.textContent =
+          'Unable to determine your location.';
+      }
+
+      else if (error.code === 3) {
+        status.textContent =
+          'GPS timed out. Please try again.';
+      }
+
+      else {
+        status.textContent =
+          'GPS unavailable. Please try again.';
+      }
+
     },
+
     {
       enableHighAccuracy: true,
-      timeout: 15000,
+      timeout: 20000,
       maximumAge: 0
     }
-  );
-}
 
-async function submitSighting() {
+  );
+
+}
   const confirmation = $('confirmation');
   const button = $('submitBtn');
 
