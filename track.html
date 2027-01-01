@@ -378,7 +378,8 @@ button:disabled {
 
 <div
   class="cf-turnstile"
-  data-sitekey="0x4AAAAAAG3CSYgN8jEoeCff"
+  data-sitekey= "0x4AAAAAAG3CSYgN8jEoeCff"
+
   data-theme="light">
 </div>
 
@@ -406,8 +407,10 @@ const SUPABASE_URL =
 const GEOAPIFY_API_KEY =
   'b02c11ee5ba846ffbbc7436df67411b8';
 
+
 const SUPABASE_KEY =
   'sb_publishable_2VUXvTSzPpKLrIHTzUJdEA_IecCiBok';
+
 
 const supabaseClient =
   window.supabase.createClient(
@@ -684,10 +687,10 @@ async function findGolfHole() {
           out center;
         `;
 
-const servers = [
-  'https://overpass-api.de/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter'
-];
+        const servers = [
+          'https://overpass-api.de/api/interpreter',
+          'https://overpass.kumi.systems/api/interpreter'
+        ];
 
         for (const server of servers) {
 
@@ -996,117 +999,65 @@ function updateLocationFields() {
 
 function getGPS() {
 
-  const status = $('gpsStatus');
-
-  if (!window.isSecureContext) {
-    status.textContent =
-      'GPS requires a secure HTTPS connection.';
-    return;
-  }
-
   if (!navigator.geolocation) {
-    status.textContent =
-      'GPS is not supported on this device.';
+    $('gpsStatus').textContent =
+      'GPS is unavailable. Choose another location option.';
     return;
   }
 
-  status.textContent =
-    'Getting your GPS location...';
+  $('gpsStatus').textContent =
+    'Requesting location permission...';
 
   navigator.geolocation.getCurrentPosition(
-
-    function(position) {
-
+    position => {
       gpsLatitude = position.coords.latitude;
       gpsLongitude = position.coords.longitude;
+  // Zoom the Finder Map to the GPS location.
 
-      const latitude = gpsLatitude;
-      const longitude = gpsLongitude;
+  $('finderMapSection').classList.remove('hidden');
 
-      // Display the map section
-      $('finderMapSection').classList.remove('hidden');
+ initializeFinderMap();
 
-      // Initialize the map
-      initializeFinderMap();
+setTimeout(() => {
+  finderMap.invalidateSize();
 
-      // Center map on GPS position
-      finderMap.setView(
-        [latitude, longitude],
-        17
-      );
+  finderMap.setView(
+    [gpsLatitude, gpsLongitude],
+    17
+  );
+}, 150);
 
-      // Remove previous marker
-      if (finderPin) {
-        finderMap.removeLayer(finderPin);
-      }
+  if (finderPin) {
+    finderMap.removeLayer(finderPin);
+  }
 
-      // Create GPS marker
-      finderPin = L.marker(
-        [latitude, longitude]
-      ).addTo(finderMap);
+  finderPin = L.marker(
+    [gpsLatitude, gpsLongitude]
+  ).addTo(finderMap);
 
-      finderPinLocation = null;
+  finderPin.bindPopup(
+    'Your reported GPS location'
+  ).openPopup();
 
-      finderPin.bindPopup(
-        '📍 Your GPS Location'
-      ).openPopup();
-
-      // Refresh map after becoming visible
-      requestAnimationFrame(() => {
-
-        finderMap.invalidateSize();
-
-        finderMap.setView(
-          [latitude, longitude],
-          17
-        );
-
-      });
-
-      status.textContent =
-        '✅ GPS location found! Your position is shown on the map.';
-
-      $('finderMapStatus').textContent =
-        'Your GPS position is marked. Tap the map to adjust the pin if needed.';
-
+      $('gpsStatus').textContent =
+        'Location received. Exact coordinates will remain private.';
     },
-
-    function(error) {
-
+    () => {
       gpsLatitude = null;
       gpsLongitude = null;
 
-      if (error.code === 1) {
-        status.textContent =
-          'Location permission denied. Please allow GPS access.';
-      }
-
-      else if (error.code === 2) {
-        status.textContent =
-          'Unable to determine your location.';
-      }
-
-      else if (error.code === 3) {
-        status.textContent =
-          'GPS timed out. Please try again.';
-      }
-
-      else {
-        status.textContent =
-          'GPS unavailable. Please try again.';
-      }
-
+      $('gpsStatus').textContent =
+        'Location unavailable. Try again or choose another option.';
     },
-
     {
       enableHighAccuracy: true,
-      timeout: 20000,
+      timeout: 15000,
       maximumAge: 0
     }
-
   );
-
 }
+
+async function submitSighting() {
   const confirmation = $('confirmation');
   const button = $('submitBtn');
 
@@ -1278,7 +1229,6 @@ $('trackBtn').addEventListener('click', trackBall);
 $('submitBtn').addEventListener('click', submitSighting);
 
 $('gpsBtn').addEventListener('click', getGPS);
-alert('JTC Golf JavaScript loaded successfully');
 // Wait until the golfer finishes typing.
 
 let holeSearchTimer = null;
@@ -1303,7 +1253,6 @@ $('hole').addEventListener('input', () => {
 
 });
 
-
 $('findCourseBtn').addEventListener('click', findGolfCourse);
 
 document.querySelectorAll(
@@ -1317,3 +1266,4 @@ document.querySelectorAll(
 
 </body>
 </html>
+
