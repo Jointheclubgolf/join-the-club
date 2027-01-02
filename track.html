@@ -1196,17 +1196,77 @@ if (selectedPin && !publicMapConsent) {
       return;
     }
 
-    if (data.result === 'SIGHTING_SAVED') {
-      confirmation.textContent =
-        '✅ Your sighting has been saved!';
+   if (data.result === 'SIGHTING_SAVED') {
 
-      setTimeout(() => {
-        window.location.href =
-          'ball.html?id=' + encodeURIComponent(ballId);
-      }, 1500);
+  const photo = $('photo').files[0];
+  const video = $('video').files[0];
+
+  if (photo || video) {
+
+    if (!data.upload_token || !data.sighting_id) {
+      confirmation.textContent =
+        '✅ Sighting saved, but media upload authorization was unavailable.';
+      return;
+    }
+
+    const uploadForm = new FormData();
+
+    uploadForm.append(
+      'sighting_id',
+      String(data.sighting_id)
+    );
+
+    uploadForm.append(
+      'upload_token',
+      data.upload_token
+    );
+
+    if (photo) {
+      uploadForm.append('photo', photo);
+    }
+
+    if (video) {
+      uploadForm.append('video', video);
+    }
+
+    confirmation.textContent =
+      '✅ Sighting saved. Uploading photo/video...';
+
+    const { data: mediaData, error: mediaError } =
+      await supabaseClient.functions.invoke(
+        'upload-sighting-media',
+        { body: uploadForm }
+      );
+
+    if (
+      mediaError ||
+      mediaData?.result !== 'MEDIA_SAVED'
+    ) {
+
+      console.error(
+        'Media upload failed:',
+        mediaError,
+        mediaData
+      );
+
+      confirmation.textContent =
+        '✅ Sighting saved, but photo/video upload failed.';
 
       return;
     }
+  }
+
+  confirmation.textContent =
+    '✅ Your sighting and selected media have been saved!';
+
+  setTimeout(() => {
+    window.location.href =
+      'ball.html?id=' + encodeURIComponent(ballId);
+  }, 1500);
+
+  return;
+}
+
 
     confirmation.textContent =
       data.error || 'Unable to process report.';

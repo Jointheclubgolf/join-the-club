@@ -310,6 +310,31 @@ Hole ${escapeHtml(item.hole)}
 ${escapeHtml(item.story)}
 
 ${safePhotoUrl(item.photo_url) ? `
+${safePhotoUrl(item.video_url) ? `
+<br><br>
+
+<video
+  controls
+  playsinline
+  preload="metadata"
+  style="
+    width:100%;
+    max-width:600px;
+    border-radius:12px;
+    margin-top:15px;
+    display:block;
+  "
+>
+  <source
+    src="${safePhotoUrl(item.video_url)}"
+    type="video/mp4"
+  >
+
+  Your browser does not support video playback.
+
+</video>
+
+` : ''}
 <br><br>
 <img
 src="${safePhotoUrl(item.photo_url)}"
