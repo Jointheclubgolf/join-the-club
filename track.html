@@ -1200,6 +1200,12 @@ if (selectedPin && !publicMapConsent) {
 
   const photo = $('photo').files[0];
   const video = $('video').files[0];
+  console.log('JTC MEDIA DEBUG', {
+  photoSelected: Boolean(photo),
+  videoSelected: Boolean(video),
+  sightingIdReceived: Boolean(data.sighting_id),
+  uploadTokenReceived: Boolean(data.upload_token)
+});
 
   if (photo || video) {
 
