@@ -1233,10 +1233,10 @@ if (selectedPin && !publicMapConsent) {
       '✅ Sighting saved. Uploading photo/video...';
 
     const { data: mediaData, error: mediaError } =
-      await supabaseClient.functions.invoke(
-        'upload-sighting-media',
-        { body: uploadForm }
-      );
+  await supabaseClient.functions.invoke(
+    'hyper-api',
+    { body: uploadForm }
+  );
 
     if (
       mediaError ||
